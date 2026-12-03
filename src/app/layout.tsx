@@ -73,9 +73,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" />
+        {/* Ad mode: an area page opened with ?ad=1 (from a Google ad) hides the menu, footer and popup. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(location.pathname.indexOf('/areas/')===0&&/[?&]ad=1(&|$)/.test(location.search)){document.documentElement.setAttribute('data-ad','1')}`,
+          }}
+        />
         {/* Google Analytics 4 + Google Ads tag */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q1GJ61GG1J" />
         <script

@@ -163,6 +163,9 @@ export default function Footer() {
               { name: "Cutler Bay", href: "/areas/cutler-bay" },
               { name: "Pinecrest", href: "/areas/pinecrest" },
               { name: "Miami Lakes", href: "/areas/miami-lakes" },
+              { name: "Dadeland", href: "/areas/dadeland" },
+              { name: "West Kendall", href: "/areas/west-kendall" },
+              { name: "Palmetto Bay", href: "/areas/palmetto-bay" },
             ].map((area) => (
               <Link
                 key={area.href}

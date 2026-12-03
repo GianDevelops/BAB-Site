@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LeadForm from "@/components/LeadForm";
 
 interface AreaPageProps {
   city: string;
@@ -51,11 +52,20 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
 
   return (
     <>
-      <Breadcrumbs items={[
-        { name: "Home", href: "/" },
-        { name: "Areas We Serve", href: "/areas/kendall" },
-        { name: city, href: `/areas/${slug}` },
-      ]} />
+      {/* Ad mode only (?ad=1): pinned call bar. Hidden for normal visitors. */}
+      <div data-ad-only className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
+        <a href="tel:+13057412218" className="hover:underline">
+          Call Now for a Free Consultation: <span className="whitespace-nowrap">(305) 741-2218</span>
+        </a>
+      </div>
+
+      <div data-site-chrome className="contents">
+        <Breadcrumbs items={[
+          { name: "Home", href: "/" },
+          { name: "Areas We Serve", href: "/areas/kendall" },
+          { name: city, href: `/areas/${slug}` },
+        ]} />
+      </div>
 
       {/* Schema */}
       <script
@@ -101,15 +111,59 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
       />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-blue-lightest via-warm-white to-cream overflow-hidden">
-        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          <span className="text-orange font-semibold text-sm uppercase tracking-wider">ABA Therapy in {city}</span>
-          <h1 className="text-4xl md:text-5xl font-bold text-dark mt-3 mb-6">
-            ABA Therapy for Children with Autism in <span className="text-blue">{city}, FL</span>
-          </h1>
-          <p className="text-gray text-lg max-w-2xl mx-auto leading-relaxed">
-            {intro}
-          </p>
+      <section data-area-hero className="relative pt-32 pb-16 bg-gradient-to-br from-blue-lightest via-warm-white to-cream overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <span className="text-orange font-semibold text-sm uppercase tracking-wider">ABA Therapy in {city}</span>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-dark leading-[1.15] mt-3 mb-6 text-balance">
+                ABA Therapy for Children with Autism in <span className="text-blue">{city},&nbsp;FL</span>
+              </h1>
+              <p className="text-gray text-lg leading-relaxed mb-6">
+                {intro}
+              </p>
+              <div className="flex items-center gap-2 mb-5">
+                <div className="flex" aria-hidden="true">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
+                    </svg>
+                  ))}
+                </div>
+                <span className="text-sm text-gray font-medium">Rated 5.0 on Google Reviews</span>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {["10+ Years Experience", "Board Certified (BCBA)", "Bilingual Team", "Most Insurance Accepted"].map((label) => (
+                  <div key={label} className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm border border-blue-light/20">
+                    <svg className="w-4 h-4 text-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                    <span className="text-xs font-semibold text-dark">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <LeadForm pageKey={`area_${slug}`} />
+          </div>
+        </div>
+      </section>
+
+      {/* Settings */}
+      <section className="py-14 bg-cream">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">Therapy Where Your Child Learns Best</h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            {[
+              { title: "At Home", desc: `Sessions in your home in ${city}, where daily routines happen. Your child builds skills in a familiar place and you see the strategies firsthand.` },
+              { title: "At School", desc: "We work alongside your child's teachers so progress carries into the classroom, from behavior plans to IEP support." },
+              { title: "In Our Kendall Clinic", desc: "Bright, organized play areas designed for children, with our team on site. 7990 SW 117th Ave, Suite 134, Kendall, FL 33183." },
+            ].map((s) => (
+              <div key={s.title} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20">
+                <h3 className="font-bold text-dark text-lg mb-2">{s.title}</h3>
+                <p className="text-gray text-sm leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -126,8 +180,8 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                 <p>{description}</p>
                 <p>
                   Our office is conveniently located at <strong>7990 SW 117th Ave, Suite 134, Kendall, FL 33183</strong>,
-                  and our therapists travel directly to your home in {city} for in-home sessions. We believe children
-                  learn best in the environment where they feel most comfortable.
+                  and our therapists also travel to homes and schools in {city}. Families can choose therapy at home,
+                  at school, in our clinic, or a mix, because children learn best where they feel most comfortable.
                 </p>
                 <p>
                   Every treatment plan at Build-A-Block is individualized. We start with a comprehensive behavioral
@@ -137,7 +191,8 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                 </p>
               </div>
 
-              {/* Services grid */}
+              {/* Services grid (links to other pages: hidden in ad mode) */}
+              <div data-site-chrome className="contents">
               <h3 className="text-xl font-bold text-dark mb-5">Our Services Available in {city}</h3>
               <div className="grid sm:grid-cols-2 gap-4 mb-10">
                 {services.map((service) => (
@@ -150,6 +205,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                     <p className="text-gray text-xs leading-relaxed">{service.desc}</p>
                   </Link>
                 ))}
+              </div>
               </div>
 
               {/* Insurance */}
@@ -199,9 +255,9 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                   Ready to get started with ABA therapy in {city}? We&apos;ll discuss your child&apos;s needs and
                   verify your insurance at no cost.
                 </p>
-                <Link href="/contact" className="btn-primary w-full justify-center !bg-orange">
+                <a href="#consultation" className="btn-primary w-full justify-center !bg-orange">
                   Request Consultation
-                </Link>
+                </a>
                 <a href="tel:+13057412218" className="flex items-center justify-center gap-2 text-white/80 text-sm mt-4 hover:text-white transition-colors">
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
@@ -223,8 +279,8 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                 />
               </div>
 
-              {/* Nearby areas */}
-              <div className="bg-white rounded-3xl p-8 shadow-sm border border-blue-light/20">
+              {/* Nearby areas (hidden in ad mode) */}
+              <div data-site-chrome className="bg-white rounded-3xl p-8 shadow-sm border border-blue-light/20">
                 <h3 className="text-lg font-bold text-dark mb-4">Nearby Areas We Serve</h3>
                 <div className="flex flex-wrap gap-2">
                   {nearby.map((area) => (
@@ -243,10 +299,30 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         </div>
       </section>
 
-      <CTABanner
-        title={`Get Started with ABA Therapy in ${city}`}
-        subtitle="Every child deserves a chance to thrive. Schedule a free consultation and let's create a plan for your child."
-      />
+      <div data-site-chrome className="contents">
+        <CTABanner
+          title={`Get Started with ABA Therapy in ${city}`}
+          subtitle="Every child deserves a chance to thrive. Schedule a free consultation and let's create a plan for your child."
+        />
+      </div>
+
+      {/* Ad mode only: closing call section and minimal footer */}
+      <div data-ad-only>
+        <section className="bg-gradient-to-r from-blue to-blue-dark py-14">
+          <div className="max-w-3xl mx-auto px-6 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Talk to Our Team Today</h2>
+            <p className="text-white/70 text-lg mb-8">
+              Call for a free, no-obligation consultation. We&apos;ll talk through your child&apos;s needs and verify
+              your insurance benefits at no cost.
+            </p>
+            <a href="tel:+13057412218" className="btn-primary text-xl !py-5 !px-10">(305) 741-2218</a>
+            <p className="text-white/50 text-sm mt-4">7990 SW 117th Ave, Suite 134, Kendall, FL 33183 &bull; Mon–Fri 9AM–6:30PM</p>
+          </div>
+        </section>
+        <div className="bg-dark py-6 px-6 text-center">
+          <p className="text-white/30 text-xs">&copy; {new Date().getFullYear()} Build-A-Block Children Therapy Solutions Inc. All rights reserved.</p>
+        </div>
+      </div>
     </>
   );
 }
