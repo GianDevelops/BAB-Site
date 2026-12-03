@@ -86,6 +86,12 @@ export default function RootLayout({
               gtag('js', new Date());
               gtag('config', 'G-Q1GJ61GG1J');
               gtag('config', 'AW-18074058844');
+              // Track taps on any phone link site-wide (no personal data, only the page it happened on).
+              document.addEventListener('click', function (e) {
+                var link = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+                if (!link) return;
+                gtag('event', 'phone_call_click', { event_category: 'lead', link_url: link.getAttribute('href') });
+              });
             `,
           }}
         />

@@ -20,7 +20,7 @@ const insuranceOptions = [
 ];
 
 export default function ABATherapyMiamiLP() {
-  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,14 +28,20 @@ export default function ABATherapyMiamiLP() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     try {
-      await fetch("/__forms.html", {
+      const res = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
       });
+      if (!res.ok) {
+        setStatus("error");
+        return;
+      }
     } catch {
-      // still show success
+      setStatus("error");
+      return;
     }
+    // Only count a conversion once Netlify has actually received the lead.
     setStatus("success");
     form.reset();
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -208,6 +214,13 @@ export default function ABATherapyMiamiLP() {
                       >
                         {status === "sending" ? "Sending..." : "Get My Free Consultation"}
                       </button>
+
+                      {status === "error" && (
+                        <p className="text-red-600 text-sm text-center">
+                          Something went wrong. Please try again or call us at{" "}
+                          <a href="tel:+13057412218" className="font-bold underline">(305) 741-2218</a>.
+                        </p>
+                      )}
 
                       <p className="text-center text-[11px] text-gray/50">
                         No obligation. We&apos;ll verify your insurance for free.
