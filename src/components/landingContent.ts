@@ -5,6 +5,8 @@ export type LandingContent = {
   /** Short id sent with the lead and the conversion event so we can tell pages apart. No personal data. */
   pageKey: string;
   hero: { badge: string; h1Before: string; h1Highlight: string; h1After: string; sub: string };
+  /** Optional photo shown faded behind the hero. Pages without it look exactly as before. */
+  heroImage?: string;
   blocks: LandingBlock[];
   stepsTitle: string;
   steps: { title: string; desc: string }[];
@@ -146,4 +148,11 @@ export const generalEs: LandingContent = {
   ],
   finalTitle: "Hable Hoy con Nuestro Equipo",
   finalSub: "Llame para una consulta gratuita y sin compromiso. Hablaremos de las necesidades de su hijo y verificaremos su seguro sin costo.",
+};
+
+/** Design test only: the general page with a faded photo behind the hero. */
+export const testEn: LandingContent = {
+  ...generalEn,
+  pageKey: "lp_test",
+  heroImage: "/images/services/in-home.jpg",
 };
