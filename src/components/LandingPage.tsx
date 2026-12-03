@@ -278,32 +278,12 @@ export default function LandingPage({ content }: { content: LandingContent }) {
       </div>
 
       {/* Hero */}
-      <section
-        className={
-          "relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream pb-10 md:pb-16 " +
-          (content.heroImage ? "pt-40 sm:pt-48 lg:pt-56" : "pt-10 md:pt-16")
-        }
-      >
-        {content.heroImage && (
-          <div className="absolute inset-x-0 top-0 h-60 sm:h-72 lg:h-96" aria-hidden="true">
-            {/* Photo band: clear at the top, fading out before the headline */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={content.heroImage}
-              alt=""
-              className="w-full lg:w-[60%] h-full object-cover object-[center_30%] opacity-85 [mask-image:linear-gradient(to_bottom,black_45%,transparent)] lg:[mask-image:linear-gradient(to_bottom,black_45%,transparent),linear-gradient(to_right,black_65%,transparent)] lg:[mask-composite:intersect]"
-            />
-          </div>
-        )}
-        <div className="relative max-w-6xl mx-auto px-6">
+      <section className="bg-gradient-to-br from-warm-white via-blue-lightest to-cream py-10 md:py-16">
+        <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-10 items-start">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logo.svg"
-                alt="Build-A-Block Therapy"
-                className={content.heroImage ? "h-14 mb-6 bg-white/90 rounded-2xl px-4 py-2 shadow-sm box-content" : "h-14 mb-6"}
-              />
+              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 mb-6" />
 
               <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
                 <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
@@ -342,7 +322,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
             </div>
 
             {/* Form */}
-            <div className={"lg:sticky lg:top-20" + (content.heroImage ? " lg:-mt-40" : "")}>
+            <div className="lg:sticky lg:top-20">
               <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
                 <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
                   <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
