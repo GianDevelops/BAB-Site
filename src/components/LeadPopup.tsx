@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { stampLeadSource } from "@/lib/leadSource";
 
 const insuranceOptions = [
   "Cigna", "Aetna", "Florida Blue", "Anthem BCBS", "AvMed",
@@ -75,6 +76,7 @@ export default function LeadPopup() {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
+    stampLeadSource(formData);
 
     setError(false);
 

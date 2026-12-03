@@ -76,10 +76,12 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" />
-        {/* Ad mode: an area page opened with ?ad=1 (from a Google ad) hides the menu, footer and popup. */}
+        {/* Ad mode: an area page opened with ?ad=1 (from a Google ad) hides the menu, footer and popup. Also saves the lead source. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(location.pathname.indexOf('/areas/')===0&&/[?&]ad=1(&|$)/.test(location.search)){document.documentElement.setAttribute('data-ad','1')}`,
+            __html: `if(location.pathname.indexOf('/areas/')===0&&/[?&]ad=1(&|$)/.test(location.search)){document.documentElement.setAttribute('data-ad','1')}
+              /* Lead source stamping: remember which ad group and keyword brought this visitor (see src/lib/leadSource.ts). */
+              try{var q=new URLSearchParams(location.search);if(q.get('gclid')||q.get('adgroup')||q.get('utm_medium')==='cpc'){sessionStorage.setItem('bab-lead-source',JSON.stringify({adgroup:q.get('adgroup')||'',keyword:q.get('utm_term')||''}))}}catch(e){}`,
           }}
         />
         {/* Google Analytics 4 + Google Ads tag */}
