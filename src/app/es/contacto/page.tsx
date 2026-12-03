@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { stampLeadSource } from "@/lib/leadSource";
 
 const opcionesSeguros = [
   "Cigna", "Aetna", "Florida Blue", "Anthem BCBS", "AvMed",
@@ -16,6 +17,7 @@ export default function ContactoPage() {
     setStatus("sending");
     const form = e.currentTarget;
     const formData = new FormData(form);
+    stampLeadSource(formData);
     try {
       const res = await fetch("/__forms.html", {
         method: "POST",

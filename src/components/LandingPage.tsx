@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import type { LandingContent, LandingBlock } from "./landingContent";
+import { stampLeadSource } from "@/lib/leadSource";
 
 const PHONE_HREF = "tel:+13057412218";
 const PHONE = "(305) 741-2218";
@@ -122,6 +123,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
     setStatus("sending");
     const form = e.currentTarget;
     const formData = new FormData(form);
+    stampLeadSource(formData);
     try {
       const res = await fetch("/__forms.html", {
         method: "POST",
