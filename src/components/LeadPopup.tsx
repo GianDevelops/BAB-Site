@@ -74,14 +74,15 @@ export default function LeadPopup() {
     const formData = new FormData(form);
 
     try {
-      await fetch("/__forms.html", {
+      const res = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
       });
       setSubmitted(true);
       sessionStorage.setItem("bab-popup-dismissed", "true");
-      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      // Only count a conversion once Netlify has actually received the lead.
+      if (res.ok && typeof window !== "undefined" && typeof window.gtag === "function") {
         window.gtag("event", "conversion", { send_to: "AW-18074058844/TEv8CMe_spscENyAsapD", event_category: "lead", event_label: "popup_form" });
         window.gtag("event", "generate_lead", { event_category: "form", event_label: "popup_form" });
       }
