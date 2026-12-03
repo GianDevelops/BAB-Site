@@ -299,6 +299,58 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         </div>
       </section>
 
+      {/* Clinic */}
+      <section className="py-14 bg-cream">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our Kendall Clinic</h2>
+              <p className="text-gray leading-relaxed mb-4">
+                Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming
+                atmosphere where children feel comfortable from the moment they walk in.
+              </p>
+              <p className="text-dark text-sm font-semibold">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
+              <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { src: "/images/bab-lobby.png", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
+                { src: "/images/bab-front-desk.png", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
+                { src: "/images/therapy-room.jpg", alt: "Build-A-Block ABA therapy room in Kendall, FL" },
+              ].map((img) => (
+                <div key={img.src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Founders */}
+      <section className="py-14 bg-warm-white">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">Meet Our Founders</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { img: "/images/kristel-arauz.jpg", name: "Kristel Arauz, MS, BCBA", role: "Co-Founder, Board Certified Behavior Analyst", desc: "Over 10 years of experience with children with developmental disabilities. Master's in Applied Behavior Analysis. Bilingual." },
+              { img: "/images/ana-jacome.jpg", name: "Ana Jacome, BS", role: "Co-Founder", desc: "Over 10 years of hands-on experience with children and teens on the autism spectrum, across clinic, home, community and school settings." },
+            ].map((f) => (
+              <div key={f.name} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20 flex gap-4 items-start">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={f.img} alt={f.name} className="w-20 h-20 rounded-2xl object-cover shadow-sm shrink-0" loading="lazy" />
+                <div>
+                  <h3 className="font-bold text-dark">{f.name}</h3>
+                  <p className="text-blue text-xs font-semibold mb-2">{f.role}</p>
+                  <p className="text-gray text-sm leading-relaxed">{f.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <div data-site-chrome className="contents">
         <CTABanner
           title={`Get Started with ABA Therapy in ${city}`}
