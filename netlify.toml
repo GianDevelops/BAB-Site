@@ -2,10 +2,30 @@
   command = "npm run build"
   publish = "out"
 
+# Old WordPress URLs -> their pages on the new site
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/join-our-team/*"
+  to = "/careers/"
+  status = 301
+
+[[redirects]]
+  from = "/about-build-a-block-therapy/*"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/parent-resources/*"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/what-is-aba/*"
+  to = "/services/"
+  status = 301
+
+# Anything else that doesn't exist gets the real 404 page (out/404.html),
+# which Netlify serves automatically. The old catch-all showed the homepage
+# for every broken URL.
 
 [[headers]]
   for = "/*"
