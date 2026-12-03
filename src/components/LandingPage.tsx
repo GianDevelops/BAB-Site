@@ -33,6 +33,9 @@ const ui = {
     phone: "Phone *",
     email: "Email (optional)",
     insurance: "Insurance (optional)",
+    childAge: "Child's Age (optional)",
+    message: "Anything you'd like us to know? (optional)",
+    google: "Rated 5.0 on Google Reviews",
     other: "Other",
     noIns: "No Insurance / Self-Pay",
     submit: "Get My Free Consultation",
@@ -72,6 +75,9 @@ const ui = {
     phone: "Teléfono *",
     email: "Correo (opcional)",
     insurance: "Seguro (opcional)",
+    childAge: "Edad del Niño (opcional)",
+    message: "¿Algo que quiera contarnos? (opcional)",
+    google: "Calificación 5.0 en Google",
     other: "Otro",
     noIns: "Sin Seguro / Pago Privado",
     submit: "Solicitar Consulta Gratuita",
@@ -292,6 +298,17 @@ export default function LandingPage({ content }: { content: LandingContent }) {
 
               <p className="text-gray text-lg leading-relaxed mb-6">{content.hero.sub}</p>
 
+              <div className="flex items-center gap-2 mb-5">
+                <div className="flex" aria-hidden="true">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
+                    </svg>
+                  ))}
+                </div>
+                <span className="text-sm text-gray font-medium">{t.google}</span>
+              </div>
+
               <div className="flex flex-wrap gap-3">
                 {t.badges.map((label) => (
                   <div key={label} className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm border border-blue-light/20">
@@ -342,6 +359,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                       <input name="parentName" type="text" required placeholder={t.name} aria-label={t.name} className={inputClass} />
                       <input name="phone" type="tel" required placeholder={t.phone} aria-label={t.phone} className={inputClass} />
                       <input name="email" type="email" placeholder={t.email} aria-label={t.email} className={inputClass} />
+                      <input name="childAge" type="text" placeholder={t.childAge} aria-label={t.childAge} className={inputClass} />
                       <select name="insurance" aria-label={t.insurance} className={inputClass} defaultValue="">
                         <option value="">{t.insurance}</option>
                         {insurers.map((ins) => (
@@ -350,6 +368,8 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                         <option value="Other">{t.other}</option>
                         <option value="No Insurance / Self-Pay">{t.noIns}</option>
                       </select>
+
+                      <textarea name="message" rows={2} placeholder={t.message} aria-label={t.message} className={inputClass + " resize-none"} />
 
                       <button
                         type="submit"
