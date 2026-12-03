@@ -233,3 +233,9 @@
   .animate-scale-in { animation: scale-in 0.6s ease-out forwards; }
   .animate-wiggle { animation: wiggle 3s ease-in-out infinite; }
 }
+
+/* ====== AD MODE (area pages opened with ?ad=1) ====== */
+[data-ad-only] { display: none; }
+html[data-ad="1"] [data-ad-only] { display: block; }
+html[data-ad="1"] [data-site-chrome] { display: none !important; }
+html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }

@@ -15,10 +15,11 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
 
   return (
     <>
-      <Navbar />
+      {/* data-site-chrome parts are hidden in ad mode (?ad=1 on area pages) */}
+      <div data-site-chrome className="contents"><Navbar /></div>
       <main className="flex-1">{children}</main>
-      <Footer />
-      <LeadPopup />
+      <div data-site-chrome className="contents"><Footer /></div>
+      <div data-site-chrome className="contents"><LeadPopup /></div>
     </>
   );
 }
