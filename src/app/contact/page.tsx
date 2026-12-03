@@ -267,7 +267,7 @@ export default function ContactPage() {
                       </svg>
                     </div>
                     <div>
-                      <p className="font-semibold">Mon – Sat, 9 AM – 8 PM</p>
+                      <p className="font-semibold">Mon – Fri, 9 AM – 6:30 PM</p>
                       <p className="text-white/60 text-sm">Extended hours for your convenience</p>
                     </div>
                   </div>

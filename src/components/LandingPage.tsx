@@ -53,7 +53,7 @@ const ui = {
     ],
     clinicTitle: "Visit Our Kendall Clinic",
     clinicDesc: "Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming atmosphere where children feel comfortable from the moment they walk in.",
-    hours: "Mon–Sat 9AM–8PM",
+    hours: "Mon–Fri 9AM–6:30PM",
     alt: ["Build-A-Block Therapy lobby in Kendall, FL", "Build-A-Block Therapy front desk in Kendall, FL", "Build-A-Block ABA therapy room in Kendall, FL"],
     insuranceTitle: "We Accept Your Insurance",
     insuranceSub: "We verify your benefits for free and explain your coverage before anything starts.",
@@ -95,7 +95,7 @@ const ui = {
     ],
     clinicTitle: "Visite Nuestra Clínica en Kendall",
     clinicDesc: "Nuestra clínica fue diseñada pensando en su hijo: colores alegres, áreas de juego organizadas y un ambiente acogedor donde los niños se sienten cómodos desde que entran.",
-    hours: "Lun–Sáb 9AM–8PM",
+    hours: "Lun–Vie 9AM–6:30PM",
     alt: ["Vestíbulo de Build-A-Block Therapy en Kendall, FL", "Recepción de Build-A-Block Therapy en Kendall, FL", "Sala de terapia ABA de Build-A-Block en Kendall, FL"],
     insuranceTitle: "Aceptamos Su Seguro",
     insuranceSub: "Verificamos sus beneficios gratis y le explicamos su cobertura antes de comenzar.",
@@ -290,7 +290,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                 {content.hero.badge}
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-dark leading-[1.15] mb-5">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-dark leading-[1.15] mb-5 text-balance">
                 {content.hero.h1Before}
                 <span className="text-blue">{content.hero.h1Highlight}</span>
                 {content.hero.h1After}

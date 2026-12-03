@@ -60,7 +60,7 @@ export const generalEn: LandingContent = {
   hero: {
     badge: "Now Accepting New Clients",
     h1Before: "ABA Therapy in Kendall & Miami, Built Around ",
-    h1Highlight: "Your Child",
+    h1Highlight: "Your\u00a0Child",
     h1After: "",
     sub: "One-on-one ABA therapy for children with autism, at home, at school or in our Kendall clinic. Board-certified, bilingual team. Most insurance accepted.",
   },
@@ -79,7 +79,7 @@ export const diagnosisEn: LandingContent = {
   hero: {
     badge: "Free Consultation",
     h1Before: "Your Child Was Just Diagnosed With Autism. ",
-    h1Highlight: "Here's What Comes Next.",
+    h1Highlight: "Here's What Comes\u00a0Next.",
     h1After: "",
     sub: "A new diagnosis brings a lot of questions. We walk you through insurance, assessment and starting ABA therapy, one step at a time, in English or Spanish.",
   },
@@ -104,7 +104,7 @@ export const settingsEn: LandingContent = {
   hero: {
     badge: "Now Accepting New Clients",
     h1Before: "ABA Therapy at Home, at School, or in ",
-    h1Highlight: "Our Kendall Clinic",
+    h1Highlight: "Our Kendall\u00a0Clinic",
     h1After: "",
     sub: "Your child learns in the place that works best for them. One-on-one ABA therapy for children with autism from a board-certified, bilingual team. Most insurance accepted.",
   },
@@ -123,7 +123,7 @@ export const generalEs: LandingContent = {
   hero: {
     badge: "Aceptamos Nuevos Clientes",
     h1Before: "Terapia ABA en Kendall y Miami, Diseñada Para ",
-    h1Highlight: "Su Hijo",
+    h1Highlight: "Su\u00a0Hijo",
     h1After: "",
     sub: "Terapia ABA individual para niños con autismo, en casa, en la escuela o en nuestra clínica de Kendall. Equipo bilingüe y certificado. Aceptamos la mayoría de los seguros.",
   },

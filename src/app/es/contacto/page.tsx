@@ -166,7 +166,7 @@ export default function ContactoPage() {
                       </svg>
                     </div>
                     <div>
-                      <p className="font-semibold">Lun – Sáb, 9 AM – 8 PM</p>
+                      <p className="font-semibold">Lun – Vie, 9 AM – 6:30 PM</p>
                       <p className="text-white/60 text-sm">Horario extendido para su conveniencia</p>
                     </div>
                   </div>
