@@ -1,0 +1,400 @@
+"use client";
+
+import { useState, FormEvent } from "react";
+import type { LandingContent, LandingBlock } from "./landingContent";
+
+const PHONE_HREF = "tel:+13057412218";
+const PHONE = "(305) 741-2218";
+const ADDRESS = "7990 SW 117th Ave, Suite 134, Kendall, FL 33183";
+
+const insuranceLogos = [
+  { name: "Cigna", logo: "/images/insurance/cigna.png" },
+  { name: "Aetna", logo: "/images/insurance/aetna.png" },
+  { name: "Anthem BCBS", logo: "/images/insurance/anthem.png" },
+  { name: "United Healthcare", logo: "/images/insurance/uhc.png" },
+  { name: "Humana", logo: "/images/insurance/humana.png" },
+  { name: "Oscar Health", logo: "/images/insurance/oscar.png" },
+  { name: "AvMed", logo: "/images/insurance/avmed.png" },
+  { name: "Florida Blue", logo: "/images/insurance/floridablue.png" },
+];
+
+const insurers = [
+  "Cigna", "Aetna", "Florida Blue", "Anthem BCBS", "AvMed",
+  "Oscar Health", "Humana", "United Healthcare", "Florida VPK", "Step Up for Students",
+];
+
+const ui = {
+  en: {
+    callBar: "Call Now for a Free Consultation:",
+    badges: ["10+ Years Experience", "Board Certified (BCBA)", "Bilingual Team", "Most Insurance Accepted"],
+    formTitle: "Get Your Free Consultation",
+    formSub: "We respond within 24 hours",
+    name: "Your Name *",
+    phone: "Phone *",
+    email: "Email (optional)",
+    insurance: "Insurance (optional)",
+    other: "Other",
+    noIns: "No Insurance / Self-Pay",
+    submit: "Get My Free Consultation",
+    sending: "Sending...",
+    formNote: "No obligation. We'll verify your insurance for free.",
+    error: "Something went wrong and your request wasn't sent. Please try again or call us at",
+    thanks: "Thank You!",
+    thanksMsg: "We'll reach out within 24 hours to discuss your child's needs.",
+    callNow: "Call Now:",
+    settingsTitle: "Therapy Where Your Child Learns Best",
+    settings: [
+      { title: "At Home", desc: "Sessions in your home, where daily routines happen. Your child builds skills in a familiar place and you see the strategies firsthand." },
+      { title: "At School", desc: "We work alongside your child's teachers so progress carries into the classroom, from behavior plans to IEP support." },
+      { title: "In Our Kendall Clinic", desc: "Bright, organized play areas designed for children, with our team on site. " + ADDRESS + "." },
+    ],
+    clinicTitle: "Visit Our Kendall Clinic",
+    clinicDesc: "Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming atmosphere where children feel comfortable from the moment they walk in.",
+    hours: "Mon–Sat 9AM–8PM",
+    alt: ["Build-A-Block Therapy lobby in Kendall, FL", "Build-A-Block Therapy front desk in Kendall, FL", "Build-A-Block ABA therapy room in Kendall, FL"],
+    insuranceTitle: "We Accept Your Insurance",
+    insuranceSub: "We verify your benefits for free and explain your coverage before anything starts.",
+    insuranceMore: "+ Florida VPK, Step Up for Students, and more",
+    foundersTitle: "Meet Our Founders",
+    founders: [
+      { name: "Kristel Arauz, MS, BCBA", role: "Co-Founder, Board Certified Behavior Analyst", desc: "Over 10 years of experience with children with developmental disabilities. Master's in Applied Behavior Analysis. Bilingual." },
+      { name: "Ana Jacome, BS", role: "Co-Founder", desc: "Over 10 years of hands-on experience with children and teens on the autism spectrum, across clinic, home, community and school settings." },
+    ],
+    faqTitle: "Questions Parents Ask Us",
+    rights: "All rights reserved.",
+  },
+  es: {
+    callBar: "Llame Ahora para una Consulta Gratuita:",
+    badges: ["Más de 10 Años de Experiencia", "Certificación BCBA", "Equipo Bilingüe", "Aceptamos la Mayoría de Seguros"],
+    formTitle: "Solicite su Consulta Gratuita",
+    formSub: "Respondemos en 24 horas",
+    name: "Su Nombre *",
+    phone: "Teléfono *",
+    email: "Correo (opcional)",
+    insurance: "Seguro (opcional)",
+    other: "Otro",
+    noIns: "Sin Seguro / Pago Privado",
+    submit: "Solicitar Consulta Gratuita",
+    sending: "Enviando...",
+    formNote: "Sin compromiso. Verificamos su seguro gratis.",
+    error: "Algo salió mal y su solicitud no se envió. Inténtelo de nuevo o llámenos al",
+    thanks: "¡Gracias!",
+    thanksMsg: "Nos comunicaremos en 24 horas para hablar de las necesidades de su hijo.",
+    callNow: "Llame Ahora:",
+    settingsTitle: "Terapia Donde Su Hijo Aprende Mejor",
+    settings: [
+      { title: "En Casa", desc: "Sesiones en su hogar, donde ocurren las rutinas diarias. Su hijo aprende en un lugar conocido y usted ve las estrategias de cerca." },
+      { title: "En la Escuela", desc: "Trabajamos junto a los maestros de su hijo para que el progreso llegue al salón de clases, con planes de conducta y apoyo en el IEP." },
+      { title: "En Nuestra Clínica de Kendall", desc: "Áreas de juego alegres y organizadas, diseñadas para niños, con nuestro equipo presente. " + ADDRESS + "." },
+    ],
+    clinicTitle: "Visite Nuestra Clínica en Kendall",
+    clinicDesc: "Nuestra clínica fue diseñada pensando en su hijo: colores alegres, áreas de juego organizadas y un ambiente acogedor donde los niños se sienten cómodos desde que entran.",
+    hours: "Lun–Sáb 9AM–8PM",
+    alt: ["Vestíbulo de Build-A-Block Therapy en Kendall, FL", "Recepción de Build-A-Block Therapy en Kendall, FL", "Sala de terapia ABA de Build-A-Block en Kendall, FL"],
+    insuranceTitle: "Aceptamos Su Seguro",
+    insuranceSub: "Verificamos sus beneficios gratis y le explicamos su cobertura antes de comenzar.",
+    insuranceMore: "+ Florida VPK, Step Up for Students y más",
+    foundersTitle: "Conozca a Nuestras Fundadoras",
+    founders: [
+      { name: "Kristel Arauz, MS, BCBA", role: "Cofundadora, Analista de Conducta Certificada", desc: "Más de 10 años de experiencia con niños con discapacidades del desarrollo. Maestría en Análisis de Conducta Aplicado. Bilingüe." },
+      { name: "Ana Jacome, BS", role: "Cofundadora", desc: "Más de 10 años de experiencia directa con niños y adolescentes en el espectro autista, en clínica, hogar, comunidad y escuela." },
+    ],
+    faqTitle: "Preguntas Frecuentes de los Padres",
+    rights: "Todos los derechos reservados.",
+  },
+};
+
+const inputClass =
+  "w-full px-4 py-3.5 rounded-xl border border-blue-light/40 bg-warm-white text-dark placeholder:text-gray/50 text-sm";
+
+export default function LandingPage({ content }: { content: LandingContent }) {
+  const t = ui[content.lang];
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("sending");
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    try {
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
+      });
+      if (!res.ok) {
+        setStatus("error");
+        return;
+      }
+    } catch {
+      setStatus("error");
+      return;
+    }
+    // Only count a conversion once Netlify has actually received the lead.
+    setStatus("success");
+    form.reset();
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "conversion", { send_to: "AW-18074058844/TEv8CMe_spscENyAsapD", event_category: "lead", event_label: content.pageKey });
+      window.gtag("event", "generate_lead", { event_category: "form", event_label: content.pageKey });
+    }
+  };
+
+  const sections: Record<LandingBlock, React.ReactNode> = {
+    settings: (
+      <section key="settings" className="py-14 bg-warm-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{t.settingsTitle}</h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            {t.settings.map((s) => (
+              <div key={s.title} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20">
+                <h3 className="font-bold text-dark text-lg mb-2">{s.title}</h3>
+                <p className="text-gray text-sm leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ),
+    steps: (
+      <section key="steps" className="py-14 bg-cream">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{content.stepsTitle}</h2>
+          <ol className="space-y-4">
+            {content.steps.map((s, i) => (
+              <li key={s.title} className="bg-white rounded-2xl p-5 shadow-sm border border-blue-light/20 flex gap-4 items-start">
+                <span className="w-9 h-9 shrink-0 rounded-full bg-blue text-white font-bold flex items-center justify-center">{i + 1}</span>
+                <div>
+                  <h3 className="font-bold text-dark mb-1">{s.title}</h3>
+                  <p className="text-gray text-sm leading-relaxed">{s.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="text-center text-dark font-semibold mt-8">{content.stepsNote}</p>
+          <div className="text-center mt-6">
+            <a href={PHONE_HREF} className="btn-primary justify-center">{t.callNow} {PHONE}</a>
+          </div>
+        </div>
+      </section>
+    ),
+    clinic: (
+      <section key="clinic" className="py-14 bg-warm-white">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">{t.clinicTitle}</h2>
+              <p className="text-gray leading-relaxed mb-4">{t.clinicDesc}</p>
+              <p className="text-dark text-sm font-semibold">{ADDRESS}</p>
+              <p className="text-gray text-sm">{t.hours}</p>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {["/images/bab-lobby.png", "/images/bab-front-desk.png", "/images/therapy-room.jpg"].map((src, i) => (
+                <div key={src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={t.alt[i]} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    ),
+    insurance: (
+      <section key="insurance" className="py-14 bg-cream">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark mb-3">{t.insuranceTitle}</h2>
+          <p className="text-gray mb-8">{t.insuranceSub}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+            {insuranceLogos.map((p) => (
+              <div key={p.name} className="bg-white rounded-2xl p-4 flex flex-col items-center justify-center gap-2 shadow-sm border border-blue-light/20 min-h-[80px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.logo} alt={p.name} className="h-7 w-auto object-contain max-w-[100px]" loading="lazy" />
+                <span className="text-[10px] font-semibold text-gray">{p.name}</span>
+              </div>
+            ))}
+          </div>
+          <p className="text-gray text-sm">{t.insuranceMore}</p>
+        </div>
+      </section>
+    ),
+    founders: (
+      <section key="founders" className="py-14 bg-warm-white">
+        <div className="max-w-4xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{t.foundersTitle}</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {t.founders.map((f, i) => (
+              <div key={f.name} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20 flex gap-4 items-start">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={i === 0 ? "/images/kristel-arauz.jpg" : "/images/ana-jacome.jpg"}
+                  alt={f.name}
+                  className="w-20 h-20 rounded-2xl object-cover shadow-sm shrink-0"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 className="font-bold text-dark">{f.name}</h3>
+                  <p className="text-blue text-xs font-semibold mb-2">{f.role}</p>
+                  <p className="text-gray text-sm leading-relaxed">{f.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ),
+    faq: (
+      <section key="faq" className="py-14 bg-cream">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{t.faqTitle}</h2>
+          <div className="space-y-3">
+            {content.faqs.map((f) => (
+              <details key={f.q} className="bg-white rounded-2xl shadow-sm border border-blue-light/20 group">
+                <summary className="cursor-pointer list-none p-5 font-bold text-dark flex justify-between items-center gap-4">
+                  {f.q}
+                  <span className="text-blue text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="px-5 pb-5 text-gray text-sm leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    ),
+  };
+
+  return (
+    <div className="min-h-screen bg-warm-white" lang={content.lang}>
+      {/* Sticky top bar */}
+      <div className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
+        <a href={PHONE_HREF} className="hover:underline">
+          {t.callBar} {PHONE}
+        </a>
+      </div>
+
+      {/* Hero */}
+      <section className="bg-gradient-to-br from-warm-white via-blue-lightest to-cream py-10 md:py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            <div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 mb-6" />
+
+              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
+                <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
+                {content.hero.badge}
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-dark leading-[1.15] mb-5">
+                {content.hero.h1Before}
+                <span className="text-blue">{content.hero.h1Highlight}</span>
+                {content.hero.h1After}
+              </h1>
+
+              <p className="text-gray text-lg leading-relaxed mb-6">{content.hero.sub}</p>
+
+              <div className="flex flex-wrap gap-3">
+                {t.badges.map((label) => (
+                  <div key={label} className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm border border-blue-light/20">
+                    <svg className="w-4 h-4 text-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                    <span className="text-xs font-semibold text-dark">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Form */}
+            <div className="lg:sticky lg:top-20">
+              <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
+                <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
+                  <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
+                  <p className="text-white/70 text-sm mt-1">{t.formSub}</p>
+                </div>
+
+                <div className="p-6">
+                  {status === "success" ? (
+                    <div className="text-center py-8">
+                      <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                      </div>
+                      <h3 className="text-xl font-bold text-dark mb-2">{t.thanks}</h3>
+                      <p className="text-gray text-sm mb-4">{t.thanksMsg}</p>
+                      <a href={PHONE_HREF} className="btn-primary justify-center w-full">
+                        {t.callNow} {PHONE}
+                      </a>
+                    </div>
+                  ) : (
+                    <form
+                      name="lp-lead"
+                      method="POST"
+                      data-netlify="true"
+                      netlify-honeypot="bot-field"
+                      onSubmit={handleSubmit}
+                      className="space-y-4"
+                    >
+                      <input type="hidden" name="form-name" value="lp-lead" />
+                      <input type="hidden" name="page" value={content.pageKey} />
+                      <p className="hidden"><label>Don&apos;t fill this out: <input name="bot-field" /></label></p>
+
+                      <input name="parentName" type="text" required placeholder={t.name} aria-label={t.name} className={inputClass} />
+                      <input name="phone" type="tel" required placeholder={t.phone} aria-label={t.phone} className={inputClass} />
+                      <input name="email" type="email" placeholder={t.email} aria-label={t.email} className={inputClass} />
+                      <select name="insurance" aria-label={t.insurance} className={inputClass} defaultValue="">
+                        <option value="">{t.insurance}</option>
+                        {insurers.map((ins) => (
+                          <option key={ins} value={ins}>{ins}</option>
+                        ))}
+                        <option value="Other">{t.other}</option>
+                        <option value="No Insurance / Self-Pay">{t.noIns}</option>
+                      </select>
+
+                      <button
+                        type="submit"
+                        disabled={status === "sending"}
+                        className="btn-primary w-full justify-center text-lg !py-4 disabled:opacity-60"
+                      >
+                        {status === "sending" ? t.sending : t.submit}
+                      </button>
+
+                      {status === "error" && (
+                        <p className="text-red-600 text-sm text-center">
+                          {t.error}{" "}
+                          <a href={PHONE_HREF} className="font-bold underline">{PHONE}</a>.
+                        </p>
+                      )}
+
+                      <p className="text-center text-[11px] text-gray/50">{t.formNote}</p>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {content.blocks.map((b) => sections[b])}
+
+      {/* Final CTA */}
+      <section className="bg-gradient-to-r from-blue to-blue-dark py-14">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{content.finalTitle}</h2>
+          <p className="text-white/70 text-lg mb-8">{content.finalSub}</p>
+          <a href={PHONE_HREF} className="btn-primary text-xl !py-5 !px-10">{PHONE}</a>
+          <p className="text-white/50 text-sm mt-4">
+            {ADDRESS} &bull; {t.hours}
+          </p>
+        </div>
+      </section>
+
+      <div className="bg-dark py-6 px-6 text-center">
+        <p className="text-white/30 text-xs">
+          &copy; {new Date().getFullYear()} Build-A-Block Children Therapy Solutions Inc. {t.rights}
+        </p>
+      </div>
+    </div>
+  );
+}
