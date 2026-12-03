@@ -273,7 +273,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
       {/* Sticky top bar */}
       <div className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
         <a href={PHONE_HREF} className="hover:underline">
-          {t.callBar} {PHONE}
+          {t.callBar} <span className="whitespace-nowrap">{PHONE}</span>
         </a>
       </div>
 
