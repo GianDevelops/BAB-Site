@@ -130,8 +130,8 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <div className="text-white/80 text-sm">
-                  <p>Mon – Sat</p>
-                  <p>9:00 AM – 8:00 PM</p>
+                  <p>Mon – Fri</p>
+                  <p>9:00 AM – 6:30 PM</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
