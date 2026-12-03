@@ -25,6 +25,7 @@ const text = {
     noIns: "No Insurance / Self-Pay",
     submit: "Request Free Consultation",
     callUs: "Or call us directly at",
+    error: "Something went wrong and your request wasn\u2019t sent. Please try again or call us at",
   },
   es: {
     title: "Consulta Gratuita",
@@ -41,6 +42,7 @@ const text = {
     noIns: "Sin Seguro / Pago Privado",
     submit: "Solicitar Consulta Gratuita",
     callUs: "O ll\u00e1menos directamente al",
+    error: "Algo sali\u00f3 mal y su solicitud no se envi\u00f3. Int\u00e9ntelo de nuevo o ll\u00e1menos al",
   },
 };
 
@@ -48,6 +50,7 @@ export default function LeadPopup() {
   const [show, setShow] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState(false);
   const pathname = usePathname();
   const isSpanish = pathname.startsWith("/es");
   const t = isSpanish ? text.es : text.en;
@@ -73,21 +76,29 @@ export default function LeadPopup() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
+    setError(false);
+
     try {
       const res = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
       });
-      setSubmitted(true);
-      sessionStorage.setItem("bab-popup-dismissed", "true");
-      // Only count a conversion once Netlify has actually received the lead.
-      if (res.ok && typeof window !== "undefined" && typeof window.gtag === "function") {
-        window.gtag("event", "conversion", { send_to: "AW-18074058844/TEv8CMe_spscENyAsapD", event_category: "lead", event_label: "popup_form" });
-        window.gtag("event", "generate_lead", { event_category: "form", event_label: "popup_form" });
+      if (!res.ok) {
+        setError(true);
+        return;
       }
     } catch {
-      setSubmitted(true);
+      setError(true);
+      return;
+    }
+
+    // Only show "Thank you" and count a conversion once Netlify has actually received the lead.
+    setSubmitted(true);
+    sessionStorage.setItem("bab-popup-dismissed", "true");
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "conversion", { send_to: "AW-18074058844/TEv8CMe_spscENyAsapD", event_category: "lead", event_label: "popup_form" });
+      window.gtag("event", "generate_lead", { event_category: "form", event_label: "popup_form" });
     }
   };
 
@@ -196,6 +207,13 @@ export default function LeadPopup() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
                 </button>
+
+                {error && (
+                  <p className="text-red-600 text-sm text-center">
+                    {t.error}{" "}
+                    <a href="tel:+13057412218" className="font-bold underline">(305) 741-2218</a>.
+                  </p>
+                )}
 
                 <p className="text-center text-[11px] text-gray/60">
                   {t.callUs}{" "}
