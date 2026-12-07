@@ -188,7 +188,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
     clinic: (
       <section key="clinic" className="py-14 bg-warm-white">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
+          <div className="grid lg:grid-cols-[2fr_3fr] gap-10 items-center">
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">{t.clinicTitle}</h2>
               <p className="text-gray leading-relaxed mb-4">{t.clinicDesc}</p>
@@ -197,7 +197,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
             </div>
             <div className="grid grid-cols-3 gap-3">
               {["/images/bab-lobby-web.jpg", "/images/bab-front-desk-web.jpg", "/images/therapy-room-web.jpg"].map((src, i) => (
-                <div key={src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                <div key={src} className="aspect-square lg:aspect-[5/4] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt={t.alt[i]} className="w-full h-full object-cover" loading="lazy" />
                 </div>

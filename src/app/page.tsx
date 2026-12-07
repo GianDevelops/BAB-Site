@@ -210,7 +210,7 @@ export default function Home() {
       {/* ===== OUR SPACE ===== */}
       <section className="py-20 bg-gradient-to-b from-warm-white to-cream">
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-[2fr_3fr] gap-12 items-center">
             {/* Left — text */}
             <div>
               <span className="text-orange font-semibold text-sm uppercase tracking-wider">Visit Our Clinic</span>
@@ -232,15 +232,15 @@ export default function Home() {
 
             {/* Right — photos */}
             <div className="grid grid-cols-3 gap-3 items-end max-w-md lg:max-w-none lg:scale-110 origin-center">
-              <div className="aspect-square rounded-3xl overflow-hidden shadow-lg -rotate-2 hover:rotate-0 transition-transform duration-500 ring-4 ring-white">
+              <div className="aspect-square lg:aspect-[5/4] rounded-3xl overflow-hidden shadow-lg -rotate-2 hover:rotate-0 transition-transform duration-500 ring-4 ring-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/bab-lobby-web.jpg" alt="Build-A-Block Therapy lobby in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
               </div>
-              <div className="aspect-square rounded-3xl overflow-hidden shadow-xl -translate-y-3 ring-4 ring-white z-10 hover:scale-105 transition-transform duration-500">
+              <div className="aspect-square lg:aspect-[5/4] rounded-3xl overflow-hidden shadow-xl -translate-y-3 ring-4 ring-white z-10 hover:scale-105 transition-transform duration-500">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/bab-front-desk-web.jpg" alt="Build-A-Block Therapy front desk in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
               </div>
-              <div className="aspect-square rounded-3xl overflow-hidden shadow-lg rotate-2 hover:rotate-0 transition-transform duration-500 ring-4 ring-white">
+              <div className="aspect-square lg:aspect-[5/4] rounded-3xl overflow-hidden shadow-lg rotate-2 hover:rotate-0 transition-transform duration-500 ring-4 ring-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/therapy-room-web.jpg" alt="Build-A-Block ABA therapy room in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
               </div>
