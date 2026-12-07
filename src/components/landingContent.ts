@@ -1,10 +1,16 @@
-export type LandingBlock = "settings" | "steps" | "clinic" | "founders" | "insurance" | "faq";
+export type LandingBlock = "settings" | "steps" | "clinic" | "founders" | "insurance" | "faq" | "concerns";
 
 export type LandingContent = {
   lang: "en" | "es";
   /** Short id sent with the lead and the conversion event so we can tell pages apart. No personal data. */
   pageKey: string;
   hero: { badge: string; h1Before: string; h1Highlight: string; h1After: string; sub: string };
+  /** Optional. When set, the page uses the video header layout instead of the standard one. */
+  heroVideo?: { src: string; poster: string };
+  /** Optional. When true, the form asks for insurance first (one tap), then name and phone. */
+  insuranceFirst?: boolean;
+  /** Optional "what is hard right now" section, shown where blocks includes "concerns". */
+  concerns?: { title: string; sub: string; items: { worry: string; help: string }[] };
   blocks: LandingBlock[];
   stepsTitle: string;
   steps: { title: string; desc: string }[];
@@ -23,15 +29,15 @@ const stepsEn = [
 
 const faqInsurance = {
   q: "Does insurance cover ABA therapy in Florida?",
-  a: "Florida law requires most insurance plans to cover ABA therapy for children diagnosed with autism. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK and Step Up for Students, and we handle the insurance verification for you.",
+  a: "Florida law requires most insurance plans to cover ABA therapy for children diagnosed with autism. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK and Step Up for Students, and we handle the insurance verification for you. We do not accept Medicaid.",
 };
 const faqAge = {
   q: "How early can my child start?",
-  a: "Children can begin ABA therapy as early as 14 months old, and we work with children through their teenage years.",
+  a: "We work with children and teens from 18 months to 18 years old.",
 };
 const faqStart = {
   q: "How long does it take to get started?",
-  a: "Most families begin therapy within 2 to 4 weeks of their first contact with us. It starts with a free consultation by phone.",
+  a: "It starts with a free consultation by phone. From there we verify your insurance and schedule your child's assessment, and we give you a clear timeline on that first call.",
 };
 const faqWhere = {
   q: "Where does therapy take place?",
@@ -67,7 +73,7 @@ export const generalEn: LandingContent = {
   blocks: ["settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
-  stepsNote: "Most families begin therapy within 2 to 4 weeks of their first call.",
+  stepsNote: "",
   faqs: [faqInsurance, faqStart, faqWhere, faqAge, faqSwitch, faqSpanish],
   finalTitle: "Talk to Our Team Today",
   finalSub: "Call for a free, no-obligation consultation. We'll talk through your child's needs and verify your insurance benefits at no cost.",
@@ -92,7 +98,7 @@ export const diagnosisEn: LandingContent = {
     { title: "Assessment with a BCBA", desc: "A Board Certified Behavior Analyst gets to know your child and builds a plan around their strengths, needs and goals." },
     { title: "Therapy begins", desc: "One-on-one sessions at home, at school or in our Kendall clinic, with training and support for you as a parent." },
   ],
-  stepsNote: "Most families begin therapy within 2 to 4 weeks of their first call.",
+  stepsNote: "",
   faqs: [faqWhatIsAba, faqInsurance, faqAge, faqStart, faqEvaluating, faqWhere, faqSpanish],
   finalTitle: "You Don't Have to Figure This Out Alone",
   finalSub: "Call for a free, no-obligation consultation. We'll answer your questions and explain the next steps for your family.",
@@ -111,7 +117,7 @@ export const settingsEn: LandingContent = {
   blocks: ["settings", "clinic", "steps", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
-  stepsNote: "Most families begin therapy within 2 to 4 weeks of their first call.",
+  stepsNote: "",
   faqs: [faqWhere, faqInsurance, faqStart, faqAge, faqSwitch, faqSpanish],
   finalTitle: "Find the Right Setting for Your Child",
   finalSub: "Call for a free, no-obligation consultation. We'll talk through home, school and clinic options and verify your insurance at no cost.",
@@ -135,15 +141,42 @@ export const generalEs: LandingContent = {
     { title: "Evaluación con una BCBA", desc: "Una analista de conducta certificada conoce a su hijo y crea un plan según sus fortalezas, necesidades y metas." },
     { title: "Comienza la terapia", desc: "Sesiones individuales en casa, en la escuela o en nuestra clínica de Kendall, con apoyo para los padres." },
   ],
-  stepsNote: "La mayoría de las familias comienza la terapia entre 2 y 4 semanas después de la primera llamada.",
+  stepsNote: "",
   faqs: [
-    { q: "¿El seguro cubre la terapia ABA en Florida?", a: "La ley de Florida exige que la mayoría de los planes de seguro cubran la terapia ABA para niños con diagnóstico de autismo. Aceptamos Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK y Step Up for Students, y nos encargamos de verificar su seguro." },
-    { q: "¿Cuánto tiempo toma comenzar?", a: "La mayoría de las familias comienza la terapia entre 2 y 4 semanas después del primer contacto. Todo empieza con una consulta gratuita por teléfono." },
+    { q: "¿El seguro cubre la terapia ABA en Florida?", a: "La ley de Florida exige que la mayoría de los planes de seguro cubran la terapia ABA para niños con diagnóstico de autismo. Aceptamos Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK y Step Up for Students, y nos encargamos de verificar su seguro. No aceptamos Medicaid." },
+    { q: "¿Cuánto tiempo toma comenzar?", a: "Todo empieza con una consulta gratuita por teléfono. Después verificamos su seguro y programamos la evaluación de su hijo, y en esa primera llamada le damos un plazo claro." },
     { q: "¿Dónde se realiza la terapia?", a: "En su hogar, en la escuela de su hijo o en nuestra clínica en 7990 SW 117th Ave, Suite 134, en Kendall. Le ayudamos a decidir qué opción es mejor para su hijo." },
-    { q: "¿Desde qué edad puede empezar mi hijo?", a: "Los niños pueden comenzar la terapia ABA desde los 14 meses, y trabajamos con niños hasta la adolescencia." },
+    { q: "¿Desde qué edad puede empezar mi hijo?", a: "Trabajamos con niños y adolescentes desde los 18 meses hasta los 18 años." },
     { q: "¿Todo el proceso puede ser en español?", a: "Sí. Nuestro equipo es bilingüe en inglés y español, para que usted participe plenamente en el cuidado de su hijo en el idioma que prefiera." },
     { q: "¿Qué es la terapia ABA?", a: "El Análisis de Conducta Aplicado (ABA) es una terapia basada en evidencia para niños con autismo. Usa el refuerzo positivo y la enseñanza paso a paso para desarrollar la comunicación, las habilidades sociales y de la vida diaria, y reducir conductas difíciles." },
   ],
   finalTitle: "Hable Hoy con Nuestro Equipo",
   finalSub: "Llame para una consulta gratuita y sin compromiso. Hablaremos de las necesidades de su hijo y verificaremos su seguro sin costo.",
+};
+
+const faqHours = {
+  q: "How many hours a week is therapy?",
+  a: "It depends on your child. After the assessment, your BCBA recommends a weekly schedule based on your child's needs and your family's routine, and we go over it with you before anything starts.",
+};
+
+/** Experiment: the general page with a video header, an insurance-first form and a section on what parents are dealing with. Not used by any ad. */
+export const videoTestEn: LandingContent = {
+  ...generalEn,
+  pageKey: "lp_video_test",
+  heroVideo: { src: "/videos/social-skills-group.mp4", poster: "/videos/social-skills-group-poster.jpg" },
+  insuranceFirst: true,
+  blocks: ["concerns", "settings", "steps", "clinic", "insurance", "founders", "faq"],
+  concerns: {
+    title: "What Is the Hardest Part of Your Day Right Now?",
+    sub: "Every plan starts with what your family is dealing with today. These are the things parents tell us about most, and how we help.",
+    items: [
+      { worry: "\u201CWe just got the diagnosis and don\u2019t know where to start.\u201D", help: "We walk you through each step, from checking your insurance to your child\u2019s first session, and answer every question along the way." },
+      { worry: "\u201CHe isn\u2019t using words yet.\u201D", help: "We build communication one step at a time, whether that starts with sounds, signs, pictures or first words." },
+      { worry: "\u201CThe tantrums are wearing us out.\u201D", help: "We look for what is behind the behavior and teach your child a better way to ask for what they need. Parent training shows you the same strategies." },
+      { worry: "\u201CGetting dressed, meals and bedtime are a struggle.\u201D", help: "We practice daily routines in your home, where they really happen, in small steps your child can master." },
+      { worry: "\u201CShe has a hard time with other kids.\u201D", help: "Our social skills groups give children a fun, guided place to practice taking turns, sharing and making friends." },
+      { worry: "\u201CSchool keeps calling us.\u201D", help: "We work with your child\u2019s teachers so the same plan follows them into the classroom." },
+    ],
+  },
+  faqs: [faqInsurance, faqStart, faqWhere, faqAge, faqHours, faqSwitch, faqSpanish],
 };

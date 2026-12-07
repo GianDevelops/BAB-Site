@@ -32,7 +32,7 @@ export default function InsurancePage() {
           </h1>
           <p className="text-gray text-lg max-w-2xl mx-auto leading-relaxed">
             Most insurance plans cover ABA therapy in Florida. We handle the verification
-            so you can focus on what matters — your child.
+            so you can focus on what matters: your child.
           </p>
         </div>
       </section>

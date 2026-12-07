@@ -4,7 +4,7 @@ import CTABanner from "@/components/CTABanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "ABA Therapy Services in Kendall & Miami — In-Home, Telehealth & More",
+  title: "ABA Therapy Services in Kendall & Miami: In-Home, Telehealth & More",
   description:
     "Explore our ABA therapy services in Kendall and Miami-Dade County: in-home therapy, social skills groups, parent training, school consultation, tutoring, and telehealth. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/services" },
@@ -59,7 +59,7 @@ const services = [
     title: "Parent Training",
     tagline: "Empowering you to be your child's greatest advocate",
     description:
-      "You spend more time with your child than anyone. Our parent training program equips you with the ABA strategies and confidence to support your child's progress every day — not just during therapy sessions.",
+      "You spend more time with your child than anyone. Our parent training program equips you with the ABA strategies and confidence to support your child's progress every day, not just during therapy sessions.",
     details: [
       "Hands-on coaching in evidence-based ABA techniques you can use at home",
       "Strategies for improving communication and reducing challenging behaviors",

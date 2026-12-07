@@ -2,6 +2,7 @@ import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import LeadForm from "@/components/LeadForm";
+import { HeroCta, MobileCtaBar } from "@/components/LeadCta";
 
 interface AreaPageProps {
   city: string;
@@ -46,7 +47,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
     },
     {
       q: `How do I get started with ABA therapy in ${city}?`,
-      a: `Getting started is simple. Call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance, and create a personalized treatment plan. Most ${city} families begin therapy within 2-4 weeks.`,
+      a: `Getting started is simple. Call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance, and create a personalized treatment plan.`,
     },
   ];
 
@@ -130,6 +131,13 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
               <p className="text-gray text-lg leading-relaxed mb-6">
                 {intro}
               </p>
+              {/* Ad mode only: call-first buttons and a plain insurance line. */}
+              <div data-ad-only>
+                <HeroCta pageKey={`area_${slug}`} />
+                <p className="text-dark text-sm leading-relaxed mb-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">
+                  We accept Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health and Anthem BCBS, and we verify your benefits for free. We do not accept Medicaid.
+                </p>
+              </div>
               <div className="flex items-center gap-2 mb-5">
                 <div className="flex" aria-hidden="true">
                   {[...Array(5)].map((_, i) => (
@@ -368,7 +376,8 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
 
       {/* Ad mode only: closing call section and minimal footer */}
       <div data-ad-only>
-        <section className="bg-gradient-to-r from-blue to-blue-dark py-14">
+        <MobileCtaBar pageKey={`area_${slug}`} />
+        <section className="bg-gradient-to-r from-blue to-blue-dark py-14 pb-28 md:pb-14">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Talk to Our Team Today</h2>
             <p className="text-white/70 text-lg mb-8">

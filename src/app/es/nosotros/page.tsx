@@ -4,7 +4,7 @@ import CTABanner from "@/components/CTABanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Sobre Nosotros — Analistas de Comportamiento Certificados en Kendall, FL",
+  title: "Sobre Nosotros: Analistas de Comportamiento Certificados en Kendall, FL",
   description:
     "Conozca al equipo de Build-A-Block Therapy en Kendall, FL. Co-fundada por Kristel Arauz, BCBA, y Ana Jacome, BS, con más de 17 años combinados de experiencia en terapia ABA para familias en Miami-Dade.",
   alternates: { canonical: "https://buildablocktherapy.com/es/nosotros" },
@@ -36,7 +36,7 @@ export default function NosotrosPage() {
             <div>
               <span className="text-orange font-semibold text-sm uppercase tracking-wider">Nuestra Misión</span>
               <h2 className="text-3xl md:text-4xl font-bold text-dark mt-3 mb-6">
-                Más Que Terapia — Una Alianza Con Su Familia
+                Más Que Terapia: Una Alianza Con Su Familia
               </h2>
               <p className="text-gray leading-relaxed mb-6">
                 En Build-A-Block, no creemos en soluciones genéricas. Cada niño que ingresa a nuestro programa
@@ -44,8 +44,8 @@ export default function NosotrosPage() {
                 sus desafíos y las metas que más importan a su familia.
               </p>
               <p className="text-gray leading-relaxed mb-6">
-                Nuestro equipo combina experiencia clínica con compasión genuina. No somos solo terapeutas —
-                nos convertimos en parte del sistema de apoyo de su hijo, guiándolo a través de logros grandes y pequeños.
+                Nuestro equipo combina experiencia clínica con compasión genuina. No somos solo terapeutas.
+                Nos convertimos en parte del sistema de apoyo de su hijo, guiándolo a través de logros grandes y pequeños.
               </p>
               <p className="text-gray leading-relaxed">
                 Desde el momento en que nos contacta, sentirá la diferencia. Nos encargamos de la verificación del seguro,
@@ -64,7 +64,7 @@ export default function NosotrosPage() {
               {[
                 { color: "bg-blue", text: "Compasión", desc: "Cada interacción está enraizada en cuidado y comprensión genuinos." },
                 { color: "bg-orange", text: "Excelencia", desc: "Métodos basados en evidencia proporcionados por profesionales certificados." },
-                { color: "bg-yellow", text: "Individualidad", desc: "No hay dos niños iguales — no hay dos planes de tratamiento que deban serlo." },
+                { color: "bg-yellow", text: "Individualidad", desc: "No hay dos niños iguales, y no hay dos planes de tratamiento que deban serlo." },
                 { color: "bg-blue-light", text: "Familia", desc: "Empoderamos a toda la familia, no solo al niño bajo nuestro cuidado." },
               ].map((v, i) => (
                 <div key={i} className={`${v.color} rounded-3xl p-6 text-white shadow-lg card-hover ${i % 2 === 1 ? "mt-8" : ""}`}>
@@ -89,7 +89,7 @@ export default function NosotrosPage() {
 
           <div className="grid md:grid-cols-2 gap-12">
             <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-blue-light/20 card-hover">
-              <img src="/images/kristel-arauz.jpg" alt="Kristel Arauz, MS, BCBA — Co-Fundadora de Build-A-Block Therapy en Kendall, FL" className="w-28 h-28 rounded-2xl object-cover mb-6 shadow-md" />
+              <img src="/images/kristel-arauz.jpg" alt="Kristel Arauz, MS, BCBA, Co-Fundadora de Build-A-Block Therapy en Kendall, FL" className="w-28 h-28 rounded-2xl object-cover mb-6 shadow-md" />
               <h3 className="text-2xl font-bold text-dark mb-1">Kristel Arauz, MS, BCBA</h3>
               <p className="text-blue font-semibold mb-4">Co-Fundadora</p>
               <p className="text-gray leading-relaxed mb-4">
@@ -111,7 +111,7 @@ export default function NosotrosPage() {
             </div>
 
             <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-blue-light/20 card-hover">
-              <img src="/images/ana-jacome.jpg" alt="Ana Jacome, BS — Co-Fundadora de Build-A-Block Therapy en Kendall, FL" className="w-28 h-28 rounded-2xl object-cover mb-6 shadow-md" />
+              <img src="/images/ana-jacome.jpg" alt="Ana Jacome, BS, Co-Fundadora de Build-A-Block Therapy en Kendall, FL" className="w-28 h-28 rounded-2xl object-cover mb-6 shadow-md" />
               <h3 className="text-2xl font-bold text-dark mb-1">Ana Jacome, BS</h3>
               <p className="text-orange font-semibold mb-4">Co-Fundadora</p>
               <p className="text-gray leading-relaxed mb-4">

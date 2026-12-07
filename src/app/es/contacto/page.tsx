@@ -113,7 +113,7 @@ export default function ContactoPage() {
                           <option value="Consulta Escolar">Consulta Escolar</option>
                           <option value="Tutoría">Tutoría</option>
                           <option value="Telesalud">Servicios de Telesalud</option>
-                          <option value="No Estoy Seguro">No Estoy Seguro — Ayúdenme a Decidir</option>
+                          <option value="No Estoy Seguro">No Estoy Seguro (Ayúdenme a Decidir)</option>
                         </select>
                       </div>
                     </div>

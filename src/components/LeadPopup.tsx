@@ -13,7 +13,7 @@ const insuranceOptions = [
 const text = {
   en: {
     title: "Get a Free Consultation",
-    subtitle: "Take the first step — we\u2019ll call you within 24 hours.",
+    subtitle: "Take the first step. We\u2019ll call you within 24 hours.",
     thankYou: "Thank You!",
     thankYouMsg: "We\u2019ll reach out within 24 hours. Need immediate help?",
     close: "Close",
@@ -30,7 +30,7 @@ const text = {
   },
   es: {
     title: "Consulta Gratuita",
-    subtitle: "D\u00e9 el primer paso — le llamaremos en 24 horas.",
+    subtitle: "D\u00e9 el primer paso. Le llamaremos en 24 horas.",
     thankYou: "\u00a1Gracias!",
     thankYouMsg: "Nos comunicaremos en 24 horas. \u00bfNecesita ayuda inmediata?",
     close: "Cerrar",

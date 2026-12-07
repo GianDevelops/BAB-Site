@@ -98,7 +98,7 @@ const preguntas = [
   },
   {
     q: "¿Cómo empiezo con la terapia ABA para mi hijo?",
-    a: "Comenzar es simple: llámenos al (305) 741-2218 o llene nuestro formulario de contacto para una consulta gratuita. Hablaremos sobre las necesidades de su hijo, verificaremos los beneficios de su seguro y lo guiaremos en cada paso del proceso. La mayoría de las familias comienzan la terapia dentro de 2-4 semanas.",
+    a: "Comenzar es simple: llámenos al (305) 741-2218 o llene nuestro formulario de contacto para una consulta gratuita. Hablaremos sobre las necesidades de su hijo, verificaremos los beneficios de su seguro y lo guiaremos en cada paso del proceso.",
   },
 ];
 
@@ -330,7 +330,7 @@ export default function PaginaInicio() {
               <p className="text-gray leading-relaxed mb-6">
                 Build-A-Block Therapy trabaja con niños desde los 14 meses hasta la adolescencia
                 que han sido diagnosticados o están siendo evaluados por autismo y desafíos de desarrollo relacionados.
-                Si no está seguro de si su hijo califica, llámenos para una consulta gratuita — le ayudaremos a descubrirlo.
+                Si no está seguro de si su hijo califica, llámenos para una consulta gratuita y le ayudaremos a descubrirlo.
               </p>
               <Link href="/es/contacto" className="btn-primary">
                 Consulta Gratuita

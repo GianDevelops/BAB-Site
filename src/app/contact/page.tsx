@@ -184,7 +184,7 @@ export default function ContactPage() {
                           <option value="School Consultation">School Consultation</option>
                           <option value="Tutoring">Tutoring</option>
                           <option value="Telehealth">Telehealth Services</option>
-                          <option value="Not Sure">Not Sure — Help Me Decide</option>
+                          <option value="Not Sure">Not Sure (Help Me Decide)</option>
                         </select>
                       </div>
                     </div>
