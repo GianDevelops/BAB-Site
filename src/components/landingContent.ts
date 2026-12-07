@@ -37,7 +37,7 @@ const faqAge = {
 };
 const faqStart = {
   q: "How long does it take to get started?",
-  a: "Most families begin therapy within 2 to 4 weeks of their first contact with us. It starts with a free consultation by phone.",
+  a: "It starts with a free consultation by phone. From there we verify your insurance and schedule your child's assessment, and we give you a clear timeline on that first call.",
 };
 const faqWhere = {
   q: "Where does therapy take place?",
@@ -73,7 +73,7 @@ export const generalEn: LandingContent = {
   blocks: ["settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
-  stepsNote: "Most families begin therapy within 2 to 4 weeks of their first call.",
+  stepsNote: "",
   faqs: [faqInsurance, faqStart, faqWhere, faqAge, faqSwitch, faqSpanish],
   finalTitle: "Talk to Our Team Today",
   finalSub: "Call for a free, no-obligation consultation. We'll talk through your child's needs and verify your insurance benefits at no cost.",
@@ -98,7 +98,7 @@ export const diagnosisEn: LandingContent = {
     { title: "Assessment with a BCBA", desc: "A Board Certified Behavior Analyst gets to know your child and builds a plan around their strengths, needs and goals." },
     { title: "Therapy begins", desc: "One-on-one sessions at home, at school or in our Kendall clinic, with training and support for you as a parent." },
   ],
-  stepsNote: "Most families begin therapy within 2 to 4 weeks of their first call.",
+  stepsNote: "",
   faqs: [faqWhatIsAba, faqInsurance, faqAge, faqStart, faqEvaluating, faqWhere, faqSpanish],
   finalTitle: "You Don't Have to Figure This Out Alone",
   finalSub: "Call for a free, no-obligation consultation. We'll answer your questions and explain the next steps for your family.",
@@ -117,7 +117,7 @@ export const settingsEn: LandingContent = {
   blocks: ["settings", "clinic", "steps", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
-  stepsNote: "Most families begin therapy within 2 to 4 weeks of their first call.",
+  stepsNote: "",
   faqs: [faqWhere, faqInsurance, faqStart, faqAge, faqSwitch, faqSpanish],
   finalTitle: "Find the Right Setting for Your Child",
   finalSub: "Call for a free, no-obligation consultation. We'll talk through home, school and clinic options and verify your insurance at no cost.",
@@ -141,10 +141,10 @@ export const generalEs: LandingContent = {
     { title: "Evaluación con una BCBA", desc: "Una analista de conducta certificada conoce a su hijo y crea un plan según sus fortalezas, necesidades y metas." },
     { title: "Comienza la terapia", desc: "Sesiones individuales en casa, en la escuela o en nuestra clínica de Kendall, con apoyo para los padres." },
   ],
-  stepsNote: "La mayoría de las familias comienza la terapia entre 2 y 4 semanas después de la primera llamada.",
+  stepsNote: "",
   faqs: [
     { q: "¿El seguro cubre la terapia ABA en Florida?", a: "La ley de Florida exige que la mayoría de los planes de seguro cubran la terapia ABA para niños con diagnóstico de autismo. Aceptamos Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK y Step Up for Students, y nos encargamos de verificar su seguro. No aceptamos Medicaid." },
-    { q: "¿Cuánto tiempo toma comenzar?", a: "La mayoría de las familias comienza la terapia entre 2 y 4 semanas después del primer contacto. Todo empieza con una consulta gratuita por teléfono." },
+    { q: "¿Cuánto tiempo toma comenzar?", a: "Todo empieza con una consulta gratuita por teléfono. Después verificamos su seguro y programamos la evaluación de su hijo, y en esa primera llamada le damos un plazo claro." },
     { q: "¿Dónde se realiza la terapia?", a: "En su hogar, en la escuela de su hijo o en nuestra clínica en 7990 SW 117th Ave, Suite 134, en Kendall. Le ayudamos a decidir qué opción es mejor para su hijo." },
     { q: "¿Desde qué edad puede empezar mi hijo?", a: "Trabajamos con niños y adolescentes desde los 18 meses hasta los 18 años." },
     { q: "¿Todo el proceso puede ser en español?", a: "Sí. Nuestro equipo es bilingüe en inglés y español, para que usted participe plenamente en el cuidado de su hijo en el idioma que prefiera." },

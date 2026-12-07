@@ -228,7 +228,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               </li>
             ))}
           </ol>
-          <p className="text-center text-dark font-semibold mt-8">{content.stepsNote}</p>
+          {content.stepsNote && <p className="text-center text-dark font-semibold mt-8">{content.stepsNote}</p>}
           <div className="text-center mt-6">
             <a href={PHONE_HREF} className="btn-primary justify-center">{t.callNow} {PHONE}</a>
           </div>

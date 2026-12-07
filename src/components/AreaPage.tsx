@@ -47,7 +47,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
     },
     {
       q: `How do I get started with ABA therapy in ${city}?`,
-      a: `Getting started is simple. Call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance, and create a personalized treatment plan. Most ${city} families begin therapy within 2-4 weeks.`,
+      a: `Getting started is simple. Call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance, and create a personalized treatment plan.`,
     },
   ];
 
