@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
 
@@ -66,6 +67,7 @@ const ui = {
     ],
     faqTitle: "Questions Parents Ask Us",
     rights: "All rights reserved.",
+    fullSite: "Visit our full website",
   },
   es: {
     callBar: "Llame Ahora para una Consulta Gratuita:",
@@ -108,6 +110,7 @@ const ui = {
     ],
     faqTitle: "Preguntas Frecuentes de los Padres",
     rights: "Todos los derechos reservados.",
+    fullSite: "Visite nuestro sitio web completo",
   },
 };
 
@@ -116,6 +119,7 @@ const inputClass =
 
 export default function LandingPage({ content }: { content: LandingContent }) {
   const t = ui[content.lang];
+  const homeHref = content.lang === "es" ? "/es" : "/";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -284,8 +288,10 @@ export default function LandingPage({ content }: { content: LandingContent }) {
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-10 items-start">
             <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 mb-6" />
+              <Link href={homeHref} aria-label={t.fullSite} className="inline-block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 mb-6" />
+              </Link>
 
               <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
                 <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
@@ -408,6 +414,11 @@ export default function LandingPage({ content }: { content: LandingContent }) {
           <a href={PHONE_HREF} className="btn-primary text-xl !py-5 !px-10">{PHONE}</a>
           <p className="text-white/50 text-sm mt-4">
             {ADDRESS} &bull; {t.hours}
+          </p>
+          <p className="mt-6">
+            <Link href={homeHref} className="text-white/80 text-sm underline hover:text-white">
+              {t.fullSite}
+            </Link>
           </p>
         </div>
       </section>

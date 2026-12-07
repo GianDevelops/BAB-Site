@@ -81,7 +81,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `if(location.pathname.indexOf('/areas/')===0&&/[?&]ad=1(&|$)/.test(location.search)){document.documentElement.setAttribute('data-ad','1')}
               /* Lead source stamping: remember which ad group and keyword brought this visitor (see src/lib/leadSource.ts). */
-              try{var q=new URLSearchParams(location.search);if(q.get('gclid')||q.get('adgroup')||q.get('utm_medium')==='cpc'){sessionStorage.setItem('bab-lead-source',JSON.stringify({adgroup:q.get('adgroup')||'',keyword:q.get('utm_term')||''}))}}catch(e){}`,
+              try{var q=new URLSearchParams(location.search);if(q.get('gclid')||q.get('adgroup')||q.get('utm_medium')==='cpc'){localStorage.setItem('bab-lead-source',JSON.stringify({adgroup:q.get('adgroup')||'',keyword:q.get('utm_term')||'',ts:Date.now()}))}}catch(e){}`,
           }}
         />
         {/* Google Analytics 4 + Google Ads tag */}
