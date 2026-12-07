@@ -1,5 +1,7 @@
 import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
+import ConcernsSection from "@/components/ConcernsSection";
+import HeroBlocksVideo from "@/components/HeroBlocksVideo";
 
 const services = [
   {
@@ -110,7 +112,7 @@ export default function Home() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-24 lg:pt-36 lg:pb-32">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left content: 7 columns */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 bg-blue/10 text-blue rounded-full px-4 py-2 text-sm font-semibold mb-6">
                 <span className="w-2 h-2 bg-orange rounded-full animate-pulse" />
                 Serving Miami-Dade County
@@ -163,38 +165,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right visual: 5 columns, grid-based blocks (not absolute) */}
-            <div className="lg:col-span-5">
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none">
-                <div className="bg-blue rounded-3xl shadow-xl shadow-blue/20 p-8 flex items-center justify-center aspect-square animate-float">
-                  <div className="text-white text-center">
-                    <div className="text-5xl font-bold font-display">10+</div>
-                    <div className="text-sm opacity-80 mt-2">Years of Experience</div>
-                  </div>
-                </div>
-                <div className="bg-orange rounded-2xl shadow-lg shadow-orange/20 p-6 flex items-center justify-center aspect-square animate-float-slow mt-8" style={{ animationDelay: "1s" }}>
-                  <div className="text-white text-center">
-                    <div className="text-4xl font-bold font-display">BCBA</div>
-                    <div className="text-xs opacity-80 mt-2">Led Programs</div>
-                  </div>
-                </div>
-                <div className="bg-yellow rounded-2xl shadow-lg shadow-yellow/20 p-6 flex items-center justify-center aspect-square animate-float -mt-4" style={{ animationDelay: "2s" }}>
-                  <div className="text-dark text-center">
-                    <svg className="w-10 h-10 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-                    </svg>
-                    <div className="text-sm font-bold">Family-Centered</div>
-                  </div>
-                </div>
-                <div className="bg-blue-light rounded-3xl shadow-lg p-6 flex items-center justify-center aspect-square animate-float-slow -mt-4" style={{ animationDelay: "0.5s" }}>
-                  <div className="text-blue-dark text-center">
-                    <svg className="w-10 h-10 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819" />
-                    </svg>
-                    <div className="text-sm font-bold">In-Home Therapy</div>
-                  </div>
-                </div>
-              </div>
+            {/* Right visual: the four blocks, which move aside to reveal a session clip */}
+            <div className="lg:col-span-6">
+              <HeroBlocksVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" />
             </div>
           </div>
         </div>
@@ -206,6 +179,9 @@ export default function Home() {
           </svg>
         </div>
       </section>
+
+      {/* ===== WHAT PARENTS ARE DEALING WITH ===== */}
+      <ConcernsSection />
 
       {/* ===== OUR SPACE ===== */}
       <section className="py-20 bg-gradient-to-b from-warm-white to-cream">

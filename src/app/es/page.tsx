@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
+import ConcernsSection from "@/components/ConcernsSection";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const servicios = [
@@ -212,6 +213,8 @@ export default function PaginaInicio() {
           </svg>
         </div>
       </section>
+
+      <ConcernsSection lang="es" />
 
       {/* POR QUÉ ELEGIRNOS */}
       <section className="py-20 bg-warm-white relative">

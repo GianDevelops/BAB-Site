@@ -68,7 +68,7 @@ const faqHours = {
   a: "It depends on your child. After the assessment, your BCBA recommends a weekly schedule based on your child's needs and your family's routine, and we go over it with you before anything starts.",
 };
 
-const concernsEn = {
+export const concernsEn = {
     title: "What Is the Hardest Part of Your Day Right Now?",
     sub: "Every plan starts with what your family is dealing with today. These are the things parents tell us about most, and how we help.",
     items: [
@@ -81,7 +81,7 @@ const concernsEn = {
     ],
   };
 
-const concernsEs = {
+export const concernsEs = {
   title: "\u00bfCu\u00e1l Es la Parte M\u00e1s Dif\u00edcil de Su D\u00eda en Este Momento?",
   sub: "Cada plan comienza con lo que su familia est\u00e1 viviendo hoy. Esto es lo que m\u00e1s nos cuentan los padres, y c\u00f3mo ayudamos.",
   items: [
