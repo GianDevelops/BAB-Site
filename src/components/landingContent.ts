@@ -60,9 +60,46 @@ const faqSwitch = {
   a: "Yes. Families change providers for many reasons. Call us and we will explain how the transition works with your insurance.",
 };
 
+
+const videoEn = { src: "/videos/social-skills-group.mp4", poster: "/videos/social-skills-group-poster.jpg" };
+
+const faqHours = {
+  q: "How many hours a week is therapy?",
+  a: "It depends on your child. After the assessment, your BCBA recommends a weekly schedule based on your child's needs and your family's routine, and we go over it with you before anything starts.",
+};
+
+const concernsEn = {
+    title: "What Is the Hardest Part of Your Day Right Now?",
+    sub: "Every plan starts with what your family is dealing with today. These are the things parents tell us about most, and how we help.",
+    items: [
+      { worry: "\u201CWe just got the diagnosis and don\u2019t know where to start.\u201D", help: "We walk you through each step, from checking your insurance to your child\u2019s first session, and answer every question along the way." },
+      { worry: "\u201CHe isn\u2019t using words yet.\u201D", help: "We build communication one step at a time, whether that starts with sounds, signs, pictures or first words." },
+      { worry: "\u201CThe tantrums are wearing us out.\u201D", help: "We look for what is behind the behavior and teach your child a better way to ask for what they need. Parent training shows you the same strategies." },
+      { worry: "\u201CGetting dressed, meals and bedtime are a struggle.\u201D", help: "We practice daily routines in your home, where they really happen, in small steps your child can master." },
+      { worry: "\u201CShe has a hard time with other kids.\u201D", help: "Our social skills groups give children a fun, guided place to practice taking turns, sharing and making friends." },
+      { worry: "\u201CSchool keeps calling us.\u201D", help: "We work with your child\u2019s teachers so the same plan follows them into the classroom." },
+    ],
+  };
+
+const concernsEs = {
+  title: "\u00bfCu\u00e1l Es la Parte M\u00e1s Dif\u00edcil de Su D\u00eda en Este Momento?",
+  sub: "Cada plan comienza con lo que su familia est\u00e1 viviendo hoy. Esto es lo que m\u00e1s nos cuentan los padres, y c\u00f3mo ayudamos.",
+  items: [
+    { worry: "\u201CAcabamos de recibir el diagn\u00f3stico y no sabemos por d\u00f3nde empezar.\u201D", help: "Le guiamos en cada paso, desde verificar su seguro hasta la primera sesi\u00f3n de su hijo, y respondemos todas sus preguntas." },
+    { worry: "\u201CTodav\u00eda no usa palabras.\u201D", help: "Desarrollamos la comunicaci\u00f3n paso a paso, ya sea que comience con sonidos, se\u00f1as, im\u00e1genes o primeras palabras." },
+    { worry: "\u201CLas rabietas nos tienen agotados.\u201D", help: "Buscamos qu\u00e9 hay detr\u00e1s de la conducta y le ense\u00f1amos a su hijo una mejor manera de pedir lo que necesita. En el entrenamiento para padres usted aprende las mismas estrategias." },
+    { worry: "\u201CVestirse, comer y la hora de dormir son una lucha.\u201D", help: "Practicamos las rutinas diarias en su hogar, donde realmente ocurren, en pasos peque\u00f1os que su hijo puede dominar." },
+    { worry: "\u201CLe cuesta relacionarse con otros ni\u00f1os.\u201D", help: "Nuestros grupos de habilidades sociales ofrecen un espacio divertido y guiado para practicar turnos, compartir y hacer amigos." },
+    { worry: "\u201CDe la escuela nos llaman a cada rato.\u201D", help: "Trabajamos con los maestros de su hijo para que el mismo plan lo acompa\u00f1e en el sal\u00f3n de clases." },
+  ],
+};
+
 export const generalEn: LandingContent = {
   lang: "en",
   pageKey: "lp_general",
+  heroVideo: videoEn,
+  insuranceFirst: true,
+  concerns: concernsEn,
   hero: {
     badge: "Now Accepting New Clients",
     h1Before: "ABA Therapy in Kendall & Miami, Built Around ",
@@ -70,11 +107,11 @@ export const generalEn: LandingContent = {
     h1After: "",
     sub: "One-on-one ABA therapy for children with autism, at home, at school or in our Kendall clinic. Board-certified, bilingual team. Most insurance accepted.",
   },
-  blocks: ["settings", "steps", "clinic", "insurance", "founders", "faq"],
+  blocks: ["concerns", "settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
   stepsNote: "",
-  faqs: [faqInsurance, faqStart, faqWhere, faqAge, faqSwitch, faqSpanish],
+  faqs: [faqInsurance, faqStart, faqWhere, faqAge, faqHours, faqSwitch, faqSpanish],
   finalTitle: "Talk to Our Team Today",
   finalSub: "Call for a free, no-obligation consultation. We'll talk through your child's needs and verify your insurance benefits at no cost.",
 };
@@ -82,6 +119,9 @@ export const generalEn: LandingContent = {
 export const diagnosisEn: LandingContent = {
   lang: "en",
   pageKey: "lp_diagnosis",
+  heroVideo: videoEn,
+  insuranceFirst: true,
+  concerns: concernsEn,
   hero: {
     badge: "Free Consultation",
     h1Before: "Your Child Was Just Diagnosed With Autism. ",
@@ -89,7 +129,7 @@ export const diagnosisEn: LandingContent = {
     h1After: "",
     sub: "A new diagnosis brings a lot of questions. We walk you through insurance, assessment and starting ABA therapy, one step at a time, in English or Spanish.",
   },
-  blocks: ["steps", "settings", "faq", "insurance", "clinic", "founders"],
+  blocks: ["concerns", "steps", "settings", "faq", "insurance", "clinic", "founders"],
   stepsTitle: "Your Next Steps, One at a Time",
   steps: [
     { title: "Talk to us, free", desc: "Call or send the form. Tell us where you are in the process and we will explain your options in plain language. No obligation." },
@@ -99,7 +139,7 @@ export const diagnosisEn: LandingContent = {
     { title: "Therapy begins", desc: "One-on-one sessions at home, at school or in our Kendall clinic, with training and support for you as a parent." },
   ],
   stepsNote: "",
-  faqs: [faqWhatIsAba, faqInsurance, faqAge, faqStart, faqEvaluating, faqWhere, faqSpanish],
+  faqs: [faqWhatIsAba, faqInsurance, faqAge, faqHours, faqStart, faqEvaluating, faqWhere, faqSpanish],
   finalTitle: "You Don't Have to Figure This Out Alone",
   finalSub: "Call for a free, no-obligation consultation. We'll answer your questions and explain the next steps for your family.",
 };
@@ -107,6 +147,9 @@ export const diagnosisEn: LandingContent = {
 export const settingsEn: LandingContent = {
   lang: "en",
   pageKey: "lp_settings",
+  heroVideo: videoEn,
+  insuranceFirst: true,
+  concerns: concernsEn,
   hero: {
     badge: "Now Accepting New Clients",
     h1Before: "ABA Therapy at Home, at School, or in ",
@@ -114,11 +157,11 @@ export const settingsEn: LandingContent = {
     h1After: "",
     sub: "Your child learns in the place that works best for them. One-on-one ABA therapy for children with autism from a board-certified, bilingual team. Most insurance accepted.",
   },
-  blocks: ["settings", "clinic", "steps", "insurance", "founders", "faq"],
+  blocks: ["settings", "concerns", "clinic", "steps", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
   stepsNote: "",
-  faqs: [faqWhere, faqInsurance, faqStart, faqAge, faqSwitch, faqSpanish],
+  faqs: [faqWhere, faqInsurance, faqStart, faqAge, faqHours, faqSwitch, faqSpanish],
   finalTitle: "Find the Right Setting for Your Child",
   finalSub: "Call for a free, no-obligation consultation. We'll talk through home, school and clinic options and verify your insurance at no cost.",
 };
@@ -126,6 +169,9 @@ export const settingsEn: LandingContent = {
 export const generalEs: LandingContent = {
   lang: "es",
   pageKey: "lp_es",
+  heroVideo: videoEn,
+  insuranceFirst: true,
+  concerns: concernsEs,
   hero: {
     badge: "Aceptamos Nuevos Clientes",
     h1Before: "Terapia ABA en Kendall y Miami, Diseñada Para ",
@@ -133,7 +179,7 @@ export const generalEs: LandingContent = {
     h1After: "",
     sub: "Terapia ABA individual para niños con autismo, en casa, en la escuela o en nuestra clínica de Kendall. Equipo bilingüe y certificado. Aceptamos la mayoría de los seguros.",
   },
-  blocks: ["settings", "steps", "clinic", "insurance", "founders", "faq"],
+  blocks: ["concerns", "settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "Cómo Empezar",
   steps: [
     { title: "Consulta gratuita", desc: "Llámenos o envíe el formulario. Le escuchamos, respondemos sus preguntas y le explicamos cómo funciona la terapia ABA. Sin compromiso." },
@@ -147,6 +193,7 @@ export const generalEs: LandingContent = {
     { q: "¿Cuánto tiempo toma comenzar?", a: "Todo empieza con una consulta gratuita por teléfono. Después verificamos su seguro y programamos la evaluación de su hijo, y en esa primera llamada le damos un plazo claro." },
     { q: "¿Dónde se realiza la terapia?", a: "En su hogar, en la escuela de su hijo o en nuestra clínica en 7990 SW 117th Ave, Suite 134, en Kendall. Le ayudamos a decidir qué opción es mejor para su hijo." },
     { q: "¿Desde qué edad puede empezar mi hijo?", a: "Trabajamos con niños y adolescentes desde los 18 meses hasta los 18 años." },
+    { q: "¿Cuántas horas a la semana es la terapia?", a: "Depende de su hijo. Después de la evaluación, su BCBA recomienda un horario semanal según las necesidades de su hijo y la rutina de su familia, y lo revisamos con usted antes de comenzar." },
     { q: "¿Todo el proceso puede ser en español?", a: "Sí. Nuestro equipo es bilingüe en inglés y español, para que usted participe plenamente en el cuidado de su hijo en el idioma que prefiera." },
     { q: "¿Qué es la terapia ABA?", a: "El Análisis de Conducta Aplicado (ABA) es una terapia basada en evidencia para niños con autismo. Usa el refuerzo positivo y la enseñanza paso a paso para desarrollar la comunicación, las habilidades sociales y de la vida diaria, y reducir conductas difíciles." },
   ],
@@ -154,29 +201,17 @@ export const generalEs: LandingContent = {
   finalSub: "Llame para una consulta gratuita y sin compromiso. Hablaremos de las necesidades de su hijo y verificaremos su seguro sin costo.",
 };
 
-const faqHours = {
-  q: "How many hours a week is therapy?",
-  a: "It depends on your child. After the assessment, your BCBA recommends a weekly schedule based on your child's needs and your family's routine, and we go over it with you before anything starts.",
-};
-
-/** Experiment: the general page with a video header, an insurance-first form and a section on what parents are dealing with. Not used by any ad. */
-export const videoTestEn: LandingContent = {
-  ...generalEn,
-  pageKey: "lp_video_test",
-  heroVideo: { src: "/videos/social-skills-group.mp4", poster: "/videos/social-skills-group-poster.jpg" },
-  insuranceFirst: true,
-  blocks: ["concerns", "settings", "steps", "clinic", "insurance", "founders", "faq"],
-  concerns: {
-    title: "What Is the Hardest Part of Your Day Right Now?",
-    sub: "Every plan starts with what your family is dealing with today. These are the things parents tell us about most, and how we help.",
-    items: [
-      { worry: "\u201CWe just got the diagnosis and don\u2019t know where to start.\u201D", help: "We walk you through each step, from checking your insurance to your child\u2019s first session, and answer every question along the way." },
-      { worry: "\u201CHe isn\u2019t using words yet.\u201D", help: "We build communication one step at a time, whether that starts with sounds, signs, pictures or first words." },
-      { worry: "\u201CThe tantrums are wearing us out.\u201D", help: "We look for what is behind the behavior and teach your child a better way to ask for what they need. Parent training shows you the same strategies." },
-      { worry: "\u201CGetting dressed, meals and bedtime are a struggle.\u201D", help: "We practice daily routines in your home, where they really happen, in small steps your child can master." },
-      { worry: "\u201CShe has a hard time with other kids.\u201D", help: "Our social skills groups give children a fun, guided place to practice taking turns, sharing and making friends." },
-      { worry: "\u201CSchool keeps calling us.\u201D", help: "We work with your child\u2019s teachers so the same plan follows them into the classroom." },
-    ],
-  },
-  faqs: [faqInsurance, faqStart, faqWhere, faqAge, faqHours, faqSwitch, faqSpanish],
-};
+/** City pages in ad mode use the same template as the landing pages, with the city in the headline. */
+export function areaLanding(city: string, slug: string): LandingContent {
+  return {
+    ...generalEn,
+    pageKey: `area_${slug}`,
+    hero: {
+      badge: generalEn.hero.badge,
+      h1Before: "ABA Therapy in ",
+      h1Highlight: city,
+      h1After: ", Built Around Your\u00a0Child",
+      sub: `One-on-one ABA therapy for children with autism in ${city}, at home, at school or in our Kendall clinic. Board-certified, bilingual team. Most insurance accepted.`,
+    },
+  };
+}

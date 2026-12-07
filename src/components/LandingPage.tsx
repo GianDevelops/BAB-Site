@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState, FormEvent } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState, FormEvent } from "react";
 import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
 import { HeroCta, MobileCtaBar } from "./LeadCta";
@@ -35,6 +34,17 @@ const ui = {
     details: "Add insurance or a note (optional)",
     privacy: "Your information stays private and is only used to contact you.",
     privacyLink: "Privacy Policy",
+    step1: "Step 1 of 2",
+    step2: "Step 2 of 2",
+    insQuestion: "What insurance does your child have?",
+    insHint: "One tap, then your name and phone. We verify your benefits for free.",
+    insLabel: "Insurance:",
+    change: "Change",
+    insOther: "Other private plan",
+    insSelfPay: "Self-pay / no insurance",
+    insNotSure: "Not sure",
+    playVideo: "Play video",
+    pauseVideo: "Pause video",
     insuranceLine: "We accept Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health and Anthem BCBS, and we verify your benefits for free. We do not accept Medicaid.",
     ledBy: "Founded and led by Kristel Arauz, BCBA, and Ana Jacome",
     name: "Your Name *",
@@ -83,6 +93,17 @@ const ui = {
     details: "Agregar seguro o un mensaje (opcional)",
     privacy: "Su información es privada y solo se usa para contactarle.",
     privacyLink: "Política de Privacidad",
+    step1: "Paso 1 de 2",
+    step2: "Paso 2 de 2",
+    insQuestion: "\u00bfQu\u00e9 seguro tiene su hijo?",
+    insHint: "Un toque, luego su nombre y tel\u00e9fono. Verificamos sus beneficios gratis.",
+    insLabel: "Seguro:",
+    change: "Cambiar",
+    insOther: "Otro plan privado",
+    insSelfPay: "Pago privado / sin seguro",
+    insNotSure: "No estoy seguro",
+    playVideo: "Reproducir video",
+    pauseVideo: "Pausar video",
     insuranceLine: "Aceptamos Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health y Anthem BCBS, y verificamos sus beneficios gratis. No aceptamos Medicaid.",
     ledBy: "Fundada y dirigida por Kristel Arauz, BCBA, y Ana Jacome",
     name: "Su Nombre *",
@@ -128,15 +149,33 @@ const ui = {
 const inputClass =
   "w-full px-4 py-3.5 rounded-xl border border-blue-light/40 bg-warm-white text-dark placeholder:text-gray/50 text-sm";
 
-export default function LandingPage({ content }: { content: LandingContent }) {
+export default function LandingPage({
+  content,
+  formId = "consultation",
+  embedded = false,
+}: {
+  content: LandingContent;
+  /** Id of the form wrapper. City pages pass their own so it never clashes with the page's regular form. */
+  formId?: string;
+  /** True when rendered inside a city page for ad visitors: the headline is not the page's h1. */
+  embedded?: boolean;
+}) {
+  const Heading = embedded ? "h2" : "h1";
   const t = ui[content.lang];
-  const homeHref = content.lang === "es" ? "/es" : "/";
+  const homeHref = content.lang === "es" ? "/es/" : "/";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPaused, setVideoPaused] = useState(false);
   // Insurance-first form: null until the parent taps an insurance.
   const [pickedIns, setPickedIns] = useState<string | null>(null);
-  const insChoices = [...insurers, "Other private plan", "Self-pay / no insurance", "Not sure"];
+  const insChoices = [...insurers, t.insOther, t.insSelfPay, t.insNotSure];
+  // Load and start the clip only when it is actually on screen (a city page keeps this layout hidden for non-ad visitors).
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !content.heroVideo || v.offsetParent === null) return;
+    v.src = content.heroVideo.src;
+    v.play().catch(() => {});
+  }, [content.heroVideo]);
   const toggleVideo = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -193,7 +232,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
             ))}
           </div>
           <div className="text-center mt-8">
-            <a href="#consultation" className="btn-primary justify-center">{t.formTitle}</a>
+            <a href={`#${formId}`} className="btn-primary justify-center">{t.formTitle}</a>
           </div>
         </div>
       </section>
@@ -321,7 +360,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   };
 
   const formCard = (
-            <div id="consultation" className="lg:sticky lg:top-20 scroll-mt-16">
+            <div id={formId} className="lg:sticky lg:top-20 scroll-mt-16">
               <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
                 <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
                   <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
@@ -344,8 +383,8 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                     </div>
                   ) : content.insuranceFirst && pickedIns === null ? (
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-orange mb-2">Step 1 of 2</p>
-                      <p className="font-bold text-dark mb-4">What insurance does your child have?</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-orange mb-2">{t.step1}</p>
+                      <p className="font-bold text-dark mb-4">{t.insQuestion}</p>
                       <div className="flex flex-wrap gap-2">
                         {insChoices.map((ins) => (
                           <button
@@ -358,7 +397,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                           </button>
                         ))}
                       </div>
-                      <p className="text-xs text-gray mt-4">One tap, then your name and phone. We verify your benefits for free.</p>
+                      <p className="text-xs text-gray mt-4">{t.insHint}</p>
                     </div>
                   ) : (
                     <form
@@ -375,9 +414,9 @@ export default function LandingPage({ content }: { content: LandingContent }) {
 
                       {content.insuranceFirst && (
                         <p className="text-sm text-gray">
-                          <span className="text-xs font-bold uppercase tracking-wider text-orange block mb-1">Step 2 of 2</span>
-                          Insurance: <span className="font-semibold text-dark">{pickedIns}</span>{" "}
-                          <button type="button" onClick={() => setPickedIns(null)} className="text-blue underline">Change</button>
+                          <span className="text-xs font-bold uppercase tracking-wider text-orange block mb-1">{t.step2}</span>
+                          {t.insLabel} <span className="font-semibold text-dark">{pickedIns}</span>{" "}
+                          <button type="button" onClick={() => setPickedIns(null)} className="text-blue underline">{t.change}</button>
                           <input type="hidden" name="insurance" value={pickedIns ?? ""} />
                         </p>
                       )}
@@ -440,28 +479,26 @@ export default function LandingPage({ content }: { content: LandingContent }) {
       <div className="max-w-6xl mx-auto lg:px-6">
         <div className="grid lg:grid-cols-[5fr_3fr_4fr] lg:gap-8 lg:items-center">
           {/* Phones: logo, then the clip in its own frame with nothing on it, then the words. */}
-          <Link href={homeHref} aria-label={t.fullSite} className="lg:hidden row-start-1 px-6 mb-4 inline-block">
+          <a href={homeHref} aria-label={t.fullSite} className="lg:hidden row-start-1 px-6 mb-4 inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
-          </Link>
+          </a>
 
           <div className="relative row-start-2 mx-6 aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white lg:row-start-1 lg:col-start-2 lg:mx-0 lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:rotate-1">
             <video
               ref={videoRef}
               className="absolute inset-0 w-full h-full object-cover"
-              src={content.heroVideo.src}
               poster={content.heroVideo.poster}
-              autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-hidden="true"
             />
             <button
               type="button"
               onClick={toggleVideo}
-              aria-label={videoPaused ? "Play video" : "Pause video"}
+              aria-label={videoPaused ? t.playVideo : t.pauseVideo}
               className="absolute z-20 top-3 right-3 w-9 h-9 rounded-full bg-dark/60 text-white text-xs font-bold flex items-center justify-center"
             >
               {videoPaused ? "▶" : "❚❚"}
@@ -469,10 +506,10 @@ export default function LandingPage({ content }: { content: LandingContent }) {
           </div>
 
           <div className="row-start-3 px-6 pt-6 pb-8 lg:row-start-1 lg:col-start-1 lg:p-0">
-            <Link href={homeHref} aria-label={t.fullSite} className="hidden lg:inline-block mb-6">
+            <a href={homeHref} aria-label={t.fullSite} className="hidden lg:inline-block mb-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-20" />
-            </Link>
+            </a>
 
             <div className="flex">
               <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
@@ -481,11 +518,11 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-dark leading-[1.15] mb-4 text-balance">
+            <Heading className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-dark leading-[1.15] mb-4 text-balance">
               {content.hero.h1Before}
               <span className="text-blue">{content.hero.h1Highlight}</span>
               {content.hero.h1After}
-            </h1>
+            </Heading>
 
             <p className="text-gray text-base lg:text-lg leading-relaxed mb-6">{content.hero.sub}</p>
 
@@ -493,7 +530,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               <a href={PHONE_HREF} className="btn-primary justify-center">
                 {t.callNow} {PHONE}
               </a>
-              <a href="#consultation" className="lg:hidden btn-outline justify-center">
+              <a href={`#${formId}`} className="lg:hidden btn-outline justify-center">
                 {t.formTitle}
               </a>
             </div>
@@ -524,7 +561,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
 
   return (
     <div className="min-h-screen bg-warm-white pb-20 md:pb-0" lang={content.lang}>
-      <MobileCtaBar lang={content.lang} pageKey={content.pageKey} />
+      <MobileCtaBar lang={content.lang} pageKey={content.pageKey} formId={formId} />
       {/* Sticky top bar */}
       <div className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
         <a href={PHONE_HREF} className="hover:underline">
@@ -540,10 +577,10 @@ export default function LandingPage({ content }: { content: LandingContent }) {
           <div className="max-w-6xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-10 items-start">
               <div>
-                <Link href={homeHref} aria-label={t.fullSite} className="inline-block">
+                <a href={homeHref} aria-label={t.fullSite} className="inline-block">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 mb-6" />
-                </Link>
+                </a>
 
                 <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
                   <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
@@ -613,9 +650,9 @@ export default function LandingPage({ content }: { content: LandingContent }) {
             {ADDRESS} &bull; {t.hours}
           </p>
           <p className="mt-6">
-            <Link href={homeHref} className="text-white/80 text-sm underline hover:text-white">
+            <a href={homeHref} className="text-white/80 text-sm underline hover:text-white">
               {t.fullSite}
-            </Link>
+            </a>
           </p>
         </div>
       </section>

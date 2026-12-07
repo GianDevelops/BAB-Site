@@ -57,12 +57,12 @@ export function HeroCta({ lang = "en", pageKey }: { lang?: Lang; pageKey: string
  * Hides itself while the form is on screen so it never covers the form.
  * Also reports two anonymous steps: the form came into view, and someone started typing in it.
  */
-export function MobileCtaBar({ lang = "en", pageKey }: { lang?: Lang; pageKey: string }) {
+export function MobileCtaBar({ lang = "en", pageKey, formId = "consultation" }: { lang?: Lang; pageKey: string; formId?: string }) {
   const t = text[lang];
   const [formVisible, setFormVisible] = useState(false);
 
   useEffect(() => {
-    const form = document.getElementById("consultation");
+    const form = document.getElementById(formId);
     if (!form) return;
     let viewed = false;
     let started = false;
@@ -88,7 +88,7 @@ export function MobileCtaBar({ lang = "en", pageKey }: { lang?: Lang; pageKey: s
       io.disconnect();
       form.removeEventListener("focusin", onFocus);
     };
-  }, [pageKey]);
+  }, [pageKey, formId]);
 
   return (
     <div
@@ -100,7 +100,7 @@ export function MobileCtaBar({ lang = "en", pageKey }: { lang?: Lang; pageKey: s
       <a href={PHONE_HREF} onClick={() => track("lp_cta_click", pageKey, "bar_call")} className="btn-primary justify-center !px-3 !py-3 text-base">
         {t.barCall}
       </a>
-      <a href="#consultation" onClick={() => track("lp_cta_click", pageKey, "bar_callback")} className="btn-secondary justify-center !px-3 !py-3 text-base">
+      <a href={`#${formId}`} onClick={() => track("lp_cta_click", pageKey, "bar_callback")} className="btn-secondary justify-center !px-3 !py-3 text-base">
         {t.barForm}
       </a>
     </div>

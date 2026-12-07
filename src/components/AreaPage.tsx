@@ -2,6 +2,8 @@ import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import LeadForm from "@/components/LeadForm";
+import LandingPage from "@/components/LandingPage";
+import { areaLanding } from "@/components/landingContent";
 import { HeroCta, MobileCtaBar } from "@/components/LeadCta";
 
 interface AreaPageProps {
@@ -53,7 +55,15 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
 
   return (
     <>
-      {/* Ad mode only (?ad=1): pinned call bar. Hidden for normal visitors. */}
+      {/* Ad mode only (?ad=1): the same template as the ad landing pages, with this city in the headline.
+          Hidden for normal visitors, who get the regular page below. */}
+      <div data-ad-only data-nosnippet>
+        <LandingPage content={areaLanding(city, slug)} formId="ad-consultation" embedded />
+      </div>
+
+      {/* The regular city page. Hidden in ad mode. */}
+      <div data-site-chrome className="contents">
+      {/* Old ad-mode call bar (now inside the hidden regular page, kept for reference only). */}
       <div data-ad-only className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
         <a href="tel:+13057412218" className="hover:underline">
           Call Now for a Free Consultation: <span className="whitespace-nowrap">(305) 741-2218</span>
@@ -395,6 +405,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         <div className="bg-dark py-6 px-6 text-center">
           <p className="text-white/30 text-xs">&copy; {new Date().getFullYear()} Build-A-Block Children Therapy Solutions Inc. All rights reserved.</p>
         </div>
+      </div>
       </div>
     </>
   );
