@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
+import HeroBlocksVideo from "@/components/HeroBlocksVideo";
 import ConcernsSection from "@/components/ConcernsSection";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -128,7 +129,7 @@ export default function PaginaInicio() {
       <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-24 lg:pt-36 lg:pb-32">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 bg-blue/10 text-blue rounded-full px-4 py-2 text-sm font-semibold mb-6">
                 <span className="w-2 h-2 bg-orange rounded-full animate-pulse" />
                 Sirviendo el condado de Miami-Dade
@@ -179,31 +180,8 @@ export default function PaginaInicio() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none">
-                <div className="bg-blue rounded-3xl shadow-xl shadow-blue/20 p-8 flex items-center justify-center aspect-square animate-float">
-                  <div className="text-white text-center">
-                    <div className="text-5xl font-bold font-display">10+</div>
-                    <div className="text-sm opacity-80 mt-2">Años de Experiencia</div>
-                  </div>
-                </div>
-                <div className="bg-orange rounded-2xl shadow-lg shadow-orange/20 p-6 flex items-center justify-center aspect-square animate-float-slow mt-8">
-                  <div className="text-white text-center">
-                    <div className="text-4xl font-bold font-display">BCBA</div>
-                    <div className="text-xs opacity-80 mt-2">Programas Certificados</div>
-                  </div>
-                </div>
-                <div className="bg-yellow rounded-2xl shadow-lg shadow-yellow/20 p-6 flex items-center justify-center aspect-square animate-float -mt-4">
-                  <div className="text-dark text-center">
-                    <div className="text-sm font-bold">Centrado en la Familia</div>
-                  </div>
-                </div>
-                <div className="bg-blue-light rounded-3xl shadow-lg p-6 flex items-center justify-center aspect-square animate-float-slow -mt-4">
-                  <div className="text-blue-dark text-center">
-                    <div className="text-sm font-bold">Terapia en el Hogar</div>
-                  </div>
-                </div>
-              </div>
+            <div className="lg:col-span-6">
+              <HeroBlocksVideo lang="es" src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" />
             </div>
           </div>
         </div>
