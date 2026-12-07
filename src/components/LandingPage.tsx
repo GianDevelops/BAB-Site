@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useRef, useState, FormEvent } from "react";
 import Link from "next/link";
 import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
@@ -121,6 +121,19 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   const t = ui[content.lang];
   const homeHref = content.lang === "es" ? "/es" : "/";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPaused, setVideoPaused] = useState(false);
+  const toggleVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play();
+      setVideoPaused(false);
+    } else {
+      v.pause();
+      setVideoPaused(true);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -274,63 +287,8 @@ export default function LandingPage({ content }: { content: LandingContent }) {
     ),
   };
 
-  return (
-    <div className="min-h-screen bg-warm-white" lang={content.lang}>
-      {/* Sticky top bar */}
-      <div className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
-        <a href={PHONE_HREF} className="hover:underline">
-          {t.callBar} <span className="whitespace-nowrap">{PHONE}</span>
-        </a>
-      </div>
-
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-warm-white via-blue-lightest to-cream py-10 md:py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-10 items-start">
-            <div>
-              <Link href={homeHref} aria-label={t.fullSite} className="inline-block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 mb-6" />
-              </Link>
-
-              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
-                <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
-                {content.hero.badge}
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-dark leading-[1.15] mb-5 text-balance">
-                {content.hero.h1Before}
-                <span className="text-blue">{content.hero.h1Highlight}</span>
-                {content.hero.h1After}
-              </h1>
-
-              <p className="text-gray text-lg leading-relaxed mb-6">{content.hero.sub}</p>
-
-              <div className="flex items-center gap-2 mb-5">
-                <div className="flex" aria-hidden="true">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
-                    </svg>
-                  ))}
-                </div>
-                <span className="text-sm text-gray font-medium">{t.google}</span>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                {t.badges.map((label) => (
-                  <div key={label} className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm border border-blue-light/20">
-                    <svg className="w-4 h-4 text-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
-                    <span className="text-xs font-semibold text-dark">{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Form */}
-            <div className="lg:sticky lg:top-20">
+  const formCard = (
+            <div id="consultation" className="lg:sticky lg:top-20 scroll-mt-16">
               <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
                 <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
                   <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
@@ -400,9 +358,149 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                 </div>
               </div>
             </div>
+  );
+
+  // Experimental header: a muted, looping clip of a real group session.
+  // Phones: the clip fills the header behind the headline. Desktop: it sits in a frame between the text and the form.
+  const videoHero = content.heroVideo ? (
+    <section className="relative overflow-hidden bg-dark lg:bg-transparent lg:bg-gradient-to-br lg:from-warm-white lg:via-blue-lightest lg:to-cream lg:py-16">
+      <div className="max-w-6xl mx-auto lg:px-6">
+        <div className="lg:grid lg:grid-cols-[5fr_3fr_4fr] lg:gap-8 lg:items-center">
+          <div className="relative z-10 px-6 pt-8 pb-10 min-h-[78svh] flex flex-col justify-end lg:min-h-0 lg:block lg:p-0">
+            <Link href={homeHref} aria-label={t.fullSite} className="inline-block self-start bg-white/95 rounded-2xl px-3 py-2 mb-auto lg:bg-transparent lg:p-0 lg:mb-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-10 lg:h-14" />
+            </Link>
+
+            <div className="inline-flex self-start items-center gap-2 bg-orange text-white lg:bg-orange/10 lg:text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4 mt-6 lg:mt-0">
+              <span className="w-1.5 h-1.5 bg-white lg:bg-orange rounded-full animate-pulse" />
+              {content.hero.badge}
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-white lg:text-dark leading-[1.15] mb-4 text-balance">
+              {content.hero.h1Before}
+              <span className="text-yellow lg:text-blue">{content.hero.h1Highlight}</span>
+              {content.hero.h1After}
+            </h1>
+
+            <p className="text-white/90 lg:text-gray text-base lg:text-lg leading-relaxed mb-6">{content.hero.sub}</p>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 mb-5">
+              <a href={PHONE_HREF} className="btn-primary justify-center">
+                {t.callNow} {PHONE}
+              </a>
+              <a href="#consultation" className="lg:hidden inline-flex items-center justify-center rounded-full border-2 border-white text-white font-bold px-6 py-3">
+                {t.formTitle}
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <div className="flex" aria-hidden="true">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
+                  </svg>
+                ))}
+              </div>
+              <span className="text-sm text-white/90 lg:text-gray font-medium">{t.google}</span>
+            </div>
           </div>
+
+          <div className="absolute inset-0 lg:static lg:aspect-[9/16] lg:rounded-[2rem] lg:overflow-hidden lg:shadow-2xl lg:ring-8 lg:ring-white lg:rotate-1">
+            <video
+              ref={videoRef}
+              className="w-full h-full object-cover"
+              src={content.heroVideo.src}
+              poster={content.heroVideo.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/55 to-dark/25 lg:hidden" />
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleVideo}
+            aria-label={videoPaused ? "Play video" : "Pause video"}
+            className="absolute z-20 top-4 right-4 lg:top-auto lg:bottom-4 lg:right-6 w-9 h-9 rounded-full bg-dark/60 text-white text-xs font-bold flex items-center justify-center"
+          >
+            {videoPaused ? "▶" : "❚❚"}
+          </button>
+
+          <div className="relative z-10 bg-warm-white px-6 py-8 lg:bg-transparent lg:p-0">{formCard}</div>
         </div>
-      </section>
+      </div>
+    </section>
+  ) : null;
+
+
+  return (
+    <div className="min-h-screen bg-warm-white" lang={content.lang}>
+      {/* Sticky top bar */}
+      <div className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
+        <a href={PHONE_HREF} className="hover:underline">
+          {t.callBar} <span className="whitespace-nowrap">{PHONE}</span>
+        </a>
+      </div>
+
+      {/* Hero */}
+      {content.heroVideo ? (
+        videoHero
+      ) : (
+        <section className="bg-gradient-to-br from-warm-white via-blue-lightest to-cream py-10 md:py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="grid lg:grid-cols-2 gap-10 items-start">
+              <div>
+                <Link href={homeHref} aria-label={t.fullSite} className="inline-block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 mb-6" />
+                </Link>
+
+                <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
+                  <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
+                  {content.hero.badge}
+                </div>
+
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-dark leading-[1.15] mb-5 text-balance">
+                  {content.hero.h1Before}
+                  <span className="text-blue">{content.hero.h1Highlight}</span>
+                  {content.hero.h1After}
+                </h1>
+
+                <p className="text-gray text-lg leading-relaxed mb-6">{content.hero.sub}</p>
+
+                <div className="flex items-center gap-2 mb-5">
+                  <div className="flex" aria-hidden="true">
+                    {[...Array(5)].map((_, i) => (
+                      <svg key={i} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <span className="text-sm text-gray font-medium">{t.google}</span>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  {t.badges.map((label) => (
+                    <div key={label} className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm border border-blue-light/20">
+                      <svg className="w-4 h-4 text-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      <span className="text-xs font-semibold text-dark">{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {formCard}
+            </div>
+          </div>
+        </section>
+      )}
 
       {content.blocks.map((b) => sections[b])}
 

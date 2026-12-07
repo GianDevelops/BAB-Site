@@ -5,6 +5,8 @@ export type LandingContent = {
   /** Short id sent with the lead and the conversion event so we can tell pages apart. No personal data. */
   pageKey: string;
   hero: { badge: string; h1Before: string; h1Highlight: string; h1After: string; sub: string };
+  /** Optional. When set, the page uses the video header layout instead of the standard one. */
+  heroVideo?: { src: string; poster: string };
   blocks: LandingBlock[];
   stepsTitle: string;
   steps: { title: string; desc: string }[];
@@ -146,4 +148,11 @@ export const generalEs: LandingContent = {
   ],
   finalTitle: "Hable Hoy con Nuestro Equipo",
   finalSub: "Llame para una consulta gratuita y sin compromiso. Hablaremos de las necesidades de su hijo y verificaremos su seguro sin costo.",
+};
+
+/** Experiment: the general page with a video header. Not used by any ad. */
+export const videoTestEn: LandingContent = {
+  ...generalEn,
+  pageKey: "lp_video_test",
+  heroVideo: { src: "/videos/social-skills-group.mp4", poster: "/videos/social-skills-group-poster.jpg" },
 };
