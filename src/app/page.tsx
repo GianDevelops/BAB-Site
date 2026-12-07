@@ -97,7 +97,7 @@ const faqs = [
   },
   {
     q: "How do I get started with ABA therapy for my child?",
-    a: "Getting started is simple: call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance benefits, and guide you through every step of the process. Most families begin therapy within 2-4 weeks of initial contact.",
+    a: "Getting started is simple: call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance benefits, and guide you through every step of the process.",
   },
 ];
 

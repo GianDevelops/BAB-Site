@@ -98,7 +98,7 @@ const preguntas = [
   },
   {
     q: "¿Cómo empiezo con la terapia ABA para mi hijo?",
-    a: "Comenzar es simple: llámenos al (305) 741-2218 o llene nuestro formulario de contacto para una consulta gratuita. Hablaremos sobre las necesidades de su hijo, verificaremos los beneficios de su seguro y lo guiaremos en cada paso del proceso. La mayoría de las familias comienzan la terapia dentro de 2-4 semanas.",
+    a: "Comenzar es simple: llámenos al (305) 741-2218 o llene nuestro formulario de contacto para una consulta gratuita. Hablaremos sobre las necesidades de su hijo, verificaremos los beneficios de su seguro y lo guiaremos en cada paso del proceso.",
   },
 ];
 
