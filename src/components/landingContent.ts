@@ -23,7 +23,7 @@ const stepsEn = [
 
 const faqInsurance = {
   q: "Does insurance cover ABA therapy in Florida?",
-  a: "Florida law requires most insurance plans to cover ABA therapy for children diagnosed with autism. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK and Step Up for Students, and we handle the insurance verification for you.",
+  a: "Florida law requires most insurance plans to cover ABA therapy for children diagnosed with autism. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK and Step Up for Students, and we handle the insurance verification for you. We do not accept Medicaid.",
 };
 const faqAge = {
   q: "How early can my child start?",
@@ -137,7 +137,7 @@ export const generalEs: LandingContent = {
   ],
   stepsNote: "La mayoría de las familias comienza la terapia entre 2 y 4 semanas después de la primera llamada.",
   faqs: [
-    { q: "¿El seguro cubre la terapia ABA en Florida?", a: "La ley de Florida exige que la mayoría de los planes de seguro cubran la terapia ABA para niños con diagnóstico de autismo. Aceptamos Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK y Step Up for Students, y nos encargamos de verificar su seguro." },
+    { q: "¿El seguro cubre la terapia ABA en Florida?", a: "La ley de Florida exige que la mayoría de los planes de seguro cubran la terapia ABA para niños con diagnóstico de autismo. Aceptamos Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK y Step Up for Students, y nos encargamos de verificar su seguro. No aceptamos Medicaid." },
     { q: "¿Cuánto tiempo toma comenzar?", a: "La mayoría de las familias comienza la terapia entre 2 y 4 semanas después del primer contacto. Todo empieza con una consulta gratuita por teléfono." },
     { q: "¿Dónde se realiza la terapia?", a: "En su hogar, en la escuela de su hijo o en nuestra clínica en 7990 SW 117th Ave, Suite 134, en Kendall. Le ayudamos a decidir qué opción es mejor para su hijo." },
     { q: "¿Desde qué edad puede empezar mi hijo?", a: "Los niños pueden comenzar la terapia ABA desde los 14 meses, y trabajamos con niños hasta la adolescencia." },

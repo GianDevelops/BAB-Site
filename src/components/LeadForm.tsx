@@ -51,7 +51,7 @@ export default function LeadForm({ pageKey }: { pageKey: string }) {
     <div id="consultation" className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden text-left scroll-mt-28">
       <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
         <h2 className="text-xl font-bold text-white">Get Your Free Consultation</h2>
-        <p className="text-white/70 text-sm mt-1">We respond within 24 hours</p>
+        <p className="text-white/70 text-sm mt-1">After hours? Leave your number and we&apos;ll call you the next business day.</p>
       </div>
       <div className="p-6">
         {status === "success" ? (
@@ -62,7 +62,7 @@ export default function LeadForm({ pageKey }: { pageKey: string }) {
               </svg>
             </div>
             <h3 className="text-xl font-bold text-dark mb-2">Thank You!</h3>
-            <p className="text-gray text-sm mb-4">We&apos;ll reach out within 24 hours to discuss your child&apos;s needs.</p>
+            <p className="text-gray text-sm mb-4">We&apos;ll call you by the next business day to talk about your child&apos;s needs.</p>
             <a href="tel:+13057412218" className="btn-primary justify-center w-full">Call Now: (305) 741-2218</a>
           </div>
         ) : (
@@ -73,17 +73,26 @@ export default function LeadForm({ pageKey }: { pageKey: string }) {
 
             <input name="parentName" type="text" required placeholder="Your Name *" aria-label="Your Name" className={inputClass} />
             <input name="phone" type="tel" required placeholder="Phone *" aria-label="Phone" className={inputClass} />
-            <input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)" className={inputClass} />
             <input name="childAge" type="text" placeholder="Child's Age (optional)" aria-label="Child's Age (optional)" className={inputClass} />
-            <select name="insurance" aria-label="Insurance (optional)" className={inputClass} defaultValue="">
-              <option value="">Insurance (optional)</option>
-              {insurers.map((ins) => (
-                <option key={ins} value={ins}>{ins}</option>
-              ))}
-              <option value="Other">Other</option>
-              <option value="No Insurance / Self-Pay">No Insurance / Self-Pay</option>
-            </select>
-            <textarea name="message" rows={2} placeholder="Anything you'd like us to know? (optional)" aria-label="Anything you'd like us to know? (optional)" className={inputClass + " resize-none"} />
+
+            <details className="group">
+              <summary className="cursor-pointer list-none text-sm font-semibold text-blue flex items-center gap-2">
+                <span className="text-lg leading-none group-open:rotate-45 transition-transform">+</span>
+                Add insurance or a note (optional)
+              </summary>
+              <div className="space-y-4 mt-4">
+                <input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)" className={inputClass} />
+                <select name="insurance" aria-label="Insurance (optional)" className={inputClass} defaultValue="">
+                  <option value="">Insurance (optional)</option>
+                  {insurers.map((ins) => (
+                    <option key={ins} value={ins}>{ins}</option>
+                  ))}
+                  <option value="Other">Other</option>
+                  <option value="No Insurance / Self-Pay">No Insurance / Self-Pay</option>
+                </select>
+                <textarea name="message" rows={2} placeholder="Anything you'd like us to know? (optional)" aria-label="Anything you'd like us to know? (optional)" className={inputClass + " resize-none"} />
+              </div>
+            </details>
 
             <button type="submit" disabled={status === "sending"} className="btn-primary w-full justify-center text-lg !py-4 disabled:opacity-60">
               {status === "sending" ? "Sending..." : "Get My Free Consultation"}
@@ -96,7 +105,10 @@ export default function LeadForm({ pageKey }: { pageKey: string }) {
               </p>
             )}
 
-            <p className="text-center text-[11px] text-gray/50">No obligation. We&apos;ll verify your insurance for free.</p>
+            <p className="text-center text-xs text-gray">
+              No obligation. We&apos;ll verify your insurance for free. Your information stays private and is only used to contact you.{" "}
+              <a href="/privacy/" className="underline">Privacy Policy</a>
+            </p>
           </form>
         )}
       </div>
