@@ -234,15 +234,15 @@ export default function Home() {
             <div className="grid grid-cols-3 gap-3 items-end max-w-md lg:max-w-none lg:scale-110 origin-center">
               <div className="aspect-square rounded-3xl overflow-hidden shadow-lg -rotate-2 hover:rotate-0 transition-transform duration-500 ring-4 ring-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/bab-lobby.png" alt="Build-A-Block Therapy lobby in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
+                <img src="/images/bab-lobby-web.jpg" alt="Build-A-Block Therapy lobby in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
               </div>
               <div className="aspect-square rounded-3xl overflow-hidden shadow-xl -translate-y-3 ring-4 ring-white z-10 hover:scale-105 transition-transform duration-500">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/bab-front-desk.png" alt="Build-A-Block Therapy front desk in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
+                <img src="/images/bab-front-desk-web.jpg" alt="Build-A-Block Therapy front desk in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
               </div>
               <div className="aspect-square rounded-3xl overflow-hidden shadow-lg rotate-2 hover:rotate-0 transition-transform duration-500 ring-4 ring-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/therapy-room.jpg" alt="Build-A-Block ABA therapy room in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
+                <img src="/images/therapy-room-web.jpg" alt="Build-A-Block ABA therapy room in Kendall, FL" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
               </div>
             </div>
           </div>

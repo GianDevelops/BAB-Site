@@ -196,7 +196,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               <p className="text-gray text-sm">{t.hours}</p>
             </div>
             <div className="grid grid-cols-3 gap-3">
-              {["/images/bab-lobby.png", "/images/bab-front-desk.png", "/images/therapy-room.jpg"].map((src, i) => (
+              {["/images/bab-lobby-web.jpg", "/images/bab-front-desk-web.jpg", "/images/therapy-room-web.jpg"].map((src, i) => (
                 <div key={src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt={t.alt[i]} className="w-full h-full object-cover" loading="lazy" />
