@@ -4,6 +4,7 @@ import { useRef, useState, FormEvent } from "react";
 import Link from "next/link";
 import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
+import { HeroCta, MobileCtaBar } from "./LeadCta";
 
 const PHONE_HREF = "tel:+13057412218";
 const PHONE = "(305) 741-2218";
@@ -30,7 +31,12 @@ const ui = {
     callBar: "Call Now for a Free Consultation:",
     badges: ["10+ Years Experience", "Board Certified (BCBA)", "Bilingual Team", "Most Insurance Accepted"],
     formTitle: "Get Your Free Consultation",
-    formSub: "We respond within 24 hours",
+    formSub: "After hours? Leave your number and we'll call you the next business day.",
+    details: "Add insurance or a note (optional)",
+    privacy: "Your information stays private and is only used to contact you.",
+    privacyLink: "Privacy Policy",
+    insuranceLine: "We accept Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health and Anthem BCBS, and we verify your benefits for free. We do not accept Medicaid.",
+    ledBy: "Founded and led by Kristel Arauz, BCBA, and Ana Jacome",
     name: "Your Name *",
     phone: "Phone *",
     email: "Email (optional)",
@@ -45,7 +51,7 @@ const ui = {
     formNote: "No obligation. We'll verify your insurance for free.",
     error: "Something went wrong and your request wasn't sent. Please try again or call us at",
     thanks: "Thank You!",
-    thanksMsg: "We'll reach out within 24 hours to discuss your child's needs.",
+    thanksMsg: "We'll call you by the next business day to talk about your child's needs.",
     callNow: "Call Now:",
     settingsTitle: "Therapy Where Your Child Learns Best",
     settings: [
@@ -73,7 +79,12 @@ const ui = {
     callBar: "Llame Ahora para una Consulta Gratuita:",
     badges: ["Más de 10 Años de Experiencia", "Certificación BCBA", "Equipo Bilingüe", "Aceptamos la Mayoría de Seguros"],
     formTitle: "Solicite su Consulta Gratuita",
-    formSub: "Respondemos en 24 horas",
+    formSub: "¿Fuera de horario? Deje su número y le llamamos el siguiente día hábil.",
+    details: "Agregar seguro o un mensaje (opcional)",
+    privacy: "Su información es privada y solo se usa para contactarle.",
+    privacyLink: "Política de Privacidad",
+    insuranceLine: "Aceptamos Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health y Anthem BCBS, y verificamos sus beneficios gratis. No aceptamos Medicaid.",
+    ledBy: "Fundada y dirigida por Kristel Arauz, BCBA, y Ana Jacome",
     name: "Su Nombre *",
     phone: "Teléfono *",
     email: "Correo (opcional)",
@@ -88,7 +99,7 @@ const ui = {
     formNote: "Sin compromiso. Verificamos su seguro gratis.",
     error: "Algo salió mal y su solicitud no se envió. Inténtelo de nuevo o llámenos al",
     thanks: "¡Gracias!",
-    thanksMsg: "Nos comunicaremos en 24 horas para hablar de las necesidades de su hijo.",
+    thanksMsg: "Le llamaremos a más tardar el siguiente día hábil para hablar de las necesidades de su hijo.",
     callNow: "Llame Ahora:",
     settingsTitle: "Terapia Donde Su Hijo Aprende Mejor",
     settings: [
@@ -123,6 +134,9 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPaused, setVideoPaused] = useState(false);
+  // Insurance-first form: null until the parent taps an insurance.
+  const [pickedIns, setPickedIns] = useState<string | null>(null);
+  const insChoices = [...insurers, "Other private plan", "Medicaid", "Self-pay / no insurance", "Not sure"];
   const toggleVideo = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -165,6 +179,25 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   };
 
   const sections: Record<LandingBlock, React.ReactNode> = {
+    concerns: content.concerns ? (
+      <section key="concerns" className="py-14 bg-cream">
+        <div className="max-w-5xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-3 text-balance">{content.concerns.title}</h2>
+          <p className="text-gray text-center max-w-2xl mx-auto mb-10">{content.concerns.sub}</p>
+          <div className="grid md:grid-cols-2 gap-5">
+            {content.concerns.items.map((c) => (
+              <div key={c.worry} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20">
+                <h3 className="font-bold text-dark text-lg mb-2">{c.worry}</h3>
+                <p className="text-gray text-sm leading-relaxed">{c.help}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <a href="#consultation" className="btn-primary justify-center">{t.formTitle}</a>
+          </div>
+        </div>
+      </section>
+    ) : null,
     settings: (
       <section key="settings" className="py-14 bg-warm-white">
         <div className="max-w-6xl mx-auto px-6">
@@ -309,6 +342,35 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                         {t.callNow} {PHONE}
                       </a>
                     </div>
+                  ) : content.insuranceFirst && pickedIns === null ? (
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-orange mb-2">Step 1 of 2</p>
+                      <p className="font-bold text-dark mb-4">What insurance does your child have?</p>
+                      <div className="flex flex-wrap gap-2">
+                        {insChoices.map((ins) => (
+                          <button
+                            key={ins}
+                            type="button"
+                            onClick={() => setPickedIns(ins)}
+                            className="rounded-full border border-blue-light/60 bg-warm-white px-4 py-2.5 text-sm font-semibold text-dark hover:border-blue hover:bg-blue-lightest"
+                          >
+                            {ins}
+                          </button>
+                        ))}
+                      </div>
+                      <p className="text-xs text-gray mt-4">One tap, then your name and phone. We verify your benefits for free.</p>
+                    </div>
+                  ) : content.insuranceFirst && pickedIns === "Medicaid" ? (
+                    <div className="text-center py-4">
+                      <h3 className="text-lg font-bold text-dark mb-2">We&apos;re sorry, we can&apos;t accept Medicaid plans right now.</h3>
+                      <p className="text-gray text-sm mb-5">If your child also has private insurance, or you&apos;d like to talk about self-pay, call us and we&apos;ll help.</p>
+                      <a href={PHONE_HREF} className="btn-primary justify-center w-full mb-3">
+                        {t.callNow} {PHONE}
+                      </a>
+                      <button type="button" onClick={() => setPickedIns(null)} className="text-sm font-semibold text-blue underline">
+                        Choose a different insurance
+                      </button>
+                    </div>
                   ) : (
                     <form
                       name="lp-lead"
@@ -322,20 +384,39 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                       <input type="hidden" name="page" value={content.pageKey} />
                       <p className="hidden"><label>Don&apos;t fill this out: <input name="bot-field" /></label></p>
 
+                      {content.insuranceFirst && (
+                        <p className="text-sm text-gray">
+                          <span className="text-xs font-bold uppercase tracking-wider text-orange block mb-1">Step 2 of 2</span>
+                          Insurance: <span className="font-semibold text-dark">{pickedIns}</span>{" "}
+                          <button type="button" onClick={() => setPickedIns(null)} className="text-blue underline">Change</button>
+                          <input type="hidden" name="insurance" value={pickedIns ?? ""} />
+                        </p>
+                      )}
+
                       <input name="parentName" type="text" required placeholder={t.name} aria-label={t.name} className={inputClass} />
                       <input name="phone" type="tel" required placeholder={t.phone} aria-label={t.phone} className={inputClass} />
-                      <input name="email" type="email" placeholder={t.email} aria-label={t.email} className={inputClass} />
                       <input name="childAge" type="text" placeholder={t.childAge} aria-label={t.childAge} className={inputClass} />
-                      <select name="insurance" aria-label={t.insurance} className={inputClass} defaultValue="">
-                        <option value="">{t.insurance}</option>
-                        {insurers.map((ins) => (
-                          <option key={ins} value={ins}>{ins}</option>
-                        ))}
-                        <option value="Other">{t.other}</option>
-                        <option value="No Insurance / Self-Pay">{t.noIns}</option>
-                      </select>
 
-                      <textarea name="message" rows={2} placeholder={t.message} aria-label={t.message} className={inputClass + " resize-none"} />
+                      <details className="group">
+                        <summary className="cursor-pointer list-none text-sm font-semibold text-blue flex items-center gap-2">
+                          <span className="text-lg leading-none group-open:rotate-45 transition-transform">+</span>
+                          {t.details}
+                        </summary>
+                        <div className="space-y-4 mt-4">
+                          <input name="email" type="email" placeholder={t.email} aria-label={t.email} className={inputClass} />
+                          {!content.insuranceFirst && (
+                            <select name="insurance" aria-label={t.insurance} className={inputClass} defaultValue="">
+                              <option value="">{t.insurance}</option>
+                              {insurers.map((ins) => (
+                                <option key={ins} value={ins}>{ins}</option>
+                              ))}
+                              <option value="Other">{t.other}</option>
+                              <option value="No Insurance / Self-Pay">{t.noIns}</option>
+                            </select>
+                          )}
+                          <textarea name="message" rows={2} placeholder={t.message} aria-label={t.message} className={inputClass + " resize-none"} />
+                        </div>
+                      </details>
 
                       <button
                         type="submit"
@@ -352,7 +433,10 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                         </p>
                       )}
 
-                      <p className="text-center text-[11px] text-gray/50">{t.formNote}</p>
+                      <p className="text-center text-xs text-gray">
+                        {t.formNote} {t.privacy}{" "}
+                        <a href="/privacy/" className="underline">{t.privacyLink}</a>
+                      </p>
                     </form>
                   )}
                 </div>
@@ -404,6 +488,8 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               </div>
               <span className="text-sm text-white/90 lg:text-gray font-medium">{t.google}</span>
             </div>
+
+            <p className="hidden lg:block text-dark text-sm leading-relaxed mt-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
           </div>
 
           <div className="absolute inset-0 lg:static lg:aspect-[9/16] lg:rounded-[2rem] lg:overflow-hidden lg:shadow-2xl lg:ring-8 lg:ring-white lg:rotate-1">
@@ -431,7 +517,10 @@ export default function LandingPage({ content }: { content: LandingContent }) {
             {videoPaused ? "▶" : "❚❚"}
           </button>
 
-          <div className="relative z-10 bg-warm-white px-6 py-8 lg:bg-transparent lg:p-0">{formCard}</div>
+          <div className="relative z-10 bg-warm-white px-6 py-8 lg:bg-transparent lg:p-0">
+            <p className="lg:hidden text-dark text-sm leading-relaxed mb-5 bg-white border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
+            {formCard}
+          </div>
         </div>
       </div>
     </section>
@@ -439,7 +528,8 @@ export default function LandingPage({ content }: { content: LandingContent }) {
 
 
   return (
-    <div className="min-h-screen bg-warm-white" lang={content.lang}>
+    <div className="min-h-screen bg-warm-white pb-20 md:pb-0" lang={content.lang}>
+      <MobileCtaBar lang={content.lang} pageKey={content.pageKey} />
       {/* Sticky top bar */}
       <div className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
         <a href={PHONE_HREF} className="hover:underline">
@@ -472,6 +562,20 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                 </h1>
 
                 <p className="text-gray text-lg leading-relaxed mb-6">{content.hero.sub}</p>
+
+                <HeroCta lang={content.lang} pageKey={content.pageKey} />
+
+                <p className="text-dark text-sm leading-relaxed mb-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
+
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="flex -space-x-2 shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/kristel-arauz.jpg" alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-white" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/ana-jacome.jpg" alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-white" />
+                  </div>
+                  <span className="text-sm text-gray font-medium">{t.ledBy}</span>
+                </div>
 
                 <div className="flex items-center gap-2 mb-5">
                   <div className="flex" aria-hidden="true">

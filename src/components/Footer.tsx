@@ -181,7 +181,8 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-white/40 text-sm">
-            &copy; {new Date().getFullYear()} Build-A-Block Children Therapy Solutions Inc. All rights reserved.
+            &copy; {new Date().getFullYear()} Build-A-Block Children Therapy Solutions Inc. All rights reserved.{" "}
+            <a href="/privacy/" className="underline hover:text-white/70">Privacy Policy</a>
           </p>
           <p className="text-white/40 text-xs">
             Serving families across Miami-Dade County with love and dedication.
