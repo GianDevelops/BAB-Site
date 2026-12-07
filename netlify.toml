@@ -4,6 +4,11 @@
 
 # Old WordPress URLs -> their pages on the new site
 [[redirects]]
+  from = "/lp/test-video/*"
+  to = "/lp/aba-therapy-miami/"
+  status = 301
+
+[[redirects]]
   from = "/join-our-team/*"
   to = "/careers/"
   status = 301
