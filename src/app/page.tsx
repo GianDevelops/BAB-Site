@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
+import ConcernsSection from "@/components/ConcernsSection";
 import HeroBlocksVideo from "@/components/HeroBlocksVideo";
 
 const services = [
@@ -178,6 +179,9 @@ export default function Home() {
           </svg>
         </div>
       </section>
+
+      {/* ===== WHAT PARENTS ARE DEALING WITH ===== */}
+      <ConcernsSection />
 
       {/* ===== OUR SPACE ===== */}
       <section className="py-20 bg-gradient-to-b from-warm-white to-cream">
