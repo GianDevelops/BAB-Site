@@ -4,7 +4,7 @@ import CTABanner from "@/components/CTABanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Servicios de Terapia ABA en Kendall y Miami — En el Hogar, Telesalud y Más",
+  title: "Servicios de Terapia ABA en Kendall y Miami: En el Hogar, Telesalud y Más",
   description:
     "Explore nuestros servicios de terapia ABA en Kendall y Miami-Dade: terapia en el hogar, grupos de habilidades sociales, entrenamiento para padres, consulta escolar, tutoría y telesalud. Llame al (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/es/servicios" },

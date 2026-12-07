@@ -330,7 +330,7 @@ export default function PaginaInicio() {
               <p className="text-gray leading-relaxed mb-6">
                 Build-A-Block Therapy trabaja con niños desde los 14 meses hasta la adolescencia
                 que han sido diagnosticados o están siendo evaluados por autismo y desafíos de desarrollo relacionados.
-                Si no está seguro de si su hijo califica, llámenos para una consulta gratuita — le ayudaremos a descubrirlo.
+                Si no está seguro de si su hijo califica, llámenos para una consulta gratuita y le ayudaremos a descubrirlo.
               </p>
               <Link href="/es/contacto" className="btn-primary">
                 Consulta Gratuita

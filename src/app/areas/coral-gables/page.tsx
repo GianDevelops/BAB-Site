@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
-  title: "ABA Therapy in Coral Gables, FL — In-Home Autism Therapy",
+  title: "ABA Therapy in Coral Gables, FL: In-Home Autism Therapy",
   description: "In-home ABA therapy for children with autism in Coral Gables, FL. Individualized treatment by board-certified behavior analysts. Most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/coral-gables" },
 };

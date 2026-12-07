@@ -440,9 +440,9 @@ export default function LandingPage({ content }: { content: LandingContent }) {
       <div className="max-w-6xl mx-auto lg:px-6">
         <div className="grid lg:grid-cols-[5fr_3fr_4fr] lg:gap-8 lg:items-center">
           <div className="relative z-10 col-start-1 row-start-1 px-6 pt-6 pb-8 min-h-[86svh] flex flex-col justify-end lg:min-h-0 lg:block lg:p-0">
-            <Link href={homeHref} aria-label={t.fullSite} className="inline-block self-start bg-white/95 rounded-2xl px-3 py-2 mb-auto lg:bg-transparent lg:p-0 lg:mb-6">
+            <Link href={homeHref} aria-label={t.fullSite} className="inline-block self-start mb-auto lg:mb-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 lg:h-20" />
+              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-16 lg:h-20 [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_0_14px_rgba(255,255,255,0.7))] lg:[filter:none]" />
             </Link>
 
             <div className="inline-flex self-start items-center gap-2 bg-orange text-white lg:bg-orange/10 lg:text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4 mt-6 lg:mt-0">

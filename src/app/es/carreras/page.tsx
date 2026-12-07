@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Carreras — Empleos de BCBA y RBT en Kendall y Miami, FL",
+  title: "Carreras: Empleos de BCBA y RBT en Kendall y Miami, FL",
   description:
     "Únase a Build-A-Block Therapy en Kendall, FL. Estamos contratando BCBAs y RBTs para brindar terapia ABA a niños con autismo en Miami-Dade. Pago competitivo, capacitación mensual, horario flexible.",
   alternates: { canonical: "https://buildablocktherapy.com/es/carreras" },
@@ -51,7 +51,7 @@ const beneficios = [
   },
   {
     title: "Cultura Familiar",
-    desc: "No somos solo compañeros de trabajo — somos una familia que celebra los logros de cada uno.",
+    desc: "No somos solo compañeros de trabajo. Somos una familia que celebra los logros de cada uno.",
     bg: "bg-orange/10", color: "text-orange",
     icon: (
       <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

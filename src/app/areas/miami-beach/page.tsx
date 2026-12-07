@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
-  title: "ABA Therapy in Miami Beach, FL — In-Home Autism Therapy",
+  title: "ABA Therapy in Miami Beach, FL: In-Home Autism Therapy",
   description: "In-home ABA therapy for children with autism in Miami Beach, FL. Board-certified behavior analysts, personalized treatment. Most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/miami-beach" },
 };

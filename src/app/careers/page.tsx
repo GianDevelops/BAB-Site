@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Careers — BCBA & RBT Jobs in Kendall & Miami, FL",
+  title: "Careers: BCBA & RBT Jobs in Kendall & Miami, FL",
   description:
     "Join Build-A-Block Therapy in Kendall, FL. We're hiring BCBAs and RBTs to provide ABA therapy for children with autism in Miami-Dade County. Competitive pay, monthly training, flexible schedule.",
   alternates: { canonical: "https://buildablocktherapy.com/careers" },
@@ -54,7 +54,7 @@ const perks = [
   },
   {
     title: "Family Culture",
-    desc: "We're not just coworkers — we're a supportive family that celebrates each other's wins.",
+    desc: "We're not just coworkers. We're a supportive family that celebrates each other's wins.",
     icon: (
       <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
         <circle cx="16" cy="8" r="3.5" />
@@ -171,9 +171,9 @@ export default function CareersPage() {
           <p className="text-white text-xl md:text-2xl leading-relaxed mb-6 font-medium">
             Working at Build-A-Block is unlike any other company. The supervisors are passionate,
             the training is exceptional, and I genuinely feel like part of a family. Every day I get
-            to see children make progress — that&apos;s what keeps me going.
+            to see children make progress. That&apos;s what keeps me going.
           </p>
-          <p className="text-white/60 font-semibold">— BAB Team Member</p>
+          <p className="text-white/60 font-semibold">BAB Team Member</p>
         </div>
       </section>
 

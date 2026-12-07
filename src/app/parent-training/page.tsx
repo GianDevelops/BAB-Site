@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "ABA Parent Training in Kendall & Miami — Empower Your Family",
+  title: "ABA Parent Training in Kendall & Miami: Empower Your Family",
   description:
     "Build-A-Block Therapy offers ABA parent training for families of children with autism in Kendall and Miami-Dade County. Learn evidence-based strategies to support your child's progress at home. Call (305) 741-2218.",
   robots: { index: false, follow: true },
@@ -15,7 +15,7 @@ export default function ParentTrainingPage() {
         <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
           <span className="text-orange font-semibold text-sm uppercase tracking-wider">Parent Training</span>
           <h1 className="text-4xl md:text-5xl font-bold text-dark mt-3 mb-6">
-            ABA Parent Training — <span className="text-blue">Empowering Your Family</span>
+            ABA Parent Training: <span className="text-blue">Empowering Your Family</span>
           </h1>
           <p className="text-gray text-lg max-w-2xl mx-auto leading-relaxed">
             You are your child&apos;s greatest advocate. Our parent training program equips you with
@@ -39,7 +39,7 @@ export default function ParentTrainingPage() {
               </p>
               <p className="text-gray leading-relaxed mb-6">
                 Our BCBAs work directly with you in hands-on coaching sessions. This isn&apos;t a lecture
-                or a handout — it&apos;s practical, real-time training where you practice techniques with
+                or a handout. It&apos;s practical, real-time training where you practice techniques with
                 your child while your BCBA provides feedback and guidance. We meet you where you are and
                 build your confidence step by step.
               </p>

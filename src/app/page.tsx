@@ -55,7 +55,7 @@ const insuranceProviders = [
 
 const testimonials = [
   {
-    quote: "Build-A-Block changed our family's life. Within months, our son was communicating in ways we never thought possible. They don't just treat our child — they treat our whole family.",
+    quote: "Build-A-Block changed our family's life. Within months, our son was communicating in ways we never thought possible. They don't just treat our child. They treat our whole family.",
     name: "Maria G.",
     role: "Parent of a 5-year-old",
     stars: 5,
@@ -109,7 +109,7 @@ export default function Home() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-24 lg:pt-36 lg:pb-32">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left content — 7 columns */}
+            {/* Left content: 7 columns */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 bg-blue/10 text-blue rounded-full px-4 py-2 text-sm font-semibold mb-6">
                 <span className="w-2 h-2 bg-orange rounded-full animate-pulse" />
@@ -126,7 +126,7 @@ export default function Home() {
                 is Our Promise
               </h1>
               <p className="text-lg sm:text-xl text-gray leading-relaxed mb-8 max-w-xl">
-                Compassionate, individualized ABA therapy that helps children with autism thrive —
+                Compassionate, individualized ABA therapy that helps children with autism thrive,
                 in our clinic or your home, on your schedule, with a team that treats your family like our own.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -163,7 +163,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right visual — 5 columns, grid-based blocks (not absolute) */}
+            {/* Right visual: 5 columns, grid-based blocks (not absolute) */}
             <div className="lg:col-span-5">
               <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none">
                 <div className="bg-blue rounded-3xl shadow-xl shadow-blue/20 p-8 flex items-center justify-center aspect-square animate-float">
@@ -211,7 +211,7 @@ export default function Home() {
       <section className="py-20 bg-gradient-to-b from-warm-white to-cream">
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid lg:grid-cols-[2fr_3fr] gap-12 items-center">
-            {/* Left — text */}
+            {/* Left: text */}
             <div>
               <span className="text-orange font-semibold text-sm uppercase tracking-wider">Visit Our Clinic</span>
               <h2 className="text-3xl md:text-4xl font-bold text-dark mt-3 mb-5">
@@ -230,7 +230,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right — photos */}
+            {/* Right: photos */}
             <div className="grid grid-cols-3 gap-3 items-end max-w-md lg:max-w-none lg:scale-110 origin-center">
               <div className="aspect-square lg:aspect-[5/4] rounded-3xl overflow-hidden shadow-lg -rotate-2 hover:rotate-0 transition-transform duration-500 ring-4 ring-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -266,9 +266,9 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { title: "100% Individualized", desc: "No cookie-cutter programs here. Every treatment plan is designed specifically for your child's unique strengths and needs." },
-              { title: "Flexible Settings", desc: "We offer therapy in our Kendall clinic, in your home, at school, or via telehealth — wherever your child learns best." },
+              { title: "Flexible Settings", desc: "We offer therapy in our Kendall clinic, in your home, at school, or via telehealth, wherever your child learns best." },
               { title: "Bilingual Team", desc: "Fluent in English and Spanish. We ensure nothing is lost in translation when it comes to your child's care." },
-              { title: "Family First", desc: "We don't just work with your child — we empower your entire family with the tools to support their growth." },
+              { title: "Family First", desc: "We don't just work with your child. We empower your entire family with the tools to support their growth." },
             ].map((item, i) => (
               <div key={i} className="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 card-hover border border-blue-light/20">
                 <h3 className="text-xl font-bold text-dark mb-3">{item.title}</h3>
@@ -396,7 +396,7 @@ export default function Home() {
               <p className="text-gray leading-relaxed mb-6">
                 Build-A-Block Therapy works with children from 14 months through their teenage years
                 who have been diagnosed with or are being evaluated for autism and related developmental challenges.
-                If you&apos;re unsure whether your child qualifies, call us for a free consultation — we&apos;ll help you figure it out.
+                If you&apos;re unsure whether your child qualifies, call us for a free consultation and we&apos;ll help you figure it out.
               </p>
               <Link href="/contact" className="btn-primary">
                 Get a Free Consultation
@@ -469,7 +469,7 @@ export default function Home() {
             </h2>
             <p className="text-gray text-lg max-w-2xl mx-auto">
               Most insurance plans cover ABA therapy in Florida. We handle the verification
-              so you can focus on what matters — your child.
+              so you can focus on what matters: your child.
             </p>
           </div>
 
@@ -488,7 +488,7 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Crawlable text for SEO — visually hidden but readable by search engines */}
+          {/* Crawlable text for SEO: visually hidden but readable by search engines */}
           <p className="sr-only">
             Build-A-Block Children Therapy Solutions accepts the following insurance providers for ABA therapy in Miami:
             Cigna, Aetna, Florida Blue, Anthem Blue Cross Blue Shield, AvMed, Oscar Health, Humana,

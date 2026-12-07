@@ -4,7 +4,7 @@ import CTABanner from "@/components/CTABanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "About Us — Board Certified Behavior Analysts in Kendall, FL",
+  title: "About Us: Board Certified Behavior Analysts in Kendall, FL",
   description:
     "Meet the team at Build-A-Block Therapy in Kendall, FL. Co-founded by Kristel Arauz, BCBA, and Ana Jacome, BS, bringing 17+ combined years of ABA therapy experience to families in Miami-Dade County.",
   alternates: { canonical: "https://buildablocktherapy.com/about" },
@@ -78,7 +78,7 @@ export default function AboutPage() {
             <div>
               <span className="text-orange font-semibold text-sm uppercase tracking-wider">Our Mission</span>
               <h2 className="text-3xl md:text-4xl font-bold text-dark mt-3 mb-6">
-                More Than Therapy — A Partnership With Your Family
+                More Than Therapy: A Partnership With Your Family
               </h2>
               <p className="text-gray leading-relaxed mb-6">
                 At Build-A-Block, we don&apos;t believe in one-size-fits-all solutions. Every child who walks through
@@ -86,8 +86,8 @@ export default function AboutPage() {
                 their challenges, and the goals your family cares about most.
               </p>
               <p className="text-gray leading-relaxed mb-6">
-                Our team combines clinical expertise with genuine compassion. We&apos;re not just therapists —
-                we become part of your child&apos;s support system, guiding them through milestones big and small.
+                Our team combines clinical expertise with genuine compassion. We&apos;re not just therapists.
+                We become part of your child&apos;s support system, guiding them through milestones big and small.
               </p>
               <p className="text-gray leading-relaxed">
                 From the moment you contact us, you&apos;ll feel the difference. We handle insurance verification,
@@ -107,7 +107,7 @@ export default function AboutPage() {
               {[
                 { color: "bg-blue", text: "Compassion", icon: "💙", desc: "Every interaction is rooted in genuine care and understanding." },
                 { color: "bg-orange", text: "Excellence", icon: "⭐", desc: "Evidence-based methods delivered by credentialed professionals." },
-                { color: "bg-yellow", text: "Individuality", icon: "🧩", desc: "No two children are alike — no two treatment plans should be either." },
+                { color: "bg-yellow", text: "Individuality", icon: "🧩", desc: "No two children are alike, and no two treatment plans should be either." },
                 { color: "bg-blue-light", text: "Family", icon: "🏡", desc: "We empower the whole family, not just the child in our care." },
               ].map((v, i) => (
                 <div key={i} className={`${v.color} rounded-3xl p-6 text-white shadow-lg card-hover ${i % 2 === 1 ? "mt-8" : ""}`}>

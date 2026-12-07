@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
-  title: "ABA Therapy in Kendall, FL — In-Home Autism Therapy",
+  title: "ABA Therapy in Kendall, FL: In-Home Autism Therapy",
   description: "Build-A-Block Therapy provides in-home ABA therapy for children with autism in Kendall, FL. Board-certified behavior analysts, individualized treatment plans, most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/kendall" },
 };
