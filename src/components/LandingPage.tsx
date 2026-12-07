@@ -436,53 +436,16 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   // Experimental header: a muted, looping clip of a real group session.
   // Phones: the clip fills the header behind the headline. Desktop: it sits in a frame between the text and the form.
   const videoHero = content.heroVideo ? (
-    <section className="relative overflow-hidden bg-dark lg:bg-transparent lg:bg-gradient-to-br lg:from-warm-white lg:via-blue-lightest lg:to-cream lg:py-16">
+    <section className="bg-gradient-to-br from-warm-white via-blue-lightest to-cream pt-5 lg:py-16">
       <div className="max-w-6xl mx-auto lg:px-6">
         <div className="grid lg:grid-cols-[5fr_3fr_4fr] lg:gap-8 lg:items-center">
-          <div className="relative z-10 col-start-1 row-start-1 px-6 pt-6 pb-8 min-h-[86svh] flex flex-col justify-end lg:min-h-0 lg:block lg:p-0">
-            <Link href={homeHref} aria-label={t.fullSite} className="inline-block self-start mb-auto lg:mb-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-16 lg:h-20 [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_0_14px_rgba(255,255,255,0.7))] lg:[filter:none]" />
-            </Link>
+          {/* Phones: logo, then the clip in its own frame with nothing on it, then the words. */}
+          <Link href={homeHref} aria-label={t.fullSite} className="lg:hidden row-start-1 px-6 mb-4 inline-block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
+          </Link>
 
-            <div className="inline-flex self-start items-center gap-2 bg-orange text-white lg:bg-orange/10 lg:text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4 mt-6 lg:mt-0">
-              <span className="w-1.5 h-1.5 bg-white lg:bg-orange rounded-full animate-pulse" />
-              {content.hero.badge}
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-white lg:text-dark leading-[1.15] mb-4 text-balance">
-              {content.hero.h1Before}
-              <span className="text-yellow lg:text-blue">{content.hero.h1Highlight}</span>
-              {content.hero.h1After}
-            </h1>
-
-            <p className="text-white/90 lg:text-gray text-sm lg:text-lg leading-relaxed mb-5 lg:mb-6">{content.hero.sub}</p>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 mb-5">
-              <a href={PHONE_HREF} className="btn-primary justify-center">
-                {t.callNow} {PHONE}
-              </a>
-              <a href="#consultation" className="lg:hidden inline-flex items-center justify-center rounded-full border-2 border-white text-white font-bold px-6 py-3">
-                {t.formTitle}
-              </a>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="flex" aria-hidden="true">
-                {[...Array(5)].map((_, i) => (
-                  <svg key={i} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
-                  </svg>
-                ))}
-              </div>
-              <span className="text-sm text-white/90 lg:text-gray font-medium">{t.google}</span>
-            </div>
-
-            <p className="hidden lg:block text-dark text-sm leading-relaxed mt-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
-          </div>
-
-          {/* Phones: shares the headline's cell, so the clip is framed by the header only and shows almost whole. */}
-          <div className="relative col-start-1 row-start-1 overflow-hidden lg:col-start-2 lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:ring-white lg:rotate-1">
+          <div className="relative row-start-2 mx-6 aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white lg:row-start-1 lg:col-start-2 lg:mx-0 lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:rotate-1">
             <video
               ref={videoRef}
               className="absolute inset-0 w-full h-full object-cover"
@@ -495,19 +458,61 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               preload="metadata"
               aria-hidden="true"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/60 via-45% to-transparent to-70% lg:hidden" />
+            <button
+              type="button"
+              onClick={toggleVideo}
+              aria-label={videoPaused ? "Play video" : "Pause video"}
+              className="absolute z-20 top-3 right-3 w-9 h-9 rounded-full bg-dark/60 text-white text-xs font-bold flex items-center justify-center"
+            >
+              {videoPaused ? "▶" : "❚❚"}
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={toggleVideo}
-            aria-label={videoPaused ? "Play video" : "Pause video"}
-            className="absolute z-20 top-4 right-4 lg:top-auto lg:bottom-4 lg:right-6 w-9 h-9 rounded-full bg-dark/60 text-white text-xs font-bold flex items-center justify-center"
-          >
-            {videoPaused ? "▶" : "❚❚"}
-          </button>
+          <div className="row-start-3 px-6 pt-6 pb-8 lg:row-start-1 lg:col-start-1 lg:p-0">
+            <Link href={homeHref} aria-label={t.fullSite} className="hidden lg:inline-block mb-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-20" />
+            </Link>
 
-          <div className="relative z-10 col-start-1 row-start-2 lg:col-start-3 lg:row-start-1 bg-warm-white px-6 py-8 lg:bg-transparent lg:p-0">
+            <div className="flex">
+              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
+                {content.hero.badge}
+              </div>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-dark leading-[1.15] mb-4 text-balance">
+              {content.hero.h1Before}
+              <span className="text-blue">{content.hero.h1Highlight}</span>
+              {content.hero.h1After}
+            </h1>
+
+            <p className="text-gray text-base lg:text-lg leading-relaxed mb-6">{content.hero.sub}</p>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 mb-5">
+              <a href={PHONE_HREF} className="btn-primary justify-center">
+                {t.callNow} {PHONE}
+              </a>
+              <a href="#consultation" className="lg:hidden btn-outline justify-center">
+                {t.formTitle}
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <div className="flex" aria-hidden="true">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
+                  </svg>
+                ))}
+              </div>
+              <span className="text-sm text-gray font-medium">{t.google}</span>
+            </div>
+
+            <p className="hidden lg:block text-dark text-sm leading-relaxed mt-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
+          </div>
+
+          <div className="row-start-4 lg:col-start-3 lg:row-start-1 px-6 pb-8 lg:p-0">
             <p className="lg:hidden text-dark text-sm leading-relaxed mb-5 bg-white border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
             {formCard}
           </div>
