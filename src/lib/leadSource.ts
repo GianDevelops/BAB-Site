@@ -3,8 +3,10 @@
  *
  * Google Ads adds `adgroup=<ad group id>&utm_term=<keyword>` (plus gclid) to the
  * landing page address on every ad click. A small script in app/layout.tsx saves
- * those two values in sessionStorage when the visitor arrives. Each form then adds
- * them to the lead it sends to Netlify, so every lead says which ad it came from.
+ * those two values in localStorage, with the time, when the visitor arrives. Each
+ * form then adds them to the lead it sends to Netlify, so every lead says which ad
+ * it came from. The saved source is used for 90 days on that device (the same
+ * window Google Ads uses for the lead-form conversion), then ignored.
  *
  * Nothing here is sent to Google, and no personal data is read or stored.
  */
@@ -28,14 +30,16 @@ const AD_GROUPS: Record<string, string> = {
 };
 
 export const LEAD_SOURCE_KEY = "bab-lead-source";
+const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
 export function leadSourceFields(): { source: string; adGroup: string; keyword: string } {
   const none = { source: "Not from an ad", adGroup: "", keyword: "" };
   if (typeof window === "undefined") return none;
   try {
-    const raw = window.sessionStorage.getItem(LEAD_SOURCE_KEY);
+    const raw = window.localStorage.getItem(LEAD_SOURCE_KEY);
     if (!raw) return none;
-    const saved = JSON.parse(raw) as { adgroup?: string; keyword?: string };
+    const saved = JSON.parse(raw) as { adgroup?: string; keyword?: string; ts?: number };
+    if (typeof saved.ts !== "number" || Date.now() - saved.ts > NINETY_DAYS_MS) return none;
     const id = (saved.adgroup || "").trim();
     return {
       source: "Google ad",

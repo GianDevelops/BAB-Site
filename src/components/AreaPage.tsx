@@ -115,6 +115,14 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-10 items-start">
             <div>
+              {/* Ad mode only: logo linking to the main site. A plain <a> (full page load) on purpose: it clears ad mode so the main site shows its menu. */}
+              <div data-ad-only className="mb-6">
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a href="/" aria-label="Visit our full website" className="inline-block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
+                </a>
+              </div>
               <span className="text-orange font-semibold text-sm uppercase tracking-wider">ABA Therapy in {city}</span>
               <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-dark leading-[1.15] mt-3 mb-6 text-balance">
                 ABA Therapy for Children with Autism in <span className="text-blue">{city},&nbsp;FL</span>
@@ -369,6 +377,10 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
             </p>
             <a href="tel:+13057412218" className="btn-primary text-xl !py-5 !px-10">(305) 741-2218</a>
             <p className="text-white/50 text-sm mt-4">7990 SW 117th Ave, Suite 134, Kendall, FL 33183 &bull; Mon–Fri 9AM–6:30PM</p>
+            <p className="mt-6">
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/" className="text-white/80 text-sm underline hover:text-white">Visit our full website</a>
+            </p>
           </div>
         </section>
         <div className="bg-dark py-6 px-6 text-center">
