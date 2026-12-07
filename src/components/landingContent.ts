@@ -170,6 +170,7 @@ export const videoTestEn: LandingContent = {
     title: "What Is the Hardest Part of Your Day Right Now?",
     sub: "Every plan starts with what your family is dealing with today. These are the things parents tell us about most, and how we help.",
     items: [
+      { worry: "\u201CWe just got the diagnosis and don\u2019t know where to start.\u201D", help: "We walk you through each step, from checking your insurance to your child\u2019s first session, and answer every question along the way." },
       { worry: "\u201CHe isn\u2019t using words yet.\u201D", help: "We build communication one step at a time, whether that starts with sounds, signs, pictures or first words." },
       { worry: "\u201CThe tantrums are wearing us out.\u201D", help: "We look for what is behind the behavior and teach your child a better way to ask for what they need. Parent training shows you the same strategies." },
       { worry: "\u201CGetting dressed, meals and bedtime are a struggle.\u201D", help: "We practice daily routines in your home, where they really happen, in small steps your child can master." },

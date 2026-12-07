@@ -136,7 +136,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   const [videoPaused, setVideoPaused] = useState(false);
   // Insurance-first form: null until the parent taps an insurance.
   const [pickedIns, setPickedIns] = useState<string | null>(null);
-  const insChoices = [...insurers, "Other private plan", "Medicaid", "Self-pay / no insurance", "Not sure"];
+  const insChoices = [...insurers, "Other private plan", "Self-pay / no insurance", "Not sure"];
   const toggleVideo = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -181,10 +181,10 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   const sections: Record<LandingBlock, React.ReactNode> = {
     concerns: content.concerns ? (
       <section key="concerns" className="py-14 bg-cream">
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-3 text-balance">{content.concerns.title}</h2>
           <p className="text-gray text-center max-w-2xl mx-auto mb-10">{content.concerns.sub}</p>
-          <div className="grid md:grid-cols-2 gap-5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {content.concerns.items.map((c) => (
               <div key={c.worry} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20">
                 <h3 className="font-bold text-dark text-lg mb-2">{c.worry}</h3>
@@ -360,17 +360,6 @@ export default function LandingPage({ content }: { content: LandingContent }) {
                       </div>
                       <p className="text-xs text-gray mt-4">One tap, then your name and phone. We verify your benefits for free.</p>
                     </div>
-                  ) : content.insuranceFirst && pickedIns === "Medicaid" ? (
-                    <div className="text-center py-4">
-                      <h3 className="text-lg font-bold text-dark mb-2">We&apos;re sorry, we can&apos;t accept Medicaid plans right now.</h3>
-                      <p className="text-gray text-sm mb-5">If your child also has private insurance, or you&apos;d like to talk about self-pay, call us and we&apos;ll help.</p>
-                      <a href={PHONE_HREF} className="btn-primary justify-center w-full mb-3">
-                        {t.callNow} {PHONE}
-                      </a>
-                      <button type="button" onClick={() => setPickedIns(null)} className="text-sm font-semibold text-blue underline">
-                        Choose a different insurance
-                      </button>
-                    </div>
                   ) : (
                     <form
                       name="lp-lead"
@@ -453,7 +442,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
           <div className="relative z-10 px-6 pt-8 pb-10 min-h-[78svh] flex flex-col justify-end lg:min-h-0 lg:block lg:p-0">
             <Link href={homeHref} aria-label={t.fullSite} className="inline-block self-start bg-white/95 rounded-2xl px-3 py-2 mb-auto lg:bg-transparent lg:p-0 lg:mb-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-10 lg:h-14" />
+              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 lg:h-20" />
             </Link>
 
             <div className="inline-flex self-start items-center gap-2 bg-orange text-white lg:bg-orange/10 lg:text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4 mt-6 lg:mt-0">
