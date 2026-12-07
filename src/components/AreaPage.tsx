@@ -302,7 +302,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
       {/* Clinic */}
       <section className="py-14 bg-cream">
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
+          <div className="grid lg:grid-cols-[2fr_3fr] gap-10 items-center">
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our Kendall Clinic</h2>
               <p className="text-gray leading-relaxed mb-4">
@@ -314,11 +314,11 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
-                { src: "/images/bab-lobby.png", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
-                { src: "/images/bab-front-desk.png", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
-                { src: "/images/therapy-room.jpg", alt: "Build-A-Block ABA therapy room in Kendall, FL" },
+                { src: "/images/bab-lobby-web.jpg", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
+                { src: "/images/bab-front-desk-web.jpg", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
+                { src: "/images/therapy-room-web.jpg", alt: "Build-A-Block ABA therapy room in Kendall, FL" },
               ].map((img) => (
-                <div key={img.src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                <div key={img.src} className="aspect-square lg:aspect-[5/4] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
                 </div>
