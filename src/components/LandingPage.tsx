@@ -438,8 +438,8 @@ export default function LandingPage({ content }: { content: LandingContent }) {
   const videoHero = content.heroVideo ? (
     <section className="relative overflow-hidden bg-dark lg:bg-transparent lg:bg-gradient-to-br lg:from-warm-white lg:via-blue-lightest lg:to-cream lg:py-16">
       <div className="max-w-6xl mx-auto lg:px-6">
-        <div className="lg:grid lg:grid-cols-[5fr_3fr_4fr] lg:gap-8 lg:items-center">
-          <div className="relative z-10 px-6 pt-8 pb-10 min-h-[78svh] flex flex-col justify-end lg:min-h-0 lg:block lg:p-0">
+        <div className="grid lg:grid-cols-[5fr_3fr_4fr] lg:gap-8 lg:items-center">
+          <div className="relative z-10 col-start-1 row-start-1 px-6 pt-6 pb-8 min-h-[86svh] flex flex-col justify-end lg:min-h-0 lg:block lg:p-0">
             <Link href={homeHref} aria-label={t.fullSite} className="inline-block self-start bg-white/95 rounded-2xl px-3 py-2 mb-auto lg:bg-transparent lg:p-0 lg:mb-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14 lg:h-20" />
@@ -456,7 +456,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               {content.hero.h1After}
             </h1>
 
-            <p className="text-white/90 lg:text-gray text-base lg:text-lg leading-relaxed mb-6">{content.hero.sub}</p>
+            <p className="text-white/90 lg:text-gray text-sm lg:text-lg leading-relaxed mb-5 lg:mb-6">{content.hero.sub}</p>
 
             <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 mb-5">
               <a href={PHONE_HREF} className="btn-primary justify-center">
@@ -481,10 +481,11 @@ export default function LandingPage({ content }: { content: LandingContent }) {
             <p className="hidden lg:block text-dark text-sm leading-relaxed mt-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
           </div>
 
-          <div className="absolute inset-0 lg:static lg:aspect-[9/16] lg:rounded-[2rem] lg:overflow-hidden lg:shadow-2xl lg:ring-8 lg:ring-white lg:rotate-1">
+          {/* Phones: shares the headline's cell, so the clip is framed by the header only and shows almost whole. */}
+          <div className="relative col-start-1 row-start-1 overflow-hidden lg:col-start-2 lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:ring-white lg:rotate-1">
             <video
               ref={videoRef}
-              className="w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover"
               src={content.heroVideo.src}
               poster={content.heroVideo.poster}
               autoPlay
@@ -494,7 +495,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
               preload="metadata"
               aria-hidden="true"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/55 to-dark/25 lg:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/60 via-45% to-transparent to-70% lg:hidden" />
           </div>
 
           <button
@@ -506,7 +507,7 @@ export default function LandingPage({ content }: { content: LandingContent }) {
             {videoPaused ? "▶" : "❚❚"}
           </button>
 
-          <div className="relative z-10 bg-warm-white px-6 py-8 lg:bg-transparent lg:p-0">
+          <div className="relative z-10 col-start-1 row-start-2 lg:col-start-3 lg:row-start-1 bg-warm-white px-6 py-8 lg:bg-transparent lg:p-0">
             <p className="lg:hidden text-dark text-sm leading-relaxed mb-5 bg-white border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
             {formCard}
           </div>
