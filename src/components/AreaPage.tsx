@@ -47,7 +47,7 @@ const insuranceProviders = [
   { name: "Step Up for Students", logo: "/images/insurance/stepup.svg" },
 ];
 
-export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs = [], local, showReviews = false, clinicFirst = false }: AreaPageProps) {
+export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs = [], local, showReviews = false, clinicFirst = true }: AreaPageProps) {
   const faqs = [
     {
       q: `Do you provide in-home ABA therapy in ${city}?`,
