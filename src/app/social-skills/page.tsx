@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   description:
     "Social skills groups for children with autism in Kendall and Miami-Dade. Communication, friendship and emotional regulation. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/social-skills/" },
-  robots: { index: false, follow: true },
 };
 
 export default function SocialSkillsPage() {

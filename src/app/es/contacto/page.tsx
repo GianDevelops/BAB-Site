@@ -111,7 +111,7 @@ export default function ContactoPage() {
                           <option value="Grupos de Habilidades Sociales">Grupos de Habilidades Sociales</option>
                           <option value="Entrenamiento para Padres">Entrenamiento para Padres</option>
                           <option value="Consulta Escolar">Consulta Escolar</option>
-                          <option value="Tutoría">Tutoría</option>
+                          <option value="Terapia ABA en la Clínica">Terapia ABA en la Clínica</option>
                           <option value="Telesalud">Servicios de Telesalud</option>
                           <option value="No Estoy Seguro">No Estoy Seguro (Ayúdenme a Decidir)</option>
                         </select>

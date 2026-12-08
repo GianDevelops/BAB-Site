@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   description:
     "ABA parent training in Kendall and Miami-Dade. Learn practical strategies to support your child's progress at home. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/parent-training/" },
-  robots: { index: false, follow: true },
 };
 
 export default function ParentTrainingPage() {
