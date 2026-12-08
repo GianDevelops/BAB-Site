@@ -15,20 +15,16 @@ const QUIET_PATHS = ["/careers", "/es/carreras", "/contact", "/es/contacto", "/p
 const text = {
   en: {
     title: "Find Out What Your Insurance Covers",
-    subOpen: "One call, no cost. During office hours we call you back within minutes.",
-    subClosed: "We’re closed right now. Leave your number and we’ll call you first thing next business day.",
+    subOpen: "One free call. We call you back within minutes.",
+    subClosed: "One free call. We\u2019ll call you first thing next business day.",
     rated: "Rated 5.0 on Google",
-    quote: "This is our fourth ABA provider, and the difference in care we’ve received from Build-a-Block is next level...",
-    quoteBy: "Sylvie B., Google review",
     name: "Your name",
     phone: "Phone number",
-    insQuestion: "Your child’s insurance (optional)",
+    insQuestion: "Insurance (optional)",
     other: "Other / not sure",
-    medicaid: "We do not accept Medicaid.",
     submit: "Call Me Back",
-    or: "or",
-    call: "Call Now",
-    privacy: "No obligation. Your information stays private and is only used to contact you.",
+    call: "Or call us at",
+    privacy: "No obligation.",
     privacyLink: "Privacy Policy",
     thankYou: "Thank you!",
     thanksOpen: "We’ll call you within minutes. If you’d rather not wait, call us at",
@@ -39,20 +35,16 @@ const text = {
   },
   es: {
     title: "Averigüe Qué Cubre Su Seguro",
-    subOpen: "Una llamada, sin costo. En horario de oficina le devolvemos la llamada en minutos.",
-    subClosed: "Estamos cerrados en este momento. Deje su número y le llamamos a primera hora del siguiente día hábil.",
+    subOpen: "Una llamada gratis. Le devolvemos la llamada en minutos.",
+    subClosed: "Una llamada gratis. Le llamamos a primera hora del siguiente d\u00eda h\u00e1bil.",
     rated: "5.0 en Google",
-    quote: "Este es nuestro cuarto proveedor de ABA, y la diferencia en la atención que hemos recibido de Build-a-Block es de otro nivel...",
-    quoteBy: "Sylvie B., reseña de Google, traducida del inglés",
     name: "Su nombre",
     phone: "Teléfono",
-    insQuestion: "El seguro de su hijo (opcional)",
+    insQuestion: "Seguro (opcional)",
     other: "Otro / no estoy seguro",
-    medicaid: "No aceptamos Medicaid.",
     submit: "Llámenme",
-    or: "o",
-    call: "Llamar Ahora",
-    privacy: "Sin compromiso. Su información es privada y solo se usa para contactarle.",
+    call: "O ll\u00e1menos al",
+    privacy: "Sin compromiso.",
     privacyLink: "Política de Privacidad",
     thankYou: "¡Gracias!",
     thanksOpen: "Le llamaremos en minutos. Si prefiere no esperar, llámenos al",
@@ -92,7 +84,6 @@ export default function LeadPopup() {
   // "waiting" until a trigger fires, "open" while showing, "tab" after it is closed, "done" after a lead is sent.
   const [state, setState] = useState<"waiting" | "open" | "tab" | "done">("waiting");
   const [open, setOpen] = useState(true);
-  const [insurance, setInsurance] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
 
@@ -227,55 +218,33 @@ export default function LeadPopup() {
               </div>
             ) : (
               <>
-                <figure className="mb-5 border-l-4 border-orange pl-4">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <div className="flex" aria-hidden="true">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-4 h-4 text-yellow" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <span className="text-xs text-gray font-semibold">{t.rated}</span>
+                <div className="flex items-center justify-center gap-2 mb-4">
+                  <div className="flex" aria-hidden="true">
+                    {[...Array(5)].map((_, i) => (
+                      <svg key={i} className="w-4 h-4 text-yellow" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
+                      </svg>
+                    ))}
                   </div>
-                  <blockquote className="text-dark text-sm font-semibold leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
-                  <figcaption className="text-xs text-gray mt-1">{t.quoteBy}</figcaption>
-                </figure>
+                  <span className="text-sm text-gray font-semibold">{t.rated}</span>
+                </div>
 
                 <form name="popup-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="space-y-3">
                   <input type="hidden" name="form-name" value="popup-lead" />
                   <p className="hidden"><label><input name="bot-field" /></label></p>
-                  <input type="hidden" name="insurance" value={insurance} />
 
                   <input name="parentName" type="text" required autoComplete="name" placeholder={t.name + " *"} aria-label={t.name} className={inputClass} />
                   <input name="phone" type="tel" required autoComplete="tel" placeholder={t.phone + " *"} aria-label={t.phone} className={inputClass} />
 
-                  <div>
-                    <p className="text-xs font-semibold text-gray mb-2">{t.insQuestion}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {[...insurers, t.other].map((ins) => (
-                        <button
-                          key={ins}
-                          type="button"
-                          aria-pressed={insurance === ins}
-                          onClick={() => setInsurance(insurance === ins ? "" : ins)}
-                          className={
-                            "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors " +
-                            (insurance === ins ? "bg-blue border-blue text-white" : "bg-warm-white border-blue-light/60 text-dark hover:border-blue")
-                          }
-                        >
-                          {ins}
-                        </button>
-                      ))}
-                    </div>
-                    <p className="text-[11px] text-gray mt-2">{t.medicaid}</p>
-                  </div>
+                  <select name="insurance" aria-label={t.insQuestion} defaultValue="" className={inputClass}>
+                    <option value="">{t.insQuestion}</option>
+                    {insurers.map((ins) => (
+                      <option key={ins} value={ins}>{ins}</option>
+                    ))}
+                    <option value="Other / not sure">{t.other}</option>
+                  </select>
 
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-1">
-                    <button type="submit" className="btn-primary justify-center !px-3">{t.submit}</button>
-                    <span className="text-xs text-gray">{t.or}</span>
-                    <a href={PHONE_HREF} className="btn-outline justify-center !px-3 !py-[11px]">{t.call}</a>
-                  </div>
+                  <button type="submit" className="btn-primary w-full justify-center">{t.submit}</button>
 
                   {error && (
                     <p className="text-red-600 text-sm text-center">
@@ -283,9 +252,11 @@ export default function LeadPopup() {
                     </p>
                   )}
 
+                  <p className="text-center text-sm text-gray">
+                    {t.call} <a href={PHONE_HREF} className="text-blue font-bold">{PHONE}</a>
+                  </p>
                   <p className="text-center text-[11px] text-gray">
-                    {t.privacy}{" "}
-                    <a href="/privacy/" className="underline">{t.privacyLink}</a>
+                    {t.privacy} <a href="/privacy/" className="underline">{t.privacyLink}</a>
                   </p>
                 </form>
               </>
