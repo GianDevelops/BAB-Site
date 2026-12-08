@@ -17,7 +17,6 @@ export default function KendallPage() {
       nearby={["South Miami", "Pinecrest", "Cutler Bay", "Coral Gables", "Homestead"]}
       mapQuery="Build-A-Block Therapy, 7990 SW 117th Ave Suite 134, Miami, FL 33183"
       showReviews
-      clinicFirst
       local={{
         title: "Kendall Neighborhoods We Serve",
         intro: "Our therapists travel to homes and schools across the Kendall area, and our clinic is right here in Kendall.",
