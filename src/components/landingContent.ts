@@ -29,7 +29,7 @@ const stepsEn = [
 
 const faqInsurance = {
   q: "Does insurance cover ABA therapy in Florida?",
-  a: "Florida law requires most insurance plans to cover ABA therapy for children diagnosed with autism. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK and Step Up for Students, and we handle the insurance verification for you. We do not accept Medicaid.",
+  a: "Many insurance plans cover ABA therapy for children with autism, and Florida law requires it for certain plans. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK and Step Up for Students, and we check your benefits for free so you know where you stand. We do not accept Medicaid.",
 };
 const faqAge = {
   q: "How early can my child start?",
@@ -189,7 +189,7 @@ export const generalEs: LandingContent = {
   ],
   stepsNote: "",
   faqs: [
-    { q: "¿El seguro cubre la terapia ABA en Florida?", a: "La ley de Florida exige que la mayoría de los planes de seguro cubran la terapia ABA para niños con diagnóstico de autismo. Aceptamos Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK y Step Up for Students, y nos encargamos de verificar su seguro. No aceptamos Medicaid." },
+    { q: "¿El seguro cubre la terapia ABA en Florida?", a: "Muchos planes de seguro cubren la terapia ABA para niños con autismo, y la ley de Florida lo exige para ciertos planes. Aceptamos Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK y Step Up for Students, y verificamos sus beneficios sin costo para que sepa cuál es su situación. No aceptamos Medicaid." },
     { q: "¿Cuánto tiempo toma comenzar?", a: "Todo empieza con una consulta gratuita por teléfono. Después verificamos su seguro y programamos la evaluación de su hijo, y en esa primera llamada le damos un plazo claro." },
     { q: "¿Dónde se realiza la terapia?", a: "En su hogar, en la escuela de su hijo o en nuestra clínica en 7990 SW 117th Ave, Suite 134, en Kendall. Le ayudamos a decidir qué opción es mejor para su hijo." },
     { q: "¿Desde qué edad puede empezar mi hijo?", a: "Trabajamos con niños y adolescentes desde los 18 meses hasta los 18 años." },
