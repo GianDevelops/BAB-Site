@@ -15,12 +15,16 @@ const QUIET_PATHS = ["/careers", "/es/carreras", "/contact", "/es/contacto", "/p
 const text = {
   en: {
     title: "Find Out What Your Insurance Covers",
-    subOpen: "Free benefits check. We call you back within minutes.",
-    subClosed: "Free benefits check. We\u2019ll call you first thing next business day.",
+    subOpen: "Free benefits check. We call you when it works for you.",
+    subClosed: "Free benefits check. We\u2019re closed now, so we\u2019ll call you next business day.",
     rated: "Rated 5.0 on Google",
     name: "Your name",
     phone: "Phone number",
     insQuestion: "Select your insurance",
+    timeLabel: "Best time to call",
+    asapOpen: "As soon as possible (within minutes)",
+    asapClosed: "As soon as you open",
+    times: ["Morning (9 AM to 12 PM)", "Lunchtime (12 to 2 PM)", "Afternoon (2 to 5 PM)", "Late afternoon (5 to 6:30 PM)"],
     other: "Other / not sure",
     submit: "Call Me",
     call: "Or call us at",
@@ -35,12 +39,16 @@ const text = {
   },
   es: {
     title: "Averigüe Qué Cubre Su Seguro",
-    subOpen: "Verificaci\u00f3n de beneficios gratis. Le devolvemos la llamada en minutos.",
-    subClosed: "Verificaci\u00f3n de beneficios gratis. Le llamamos a primera hora del siguiente d\u00eda h\u00e1bil.",
+    subOpen: "Verificaci\u00f3n de beneficios gratis. Le llamamos cuando le convenga.",
+    subClosed: "Verificaci\u00f3n de beneficios gratis. Estamos cerrados, le llamamos el siguiente d\u00eda h\u00e1bil.",
     rated: "5.0 en Google",
     name: "Su nombre",
     phone: "Teléfono",
     insQuestion: "Seleccione su seguro",
+    timeLabel: "Mejor hora para llamarle",
+    asapOpen: "Lo antes posible (en minutos)",
+    asapClosed: "En cuanto abran",
+    times: ["Ma\u00f1ana (9 AM a 12 PM)", "Mediod\u00eda (12 a 2 PM)", "Tarde (2 a 5 PM)", "Final de la tarde (5 a 6:30 PM)"],
     other: "Otro / no estoy seguro",
     submit: "Llámenme",
     call: "O ll\u00e1menos al",
@@ -243,6 +251,16 @@ export default function LeadPopup() {
                     ))}
                     <option value="Other / not sure">{t.other}</option>
                   </select>
+
+                  <label className="block">
+                    <span className="block text-xs font-semibold text-gray mb-1.5">{t.timeLabel}</span>
+                    <select name="bestTime" defaultValue="As soon as possible" className={inputClass}>
+                      <option value="As soon as possible">{open ? t.asapOpen : t.asapClosed}</option>
+                      {t.times.map((label, i) => (
+                        <option key={label} value={text.en.times[i]}>{label}</option>
+                      ))}
+                    </select>
+                  </label>
 
                   <button type="submit" className="btn-primary w-full justify-center">{t.submit}</button>
 
