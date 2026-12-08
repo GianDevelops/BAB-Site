@@ -6,7 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "ABA Therapy Services in Kendall & Miami: In-Home, Telehealth & More",
   description:
-    "ABA therapy services in Kendall and Miami-Dade: in-home therapy, social skills groups, parent training, school consultation and telehealth.",
+    "ABA therapy services in Kendall and Miami-Dade: therapy at home, in our clinic and at school, plus social skills groups, parent training and telehealth.",
   alternates: {
     canonical: "https://buildablocktherapy.com/services/",
     languages: { en: "https://buildablocktherapy.com/services/", es: "https://buildablocktherapy.com/es/servicios/", "x-default": "https://buildablocktherapy.com/services/" },
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 const services = [
   {
     id: "in-home",
+    href: "/in-home-aba-therapy",
     img: "/images/stock/service-inhome.jpg",
     title: "In-Home ABA Therapy",
     tagline: "Where comfort meets clinical excellence",
@@ -36,7 +37,30 @@ const services = [
     ),
   },
   {
+    id: "clinic",
+    href: "/clinic-based-aba-therapy",
+    img: "/images/therapy-room-web.jpg",
+    title: "Clinic-Based ABA Therapy",
+    tagline: "A space built for learning",
+    description:
+      "One-on-one ABA therapy at our Kendall clinic, in rooms set up for learning and play. A calm, structured setting helps many children focus, and our team is close by for every session.",
+    details: [
+      "One-on-one sessions with a dedicated therapist",
+      "A structured setting with fewer distractions than home",
+      "Learning and play materials chosen for your child's goals",
+      "A treatment plan written and overseen by a BCBA",
+      "Tours available so you can see the clinic before you decide",
+    ],
+    color: "orange",
+    icon: (
+      <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+      </svg>
+    ),
+  },
+  {
     id: "social-skills",
+    href: "/social-skills",
     img: "/images/stock/service-social.jpg",
     title: "Social Skills Groups",
     tagline: "Building friendships, one step at a time",
@@ -58,6 +82,7 @@ const services = [
   },
   {
     id: "parent-training",
+    href: "/parent-training",
     img: "/images/stock/service-parent.jpg",
     title: "Parent Training",
     tagline: "Empowering you to be your child's greatest advocate",
@@ -79,6 +104,7 @@ const services = [
   },
   {
     id: "school-consultation",
+    href: "/school-consultation",
     img: "/images/stock/service-school.jpg",
     title: "School Consultation",
     tagline: "Bridging therapy and education",
@@ -99,28 +125,8 @@ const services = [
     ),
   },
   {
-    id: "tutoring",
-    img: "/images/stock/service-tutoring.jpg",
-    title: "ABA-Based Tutoring",
-    tagline: "Learning that builds confidence",
-    description:
-      "Our tutoring sessions go beyond homework help. Using ABA principles and positive reinforcement, we address the root of academic challenges, building both skills and self-esteem in a supportive one-on-one setting.",
-    details: [
-      "Individualized sessions targeting specific academic goals",
-      "ABA-based teaching methods with positive reinforcement",
-      "Focus on building foundational skills and filling learning gaps",
-      "Confidence-building approach that celebrates every achievement",
-      "Coordination with classroom teachers for consistent support",
-    ],
-    color: "orange",
-    icon: (
-      <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-      </svg>
-    ),
-  },
-  {
     id: "telehealth",
+    href: "/telehealth-aba-therapy",
     img: "/images/stock/service-telehealth.jpg",
     title: "Telehealth Services",
     tagline: "Expert care, wherever you are",
@@ -223,8 +229,8 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/contact" className="btn-primary">
-                  Get Started
+                <Link href={service.href} className="btn-primary">
+                  Learn More
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>

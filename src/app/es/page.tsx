@@ -31,10 +31,10 @@ const servicios = [
     description: "Colaboramos con maestros y escuelas para asegurar que su hijo prospere en el aula, desde apoyo con IEP hasta planes de comportamiento y capacitación del personal.",
   },
   {
-    id: "tutoria",
-    img: "/images/services/tutoring.jpg",
-    title: "Tutoría Basada en ABA",
-    description: "Apoyo académico que construye confianza y conocimiento. Nuestras sesiones individuales usan refuerzo positivo para ayudar a su hijo a tener éxito en la escuela.",
+    id: "clinica",
+    img: "/images/therapy-room-web.jpg",
+    title: "Terapia ABA en la Clínica",
+    description: "Terapia individual en nuestra clínica de Kendall, en salas preparadas para aprender y jugar. Un ambiente tranquilo y estructurado donde su hijo puede concentrarse.",
   },
   {
     id: "telesalud",

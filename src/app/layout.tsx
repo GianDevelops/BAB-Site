@@ -170,7 +170,7 @@ export default function RootLayout({
                 { "@type": "MedicalTherapy", name: "Social Skills Groups" },
                 { "@type": "MedicalTherapy", name: "Parent Training" },
                 { "@type": "MedicalTherapy", name: "School Consultation" },
-                { "@type": "MedicalTherapy", name: "ABA Tutoring" },
+                { "@type": "MedicalTherapy", name: "Clinic-Based ABA Therapy" },
                 { "@type": "MedicalTherapy", name: "Telehealth ABA Therapy" },
               ],
               paymentAccepted: "Insurance, Credit Card",

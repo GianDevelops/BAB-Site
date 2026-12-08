@@ -83,20 +83,20 @@ export default function Footer() {
             <h3 className="text-lg font-bold mb-5 text-yellow">Services</h3>
             <ul className="space-y-3">
               {[
-                "In-Home ABA Therapy",
-                "Social Skills Groups",
-                "Parent Training",
-                "School Consultation",
-                "Tutoring",
-                "Telehealth Services",
+                { name: "In-Home ABA Therapy", href: "/in-home-aba-therapy" },
+                { name: "Clinic-Based ABA Therapy", href: "/clinic-based-aba-therapy" },
+                { name: "School Consultation", href: "/school-consultation" },
+                { name: "Social Skills Groups", href: "/social-skills" },
+                { name: "Parent Training", href: "/parent-training" },
+                { name: "Telehealth Services", href: "/telehealth-aba-therapy" },
               ].map((service) => (
-                <li key={service}>
+                <li key={service.name}>
                   <Link
-                    href="/services"
+                    href={service.href}
                     className="text-white/60 hover:text-white transition-colors text-sm flex items-center gap-2"
                   >
                     <span className="w-1.5 h-1.5 bg-orange rounded-full" />
-                    {service}
+                    {service.name}
                   </Link>
                 </li>
               ))}

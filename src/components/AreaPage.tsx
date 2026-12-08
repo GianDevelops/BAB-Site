@@ -16,12 +16,12 @@ interface AreaPageProps {
 }
 
 const services = [
-  { title: "In-Home ABA Therapy", href: "/services#in-home", desc: "One-on-one therapy sessions in your home, tailored to your child's unique needs and goals." },
-  { title: "Social Skills Groups", href: "/services#social-skills", desc: "Structured group sessions where children practice communication, friendship-building, and emotional regulation." },
-  { title: "Parent Training", href: "/services#parent-training", desc: "Hands-on coaching in ABA strategies so you can support your child's progress every day." },
-  { title: "School Consultation", href: "/services#school-consultation", desc: "We collaborate with your child's school on IEP goals, behavior plans, and staff training." },
-  { title: "ABA-Based Tutoring", href: "/services#tutoring", desc: "Academic support using positive reinforcement to build confidence and close learning gaps." },
-  { title: "Telehealth Services", href: "/services#telehealth", desc: "Virtual ABA therapy and parent training sessions from the comfort of your home." },
+  { title: "In-Home ABA Therapy", href: "/in-home-aba-therapy", desc: "One-on-one therapy sessions in your home, tailored to your child's unique needs and goals." },
+  { title: "Clinic-Based ABA Therapy", href: "/clinic-based-aba-therapy", desc: "One-on-one therapy at our Kendall clinic, in rooms set up for learning and play." },
+  { title: "Social Skills Groups", href: "/social-skills", desc: "Structured group sessions where children practice communication, friendship-building, and emotional regulation." },
+  { title: "Parent Training", href: "/parent-training", desc: "Hands-on coaching in ABA strategies so you can support your child's progress every day." },
+  { title: "School Consultation", href: "/school-consultation", desc: "We collaborate with your child's school on IEP goals, behavior plans, and staff training." },
+    { title: "Telehealth Services", href: "/telehealth-aba-therapy", desc: "Virtual ABA therapy and parent training sessions from the comfort of your home." },
 ];
 
 const insuranceProviders = [
