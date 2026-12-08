@@ -6,6 +6,7 @@ import LandingPage from "@/components/LandingPage";
 import { areaLanding } from "@/components/landingContent";
 import { HeroCta, MobileCtaBar } from "@/components/LeadCta";
 import ClinicVideo from "@/components/ClinicVideo";
+import { areaLocal } from "@/lib/areaLocal";
 import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 
 interface AreaPageProps {
@@ -47,7 +48,33 @@ const insuranceProviders = [
   { name: "Step Up for Students", logo: "/images/insurance/stepup.svg" },
 ];
 
-export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs = [], local, showReviews = false, clinicFirst = true }: AreaPageProps) {
+function listWithAnd(items: string[]) {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
+export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs: givenFaqs, local: givenLocal, showReviews = true, clinicFirst = true }: AreaPageProps) {
+  // Pages that do not pass their own local details get them from the shared list, written for that city.
+  const fromList = areaLocal[slug];
+  const local =
+    givenLocal ??
+    (fromList && {
+      title: `Areas We Serve in ${city}`,
+      intro: `Our therapists travel to homes and schools in and around ${city}.`,
+      neighborhoods: fromList.neighborhoods,
+      zips: fromList.zips,
+    });
+  const extraFaqs =
+    givenFaqs ??
+    (fromList
+      ? [
+          { q: `Which areas of ${city} do you serve?`, a: `We serve families in and around ${city}, including ${listWithAnd(fromList.neighborhoods)}.` },
+          { q: `Where is your clinic, and can ${city} families use it?`, a: `Our clinic is at 7990 SW 117th Ave, Suite 134, Kendall, FL 33183, open Monday to Friday, 9:00 AM to 6:30 PM. ${city} families are welcome there, and we also come to homes and schools in ${city}, so you can choose what works for your family.` },
+          { q: `Can you work with my child's school in ${city}?`, a: `Yes. With the school's agreement, our BCBAs work with teachers and staff in ${city} so the same strategies are used in the classroom and in therapy.` },
+          { q: `What ages do you work with in ${city}?`, a: "We work with children from 18 months to 18 years old." },
+          { q: "Do you accept Medicaid?", a: "No. We do not accept Medicaid. We accept most major private insurance plans, Step Up for Students scholarships and self-pay, and we check your benefits for free." },
+        ]
+      : []);
+
   const faqs = [
     {
       q: `Do you provide in-home ABA therapy in ${city}?`,
