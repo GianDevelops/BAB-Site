@@ -39,3 +39,33 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+[[redirects]]
+  from = "/get-started/*"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/connect-and-contact-us/*"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/social-skills-groups/*"
+  to = "/social-skills/"
+  status = 301
+
+[[redirects]]
+  from = "/in-home-therapy/*"
+  to = "/services/"
+  status = 301
+
+[[redirects]]
+  from = "/tutoring/*"
+  to = "/services/"
+  status = 301
+
+[[redirects]]
+  # The Pay Invoice page was retired; anyone with the old link lands on Contact.
+  from = "/pay-invoice/*"
+  to = "/contact/"
+  status = 301
