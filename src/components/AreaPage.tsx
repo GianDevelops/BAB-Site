@@ -5,6 +5,8 @@ import LeadForm from "@/components/LeadForm";
 import LandingPage from "@/components/LandingPage";
 import { areaLanding } from "@/components/landingContent";
 import { HeroCta, MobileCtaBar } from "@/components/LeadCta";
+import ClinicVideo from "@/components/ClinicVideo";
+import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 
 interface AreaPageProps {
   city: string;
@@ -13,6 +15,14 @@ interface AreaPageProps {
   description: string;
   nearby: string[];
   mapQuery: string;
+  /** Extra questions specific to this city, shown after the three standard ones. */
+  extraFaqs?: { q: string; a: string }[];
+  /** Neighborhoods and ZIP codes, for the city where that local detail matters most. */
+  local?: { title: string; intro: string; neighborhoods: string[]; zips: string[] };
+  /** Show the three real Google reviews on this page. */
+  showReviews?: boolean;
+  /** Show the clinic (photos and the group video) right under the header instead of near the bottom. */
+  clinicFirst?: boolean;
 }
 
 const services = [
@@ -37,7 +47,7 @@ const insuranceProviders = [
   { name: "Step Up for Students", logo: "/images/insurance/stepup.svg" },
 ];
 
-export default function AreaPage({ city, slug, intro, description, nearby, mapQuery }: AreaPageProps) {
+export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs = [], local, showReviews = false, clinicFirst = false }: AreaPageProps) {
   const faqs = [
     {
       q: `Do you provide in-home ABA therapy in ${city}?`,
@@ -51,7 +61,66 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
       q: `How do I get started with ABA therapy in ${city}?`,
       a: `Getting started is simple. Call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance, and create a personalized treatment plan.`,
     },
+    ...extraFaqs,
   ];
+
+  const clinicPhotos = [
+    { src: "/images/bab-lobby-web.jpg", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
+    { src: "/images/bab-front-desk-web.jpg", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
+    { src: "/images/therapy-room-web.jpg", alt: "Build-A-Block ABA therapy room in Kendall, FL" },
+  ];
+  const clinicText = (
+    <div>
+      <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our Kendall Clinic</h2>
+      <p className="text-gray leading-relaxed mb-4">
+        Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming
+        atmosphere where children feel comfortable from the moment they walk in.
+      </p>
+      <p className="text-dark text-sm font-semibold">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
+      <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
+      {clinicFirst && (
+        <Link href="/clinic-based-aba-therapy#consultation" className="btn-outline justify-center mt-5">
+          Schedule a Clinic Tour
+        </Link>
+      )}
+    </div>
+  );
+  const clinicSection = clinicFirst ? (
+    <section className="hidden lg:block py-14 bg-cream">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-[4fr_3fr_4fr] gap-8 lg:gap-10 items-center">
+          {clinicText}
+          <div className="max-w-xs w-full mx-auto lg:max-w-none">
+            <ClinicVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" caption="A social skills group in session" />
+          </div>
+          <div className="grid grid-cols-3 lg:grid-cols-1 gap-3">
+            {clinicPhotos.map((img) => (
+              <div key={img.src} className="aspect-square lg:aspect-[16/9] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section className="py-14 bg-cream">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-[2fr_3fr] gap-10 items-center">
+          {clinicText}
+          <div className="grid grid-cols-3 gap-3">
+            {clinicPhotos.map((img) => (
+              <div key={img.src} className="aspect-square lg:aspect-[5/4] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <>
@@ -169,10 +238,32 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                 ))}
               </div>
             </div>
+            {/* Phones only: the clinic comes before the form, so parents see the real place first. */}
+            {clinicFirst && (
+              <div className="lg:hidden">
+                <ClinicVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" caption="A social skills group in session" />
+                <div className="grid grid-cols-3 gap-3 mt-4">
+                  {clinicPhotos.map((img) => (
+                    <div key={img.src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+                <p className="text-dark font-bold mt-5">Visit Our Kendall Clinic</p>
+                <p className="text-dark text-sm font-semibold mt-1">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
+                <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
+                <Link href="/clinic-based-aba-therapy#consultation" className="btn-outline justify-center mt-4">
+                  Schedule a Clinic Tour
+                </Link>
+              </div>
+            )}
             <LeadForm pageKey={`area_${slug}`} />
           </div>
         </div>
       </section>
+
+      {clinicFirst && clinicSection}
 
       {/* Settings */}
       <section className="py-14 bg-cream">
@@ -216,6 +307,19 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                   so your family always receives personalized attention.
                 </p>
               </div>
+
+              {local && (
+                <div className="mb-10">
+                  <h3 className="text-xl font-bold text-dark mb-3">{local.title}</h3>
+                  <p className="text-gray leading-relaxed mb-4">{local.intro}</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {local.neighborhoods.map((n) => (
+                      <span key={n} className="bg-blue/5 text-blue text-xs font-semibold px-3 py-1.5 rounded-full">{n}</span>
+                    ))}
+                  </div>
+                  <p className="text-gray text-sm leading-relaxed">ZIP codes we serve in the {city} area: {local.zips.join(", ")}.</p>
+                </div>
+              )}
 
               {/* Services grid (links to other pages: hidden in ad mode) */}
               <div data-site-chrome className="contents">
@@ -325,34 +429,32 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         </div>
       </section>
 
-      {/* Clinic */}
-      <section className="py-14 bg-cream">
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid lg:grid-cols-[2fr_3fr] gap-10 items-center">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our Kendall Clinic</h2>
-              <p className="text-gray leading-relaxed mb-4">
-                Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming
-                atmosphere where children feel comfortable from the moment they walk in.
-              </p>
-              <p className="text-dark text-sm font-semibold">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
-              <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { src: "/images/bab-lobby-web.jpg", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
-                { src: "/images/bab-front-desk-web.jpg", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
-                { src: "/images/therapy-room-web.jpg", alt: "Build-A-Block ABA therapy room in Kendall, FL" },
-              ].map((img) => (
-                <div key={img.src} className="aspect-square lg:aspect-[5/4] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+      {showReviews && (
+        <section className="py-14 bg-white">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{reviewText.en.title}</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {googleReviews.map((t) => (
+                <div key={t.name} className="bg-warm-white rounded-3xl p-7 border border-blue-light/20 flex flex-col">
+                  <span className="text-yellow text-lg tracking-tight mb-3" aria-label="5 stars">★★★★★</span>
+                  <p className="text-gray text-sm leading-relaxed flex-1">&ldquo;{t.en}&rdquo;</p>
+                  <div className="mt-5">
+                    <p className="font-bold text-dark">{t.name}</p>
+                    <p className="text-sm text-blue">{reviewText.en.label}</p>
+                  </div>
                 </div>
               ))}
             </div>
+            <p className="text-center mt-8">
+              <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-blue font-semibold underline hover:text-orange transition-colors">
+                {reviewText.en.all}
+              </a>
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {!clinicFirst && clinicSection}
 
       {/* Founders */}
       <section className="py-14 bg-warm-white">
