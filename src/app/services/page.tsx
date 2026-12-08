@@ -298,7 +298,7 @@ export default function ServicesPage() {
               <div className="space-y-5">
                 {[
                   { title: "Free Consultation", desc: "Call us or fill out our form. We'll discuss your child's needs, answer your questions, and explain how ABA therapy can help your family." },
-                  { title: "Insurance Verification", desc: "Our team contacts your insurance company to verify your benefits. We handle all the paperwork so you don't have to. Most families pay little to nothing out of pocket." },
+                  { title: "Insurance Verification", desc: "Our team contacts your insurance company to verify your benefits. We handle all the paperwork so you don't have to." },
                   { title: "Comprehensive Assessment", desc: "Your BCBA conducts a thorough evaluation of your child's communication, social skills, daily living abilities, and behaviors to understand the full picture." },
                   { title: "Individualized Treatment Plan", desc: "Based on the assessment, we create a treatment plan with specific goals tailored to your child's strengths, challenges, and your family's priorities." },
                   { title: "Therapy Begins", desc: "Your child's dedicated therapist begins sessions in your home, working one-on-one with your child while your BCBA oversees the program and adjusts the plan as your child grows." },
