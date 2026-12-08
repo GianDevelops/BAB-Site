@@ -161,7 +161,7 @@ export default function PaginaInicio() {
             </div>
 
             <div className="lg:col-span-6">
-              <HeroBlocksVideo lang="es" src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" />
+              <HeroBlocksVideo lang="es" src="/videos/social-skills-group-full.mp4" poster="/videos/social-skills-group-full-poster.jpg" />
             </div>
           </div>
         </div>

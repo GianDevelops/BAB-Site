@@ -61,7 +61,7 @@ const faqSwitch = {
 };
 
 
-const videoEn = { src: "/videos/social-skills-group.mp4", poster: "/videos/social-skills-group-poster.jpg" };
+const videoEn = { src: "/videos/social-skills-group-full.mp4", poster: "/videos/social-skills-group-full-poster.jpg" };
 
 const faqHours = {
   q: "How many hours a week is therapy?",
