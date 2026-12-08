@@ -31,7 +31,11 @@ const ui = {
     callBar: "Call Now for a Free Consultation:",
     badges: ["10+ Years Experience", "Board Certified (BCBA)", "Bilingual Team", "Most Insurance Accepted"],
     formTitle: "Get Your Free Consultation",
-    formSub: "After hours? Leave your number and we'll call you the next business day.",
+    formSub: "During office hours we call you back within minutes.",
+    formAfter: "After hours? We call you the next business day.",
+    tour: "I'd like to tour the clinic",
+    tourBtn: "Schedule a Clinic Tour",
+    quoteBy: "Sylvie B., Google review",
     details: "Add insurance or a note (optional)",
     privacy: "Your information stays private and is only used to contact you.",
     privacyLink: "Privacy Policy",
@@ -90,7 +94,11 @@ const ui = {
     callBar: "Llame Ahora para una Consulta Gratuita:",
     badges: ["Más de 10 Años de Experiencia", "Certificación BCBA", "Equipo Bilingüe", "Aceptamos la Mayoría de Seguros"],
     formTitle: "Solicite su Consulta Gratuita",
-    formSub: "¿Fuera de horario? Deje su número y le llamamos el siguiente día hábil.",
+    formSub: "En horario de oficina le devolvemos la llamada en minutos.",
+    formAfter: "¿Fuera de horario? Le llamamos el siguiente día hábil.",
+    tour: "Me gustaría visitar la clínica",
+    tourBtn: "Programe una Visita a la Clínica",
+    quoteBy: "Sylvie B., reseña de Google, traducida del inglés",
     details: "Agregar seguro o un mensaje (opcional)",
     privacy: "Su información es privada y solo se usa para contactarle.",
     privacyLink: "Política de Privacidad",
@@ -147,6 +155,12 @@ const ui = {
   },
 };
 
+// One full sentence from Sylvie's Google review, word for word (Spanish is a translation).
+const pullQuote = {
+  en: "This is our fourth ABA provider, and the difference in care we\u2019ve received from Build-a-Block is next level as they truly care for the child as a whole and the family as well.",
+  es: "Este es nuestro cuarto proveedor de ABA, y la diferencia en la atenci\u00f3n que hemos recibido de Build-a-Block es de otro nivel, porque de verdad se preocupan por el ni\u00f1o en su totalidad y tambi\u00e9n por la familia.",
+};
+
 const inputClass =
   "w-full px-4 py-3.5 rounded-xl border border-blue-light/40 bg-warm-white text-dark placeholder:text-gray/50 text-sm";
 
@@ -169,6 +183,8 @@ export default function LandingPage({
   const [videoPaused, setVideoPaused] = useState(false);
   // Insurance-first form: null until the parent taps an insurance.
   const [pickedIns, setPickedIns] = useState<string | null>(null);
+  // Set by the "Schedule a Clinic Tour" button so the tour box is already ticked when they reach the form.
+  const [wantsTour, setWantsTour] = useState(false);
   const insChoices = [...insurers, t.insOther, t.insSelfPay, t.insNotSure];
   // Load and start the clip only when it is actually on screen (a city page keeps this layout hidden for non-ad visitors).
   useEffect(() => {
@@ -212,6 +228,7 @@ export default function LandingPage({
     // Only count a conversion once Netlify has actually received the lead.
     setStatus("success");
     form.reset();
+    setWantsTour(false);
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
       window.gtag("event", "conversion", { send_to: "AW-18074058844/TEv8CMe_spscENyAsapD", event_category: "lead", event_label: content.pageKey });
       window.gtag("event", "generate_lead", { event_category: "form", event_label: content.pageKey });
@@ -312,6 +329,9 @@ export default function LandingPage({
               <p className="text-gray leading-relaxed mb-4">{t.clinicDesc}</p>
               <p className="text-dark text-sm font-semibold">{ADDRESS}</p>
               <p className="text-gray text-sm">{t.hours}</p>
+              <a href={`#${formId}`} onClick={() => setWantsTour(true)} className="btn-outline justify-center mt-5">
+                {t.tourBtn}
+              </a>
             </div>
             <div className="grid grid-cols-3 gap-3">
               {["/images/bab-lobby-web.jpg", "/images/bab-front-desk-web.jpg", "/images/therapy-room-web.jpg"].map((src, i) => (
@@ -393,7 +413,8 @@ export default function LandingPage({
               <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
                 <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
                   <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
-                  <p className="text-white/70 text-sm mt-1">{t.formSub}</p>
+                  <p className="text-white/90 text-sm mt-1 font-semibold text-balance">{t.formSub}</p>
+                  <p className="text-white/60 text-xs mt-1">{t.formAfter}</p>
                 </div>
 
                 <div className="p-6">
@@ -453,6 +474,11 @@ export default function LandingPage({
                       <input name="parentName" type="text" required placeholder={t.name} aria-label={t.name} className={inputClass} />
                       <input name="phone" type="tel" required placeholder={t.phone} aria-label={t.phone} className={inputClass} />
                       <input name="childAge" type="text" placeholder={t.childAge} aria-label={t.childAge} className={inputClass} />
+
+                      <label className="flex items-center gap-3 text-sm text-dark font-medium cursor-pointer">
+                        <input id={`${formId}-tour`} name="tour" type="checkbox" value="Yes" checked={wantsTour} onChange={(e) => setWantsTour(e.target.checked)} className="w-5 h-5 rounded border-blue-light accent-[#F16624]" />
+                        {t.tour}
+                      </label>
 
                       <details className="group">
                         <summary className="cursor-pointer list-none text-sm font-semibold text-blue flex items-center gap-2">
@@ -574,6 +600,11 @@ export default function LandingPage({
               </div>
               <span className="text-sm text-gray font-medium">{t.google}</span>
             </div>
+
+            <figure className="mt-5 border-l-4 border-orange pl-4">
+              <blockquote className="text-dark font-semibold leading-snug">&ldquo;{pullQuote[content.lang]}&rdquo;</blockquote>
+              <figcaption className="text-xs text-gray mt-1.5">{t.quoteBy}</figcaption>
+            </figure>
 
             <p className="hidden lg:block text-dark text-sm leading-relaxed mt-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
           </div>

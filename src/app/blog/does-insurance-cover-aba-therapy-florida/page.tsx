@@ -6,7 +6,7 @@ import CTABanner from "@/components/CTABanner";
 export const metadata: Metadata = {
   title: "Does Insurance Cover ABA Therapy in Florida? A Parent's Guide",
   description:
-    "Learn how insurance covers ABA therapy in Florida. What plans are accepted, how verification works, copays, deductibles, and financial assistance options for Miami-Dade families.",
+    "How insurance covers ABA therapy in Florida: accepted plans, benefit checks, copays and deductibles. A guide for Miami-Dade families.",
   alternates: { canonical: "https://buildablocktherapy.com/blog/does-insurance-cover-aba-therapy-florida" },
 };
 

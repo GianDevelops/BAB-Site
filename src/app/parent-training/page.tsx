@@ -4,7 +4,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "ABA Parent Training in Kendall & Miami: Empower Your Family",
   description:
-    "Build-A-Block Therapy offers ABA parent training for families of children with autism in Kendall and Miami-Dade County. Learn evidence-based strategies to support your child's progress at home. Call (305) 741-2218.",
+    "ABA parent training in Kendall and Miami-Dade. Learn practical strategies to support your child's progress at home. Call (305) 741-2218.",
+  alternates: { canonical: "https://buildablocktherapy.com/parent-training/" },
   robots: { index: false, follow: true },
 };
 

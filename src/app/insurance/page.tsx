@@ -4,7 +4,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Insurance Accepted for ABA Therapy in Kendall & Miami",
   description:
-    "Build-A-Block Therapy accepts Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK, and Step Up for Students for ABA therapy in Miami-Dade County.",
+    "Build-A-Block Therapy accepts Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar, AvMed and Florida Blue. Free benefits check.",
+  alternates: { canonical: "https://buildablocktherapy.com/insurance/" },
   robots: { index: false, follow: true },
 };
 

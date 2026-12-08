@@ -6,8 +6,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "ABA Therapy Services in Kendall & Miami: In-Home, Telehealth & More",
   description:
-    "Explore our ABA therapy services in Kendall and Miami-Dade County: in-home therapy, social skills groups, parent training, school consultation, tutoring, and telehealth. Call (305) 741-2218.",
-  alternates: { canonical: "https://buildablocktherapy.com/services" },
+    "ABA therapy services in Kendall and Miami-Dade: in-home therapy, social skills groups, parent training, school consultation and telehealth.",
+  alternates: {
+    canonical: "https://buildablocktherapy.com/services/",
+    languages: { en: "https://buildablocktherapy.com/services/", es: "https://buildablocktherapy.com/es/servicios/", "x-default": "https://buildablocktherapy.com/services/" },
+  },
 };
 
 const services = [

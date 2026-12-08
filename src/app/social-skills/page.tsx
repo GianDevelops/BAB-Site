@@ -4,7 +4,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Social Skills Groups for Children with Autism in Kendall & Miami",
   description:
-    "Build-A-Block Therapy offers social skills groups for children with autism in Kendall and Miami-Dade County. Structured group sessions focused on communication, friendship-building, and emotional regulation. Call (305) 741-2218.",
+    "Social skills groups for children with autism in Kendall and Miami-Dade. Communication, friendship and emotional regulation. Call (305) 741-2218.",
+  alternates: { canonical: "https://buildablocktherapy.com/social-skills/" },
   robots: { index: false, follow: true },
 };
 

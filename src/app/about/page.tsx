@@ -6,8 +6,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "About Us: Board Certified Behavior Analysts in Kendall, FL",
   description:
-    "Meet the team at Build-A-Block Therapy in Kendall, FL. Co-founded by Kristel Arauz, BCBA, and Ana Jacome, BS, bringing 17+ combined years of ABA therapy experience to families in Miami-Dade County.",
-  alternates: { canonical: "https://buildablocktherapy.com/about" },
+    "Meet the Build-A-Block Therapy team in Kendall, FL. Founded by Kristel Arauz, BCBA, and Ana Jacome, with 17+ combined years of ABA experience.",
+  alternates: {
+    canonical: "https://buildablocktherapy.com/about/",
+    languages: { en: "https://buildablocktherapy.com/about/", es: "https://buildablocktherapy.com/es/nosotros/", "x-default": "https://buildablocktherapy.com/about/" },
+  },
 };
 
 export default function AboutPage() {
