@@ -72,7 +72,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" />
         {/* Ad mode: an area page opened with ?ad=1 (from a Google ad) hides the menu, footer and popup. Also saves the lead source. */}
         <script
           dangerouslySetInnerHTML={{
