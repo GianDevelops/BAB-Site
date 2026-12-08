@@ -3,7 +3,7 @@ import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
   title: "ABA Therapy in Cutler Bay, FL: In-Home Autism Therapy",
-  description: "In-home ABA therapy for children with autism in Cutler Bay, FL. Board-certified, bilingual team. Most insurance accepted. Call (305) 741-2218.",
+  description: "ABA therapy for children with autism in Cutler Bay, FL, at home, at school or in our Kendall clinic. Most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/cutler-bay" },
 };
 
