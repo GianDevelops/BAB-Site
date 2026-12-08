@@ -86,7 +86,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
     </div>
   );
   const clinicSection = clinicFirst ? (
-    <section className="py-14 bg-cream">
+    <section className="hidden lg:block py-14 bg-cream">
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-[4fr_3fr_4fr] gap-8 lg:gap-10 items-center">
           {clinicText}
@@ -238,6 +238,26 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                 ))}
               </div>
             </div>
+            {/* Phones only: the clinic comes before the form, so parents see the real place first. */}
+            {clinicFirst && (
+              <div className="lg:hidden">
+                <ClinicVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" caption="A social skills group in session" />
+                <div className="grid grid-cols-3 gap-3 mt-4">
+                  {clinicPhotos.map((img) => (
+                    <div key={img.src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+                <p className="text-dark font-bold mt-5">Visit Our Kendall Clinic</p>
+                <p className="text-dark text-sm font-semibold mt-1">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
+                <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
+                <Link href="/clinic-based-aba-therapy#consultation" className="btn-outline justify-center mt-4">
+                  Schedule a Clinic Tour
+                </Link>
+              </div>
+            )}
             <LeadForm pageKey={`area_${slug}`} />
           </div>
         </div>
