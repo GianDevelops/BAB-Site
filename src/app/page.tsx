@@ -1,8 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import CTABanner from "@/components/CTABanner";
 import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 import ConcernsSection from "@/components/ConcernsSection";
 import HeroBlocksVideo from "@/components/HeroBlocksVideo";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://buildablocktherapy.com/",
+    languages: { en: "https://buildablocktherapy.com/", es: "https://buildablocktherapy.com/es/", "x-default": "https://buildablocktherapy.com/" },
+  },
+};
 
 const services = [
   {

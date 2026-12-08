@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     template: "%s | Build-A-Block Therapy",
   },
   description:
-    "Build-A-Block Therapy ofrece terapia ABA para niños con autismo en Kendall, Miami y el condado de Miami-Dade. Terapia en el hogar, grupos de habilidades sociales, entrenamiento para padres y más. Llame al (305) 741-2218.",
+    "Terapia ABA para niños con autismo en Kendall y Miami-Dade. En casa, en la escuela o en nuestra clínica. Equipo bilingüe. Llame al (305) 741-2218.",
   keywords: [
     "terapia ABA Miami",
     "terapia ABA Kendall",
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     "intervención temprana autismo Miami",
   ],
   alternates: {
-    canonical: "https://buildablocktherapy.com/es",
-    languages: { "en": "https://buildablocktherapy.com", "es": "https://buildablocktherapy.com/es" },
+    canonical: "https://buildablocktherapy.com/es/",
+    languages: { en: "https://buildablocktherapy.com/", es: "https://buildablocktherapy.com/es/", "x-default": "https://buildablocktherapy.com/" },
   },
   openGraph: {
     title: "Terapia ABA en Kendall y Miami, FL | Build-A-Block Therapy",
@@ -34,8 +34,6 @@ export const metadata: Metadata = {
 export default function SpanishLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <link rel="alternate" hrefLang="en" href="https://buildablocktherapy.com" />
-      <link rel="alternate" hrefLang="es" href="https://buildablocktherapy.com/es" />
       {children}
     </>
   );

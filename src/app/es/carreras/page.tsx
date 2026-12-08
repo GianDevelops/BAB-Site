@@ -5,8 +5,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Carreras: Empleos de BCBA y RBT en Kendall y Miami, FL",
   description:
-    "Únase a Build-A-Block Therapy en Kendall, FL. Estamos contratando BCBAs y RBTs para brindar terapia ABA a niños con autismo en Miami-Dade. Pago competitivo, capacitación mensual, horario flexible.",
-  alternates: { canonical: "https://buildablocktherapy.com/es/carreras" },
+    "Únase a Build-A-Block Therapy en Kendall, FL. Contratamos BCBAs y RBTs. Pago competitivo, capacitación mensual y horario flexible.",
+  alternates: {
+    canonical: "https://buildablocktherapy.com/es/carreras/",
+    languages: { en: "https://buildablocktherapy.com/careers/", es: "https://buildablocktherapy.com/es/carreras/", "x-default": "https://buildablocktherapy.com/careers/" },
+  },
 };
 
 const posiciones = [

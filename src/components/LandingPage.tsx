@@ -413,7 +413,7 @@ export default function LandingPage({
               <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
                 <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
                   <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
-                  <p className="text-white/90 text-sm mt-1 font-semibold">{t.formSub}</p>
+                  <p className="text-white/90 text-sm mt-1 font-semibold text-balance">{t.formSub}</p>
                   <p className="text-white/60 text-xs mt-1">{t.formAfter}</p>
                 </div>
 

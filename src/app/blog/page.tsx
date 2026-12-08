@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Blog: ABA Therapy Resources for Miami Parents",
   description:
-    "Expert articles about ABA therapy, autism, and child development from Build-A-Block Therapy in Kendall, FL. Resources to help Miami-Dade families navigate their child's care.",
+    "Articles on ABA therapy, autism and child development from Build-A-Block Therapy in Kendall, FL, written for Miami-Dade parents.",
   alternates: { canonical: "https://buildablocktherapy.com/blog" },
 };
 

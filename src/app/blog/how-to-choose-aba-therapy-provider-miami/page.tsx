@@ -6,7 +6,7 @@ import CTABanner from "@/components/CTABanner";
 export const metadata: Metadata = {
   title: "How to Choose the Right ABA Therapy Provider in Miami",
   description:
-    "A parent's guide to choosing an ABA therapy provider in Miami-Dade County. What to look for, questions to ask, insurance tips, and red flags. From Build-A-Block Therapy in Kendall, FL.",
+    "How to choose an ABA therapy provider in Miami-Dade: what to look for, questions to ask and red flags. From Build-A-Block Therapy in Kendall.",
   alternates: { canonical: "https://buildablocktherapy.com/blog/how-to-choose-aba-therapy-provider-miami" },
 };
 

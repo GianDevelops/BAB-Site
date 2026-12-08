@@ -3,7 +3,7 @@ import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
   title: "ABA Therapy in Doral, FL: In-Home Autism Therapy",
-  description: "In-home ABA therapy for children with autism in Doral, FL. Build-A-Block Therapy provides individualized treatment with bilingual BCBAs. Call (305) 741-2218.",
+  description: "In-home ABA therapy for children with autism in Doral, FL. Board-certified, bilingual team. Most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/doral" },
 };
 

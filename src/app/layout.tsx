@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | Build-A-Block Therapy",
   },
   description:
-    "Build-A-Block Therapy provides ABA therapy for children with autism in Kendall, Miami, and Miami-Dade County. In-home therapy, social skills groups, parent training & more. Call (305) 741-2218.",
+    "ABA therapy for children with autism in Kendall and Miami-Dade. At home, at school or in our clinic. Most insurance accepted. Call (305) 741-2218.",
   keywords: [
     "ABA therapy Miami",
     "ABA therapy Kendall",
@@ -62,9 +62,6 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
-  alternates: {
-    canonical: "https://buildablocktherapy.com",
-  },
 };
 
 export default function RootLayout({
@@ -105,9 +102,6 @@ export default function RootLayout({
             `,
           }}
         />
-        <link rel="alternate" hrefLang="en" href="https://buildablocktherapy.com" />
-        <link rel="alternate" hrefLang="es" href="https://buildablocktherapy.com/es" />
-        <link rel="alternate" hrefLang="x-default" href="https://buildablocktherapy.com" />
         <meta name="geo.region" content="US-FL" />
         <meta name="geo.placename" content="Miami" />
         <script

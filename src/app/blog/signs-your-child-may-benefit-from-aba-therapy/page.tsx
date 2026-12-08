@@ -6,7 +6,7 @@ import CTABanner from "@/components/CTABanner";
 export const metadata: Metadata = {
   title: "5 Signs Your Child May Benefit from ABA Therapy",
   description:
-    "Learn the early signs that your child may benefit from ABA therapy. Communication delays, social difficulties, challenging behaviors, and more. From Build-A-Block Therapy in Kendall, FL.",
+    "Early signs your child may benefit from ABA therapy: communication delays, social difficulties, challenging behaviors and more.",
   alternates: { canonical: "https://buildablocktherapy.com/blog/signs-your-child-may-benefit-from-aba-therapy" },
 };
 
