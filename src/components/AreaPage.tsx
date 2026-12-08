@@ -118,7 +118,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         <div className="grid lg:grid-cols-[4fr_3fr_4fr] gap-8 lg:gap-10 items-center">
           {clinicText}
           <div className="max-w-xs w-full mx-auto lg:max-w-none">
-            <ClinicVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" caption="A social skills group in session" />
+            <ClinicVideo src="/videos/social-skills-group-full.mp4" poster="/videos/social-skills-group-full-poster.jpg" caption="A social skills group in session" />
           </div>
           <div className="grid grid-cols-3 lg:grid-cols-1 gap-3">
             {clinicPhotos.map((img) => (
@@ -268,7 +268,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
             {/* Phones only: the clinic comes before the form, so parents see the real place first. */}
             {clinicFirst && (
               <div className="lg:hidden">
-                <ClinicVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" caption="A social skills group in session" />
+                <ClinicVideo src="/videos/social-skills-group-full.mp4" poster="/videos/social-skills-group-full-poster.jpg" caption="A social skills group in session" />
                 <div className="grid grid-cols-3 gap-3 mt-4">
                   {clinicPhotos.map((img) => (
                     <div key={img.src} className="aspect-square rounded-2xl overflow-hidden shadow-md ring-4 ring-white">

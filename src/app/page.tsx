@@ -161,7 +161,7 @@ export default function Home() {
 
             {/* Right visual: the four blocks, which move aside to reveal a session clip */}
             <div className="lg:col-span-6">
-              <HeroBlocksVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" />
+              <HeroBlocksVideo src="/videos/social-skills-group-full.mp4" poster="/videos/social-skills-group-full-poster.jpg" />
             </div>
           </div>
         </div>

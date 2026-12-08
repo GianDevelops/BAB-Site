@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
  * Geometry for both states lives in globals.css under ".hb".
  */
 const labels = {
-  en: { years: "Years of Experience", led: "Led Programs", family: "Family-Centered", home: "In-Home Therapy", play: "Play video", pause: "Pause video" },
-  es: { years: "A\u00f1os de Experiencia", led: "Programas Certificados", family: "Centrado en la Familia", home: "Terapia en el Hogar", play: "Reproducir video", pause: "Pausar video" },
+  en: { years: "Years of Experience", led: "Led Programs", family: "Family-Centered", home: "In-Home Therapy", play: "Play video", pause: "Pause video", caption: "A social skills group in session" },
+  es: { years: "A\u00f1os de Experiencia", led: "Programas Certificados", family: "Centrado en la Familia", home: "Terapia en el Hogar", play: "Reproducir video", pause: "Pausar video", caption: "Un grupo de habilidades sociales en sesi\u00f3n" },
 };
 
 export default function HeroBlocksVideo({ src, poster, lang = "en" }: { src: string; poster: string; lang?: "en" | "es" }) {
@@ -73,6 +73,7 @@ export default function HeroBlocksVideo({ src, poster, lang = "en" }: { src: str
         </button>
       </div>
 
+      <p className="hb-cap text-xs text-gray text-center">{t.caption}</p>
       <div className="hb-block hb-b1">
         <div className="hb-face bg-blue shadow-xl shadow-blue/20 animate-float text-white">
           <div className="hb-big font-bold font-display">10+</div>
