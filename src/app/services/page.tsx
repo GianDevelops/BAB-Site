@@ -19,7 +19,7 @@ const services = [
     description:
       "Our flagship service brings certified therapists directly to your home. Your child learns in the environment where they feel safest, surrounded by the routines and people that matter most to them.",
     details: [
-      "One-on-one sessions with a dedicated therapist, starting as early as 14 months",
+      "One-on-one sessions with a dedicated therapist, starting as early as 18 months",
       "Comprehensive adaptive and behavioral assessments to build a tailored treatment plan",
       "Blend of tabletop academic work, natural environment teaching, and play-based instruction",
       "Focus on communication, daily living skills, social interactions, and behavior reduction",

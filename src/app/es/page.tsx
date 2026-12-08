@@ -64,7 +64,7 @@ const preguntas = [
   },
   {
     q: "¿A qué edad puede mi hijo comenzar la terapia ABA?",
-    a: "Los niños pueden comenzar la terapia ABA desde los 14 meses de edad. Las investigaciones muestran que la intervención temprana produce los mejores resultados. Cuanto antes comience su hijo la terapia, mayor será el impacto en su desarrollo. Trabajamos con niños pequeños hasta adolescentes en todo el condado de Miami-Dade.",
+    a: "Los niños pueden comenzar la terapia ABA desde los 18 meses de edad. Las investigaciones muestran que la intervención temprana produce los mejores resultados. Cuanto antes comience su hijo la terapia, mayor será el impacto en su desarrollo. Trabajamos con niños pequeños hasta adolescentes en todo el condado de Miami-Dade.",
   },
   {
     q: "¿El seguro cubre la terapia ABA en Florida?",
@@ -289,7 +289,7 @@ export default function PaginaInicio() {
                 ¿Es la Terapia ABA Adecuada para Su Hijo?
               </h2>
               <p className="text-gray leading-relaxed mb-6">
-                Build-A-Block Therapy trabaja con niños desde los 14 meses hasta la adolescencia
+                Build-A-Block Therapy trabaja con niños desde los 18 meses hasta la adolescencia
                 que han sido diagnosticados o están siendo evaluados por autismo y desafíos de desarrollo relacionados.
                 Si no está seguro de si su hijo califica, llámenos para una consulta gratuita y le ayudaremos a descubrirlo.
               </p>

@@ -18,7 +18,7 @@ const servicios = [
     tagline: "Donde la comodidad se encuentra con la excelencia clínica",
     description: "Nuestro servicio principal lleva terapeutas certificados directamente a su hogar. Su hijo aprende en el entorno donde se siente más seguro, rodeado de las rutinas y personas que más le importan.",
     details: [
-      "Sesiones individuales con un terapeuta dedicado, comenzando desde los 14 meses",
+      "Sesiones individuales con un terapeuta dedicado, comenzando desde los 18 meses",
       "Evaluaciones adaptativas y conductuales integrales para crear un plan personalizado",
       "Combinación de trabajo académico, enseñanza en ambiente natural e instrucción basada en el juego",
       "Enfoque en comunicación, habilidades de vida diaria, interacciones sociales y reducción de comportamientos",
