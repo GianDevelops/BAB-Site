@@ -49,6 +49,7 @@ const ui = {
     insSelfPay: "Self-pay / no insurance",
     insNotSure: "Not sure",
     playVideo: "Play video",
+    videoCaption: "A social skills group in session",
     pauseVideo: "Pause video",
     insuranceLine: "We accept Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health and Anthem BCBS, and we verify your benefits for free. We do not accept Medicaid.",
     ledBy: "Founded and led by Kristel Arauz, BCBA, and Ana Jacome",
@@ -112,6 +113,7 @@ const ui = {
     insSelfPay: "Pago privado / sin seguro",
     insNotSure: "No estoy seguro",
     playVideo: "Reproducir video",
+    videoCaption: "Un grupo de habilidades sociales en sesi\u00f3n",
     pauseVideo: "Pausar video",
     insuranceLine: "Aceptamos Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health y Anthem BCBS, y verificamos sus beneficios gratis. No aceptamos Medicaid.",
     ledBy: "Fundada y dirigida por Kristel Arauz, BCBA, y Ana Jacome",
@@ -539,7 +541,8 @@ export default function LandingPage({
             <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
           </a>
 
-          <div className="relative row-start-2 mx-6 aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white lg:row-start-1 lg:col-start-2 lg:mx-0 lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:rotate-1">
+          <figure className="row-start-2 mx-6 lg:row-start-1 lg:col-start-2 lg:mx-0">
+          <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:rotate-1">
             <video
               ref={videoRef}
               className="absolute inset-0 w-full h-full object-cover"
@@ -559,6 +562,8 @@ export default function LandingPage({
               {videoPaused ? "▶" : "❚❚"}
             </button>
           </div>
+          <figcaption className="text-xs text-gray text-center mt-2 lg:mt-4">{t.videoCaption}</figcaption>
+          </figure>
 
           <div className="row-start-3 px-6 pt-6 pb-8 lg:row-start-1 lg:col-start-1 lg:p-0">
             <a href={homeHref} aria-label={t.fullSite} className="hidden lg:inline-block mb-6">
