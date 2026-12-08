@@ -20,6 +20,66 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "how-many-hours-of-aba-therapy-does-a-child-need",
+    title: "How Many Hours of ABA Therapy Does a Child Need?",
+    short: "How Many Hours of ABA",
+    description: "How ABA therapy hours are decided: focused and comprehensive programs, what guidelines say and what shapes your child's schedule.",
+    category: "ABA Basics",
+    date: "December 2026",
+    isoDate: "2026-12-29",
+    readTime: "4 min read",
+    excerpt: "There is no one number that fits every child. Hours are recommended after an assessment and depend on your child's goals. Here is how that recommendation is made.",
+    answer: "It depends on the child. Professional guidelines describe focused programs of about 10 to 25 hours a week for a small number of goals, and comprehensive programs of about 30 to 40 hours a week for children who need support across many areas. A behavior analyst recommends the hours for your child after an assessment.",
+    sections: [
+      {
+        h: "Focused and comprehensive programs",
+        body: [
+          "Practice guidelines from the Council of Autism Service Providers describe two broad kinds of ABA programs.",
+          { list: [
+            "Focused ABA works on a limited number of goals, such as communication, a daily living skill or a specific challenging behavior. It generally ranges from 10 to 25 hours a week.",
+            "Comprehensive ABA works across many areas of development at once and is often used with young children. It generally ranges from 30 to 40 hours a week.",
+          ] },
+          "These are ranges, not rules. The guidelines are clear that hours should be set for each child individually.",
+        ],
+      },
+      {
+        h: "What shapes your child's hours",
+        body: [
+          { list: [
+            "Your child's age and how many areas need support.",
+            "How urgent the goals are, for example safety concerns.",
+            "School and other therapies already in your child's week.",
+            "What your family can realistically keep up with.",
+            "The hours your insurance plan approves.",
+          ] },
+        ],
+      },
+      {
+        h: "Who decides",
+        body: [
+          "A Board Certified Behavior Analyst recommends hours after assessing your child and talking with you. That recommendation goes into a treatment plan, which most insurance plans review before approving a set number of hours. You are part of the decision. A good provider explains why they recommend what they do and listens to what works for your family.",
+        ],
+      },
+      {
+        h: "Hours change over time",
+        body: [
+          "Plans are reviewed regularly. As your child meets goals, hours often go down or the focus shifts. Parent training is part of the picture too: the more comfortable you are using the same strategies at home, the more your child practices outside of sessions.",
+        ],
+      },
+      {
+        h: "Questions to ask a provider",
+        body: [
+          { list: [
+            "How did you arrive at the hours you are recommending?",
+            "What would change if we did fewer hours?",
+            "How often will we review the plan together?",
+            "What does a typical week look like for a child like mine?",
+          ] },
+        ],
+      },
+    ],
+  },
+  {
     slug: "aba-therapy-at-home-school-or-clinic",
     title: "ABA Therapy at Home, at School or in a Clinic: Which Is Right for My Child?",
     short: "Home, School or Clinic",
