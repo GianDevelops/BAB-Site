@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "How early can my child start ABA therapy?",
-    a: "Children can begin ABA therapy as early as 14 months old. Research shows that early intervention leads to the best outcomes. The sooner your child begins therapy, the greater the impact on their development. We work with toddlers through teenagers across Miami-Dade County.",
+    a: "Children can begin ABA therapy as early as 18 months old. Research shows that early intervention leads to the best outcomes. The sooner your child begins therapy, the greater the impact on their development. We work with toddlers through teenagers across Miami-Dade County.",
   },
   {
     q: "Does insurance cover ABA therapy in Florida?",
@@ -350,7 +350,7 @@ export default function Home() {
                 Is ABA Therapy Right for Your Child?
               </h2>
               <p className="text-gray leading-relaxed mb-6">
-                Build-A-Block Therapy works with children from 14 months through their teenage years
+                Build-A-Block Therapy works with children from 18 months through their teenage years
                 who have been diagnosed with or are being evaluated for autism and related developmental challenges.
                 If you&apos;re unsure whether your child qualifies, call us for a free consultation and we&apos;ll help you figure it out.
               </p>
