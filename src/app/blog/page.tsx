@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { articles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Blog: ABA Therapy Resources for Miami Parents",
   description:
-    "Articles on ABA therapy, autism and child development from Build-A-Block Therapy in Kendall, FL, written for Miami-Dade parents.",
+    "Expert articles about ABA therapy, autism, and child development from Build-A-Block Therapy in Kendall, FL. Resources to help Miami-Dade families navigate their child's care.",
   alternates: { canonical: "https://buildablocktherapy.com/blog" },
 };
 
 const posts = [
+  ...articles.map((a) => ({
+    slug: a.slug,
+    title: a.title,
+    excerpt: a.excerpt,
+    date: a.date,
+    readTime: a.readTime,
+    category: a.category,
+    author: "the Build-A-Block Therapy team",
+  })),
   {
     slug: "signs-your-child-may-benefit-from-aba-therapy",
     title: "5 Signs Your Child May Benefit from ABA Therapy",
