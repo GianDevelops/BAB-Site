@@ -10,6 +10,7 @@ const insurers = ["Cigna", "Aetna", "Florida Blue", "United Healthcare", "Humana
 
 // Pages where a pop-up would get in the way: job seekers, existing clients paying a bill,
 // the privacy page, and the contact pages (which are already a form).
+const REMIND_AFTER_MS = 2 * 60 * 1000;
 const QUIET_PATHS = ["/careers", "/es/carreras", "/contact", "/es/contacto", "/pay-invoice", "/privacy"];
 
 const text = {
@@ -136,8 +137,38 @@ export default function LeadPopup() {
   const dismiss = () => {
     setState(submitted ? "done" : "tab");
     sessionStorage.setItem("bab-popup-dismissed", submitted ? "sent" : "true");
+    if (!submitted && !sessionStorage.getItem("bab-popup-closed-at")) {
+      sessionStorage.setItem("bab-popup-closed-at", String(Date.now()));
+    }
     if (!submitted) track("popup_closed", pathname);
   };
+
+  // One reminder: if they are still browsing two minutes after closing it, show it once more. Never a third time.
+  useEffect(() => {
+    if (state !== "tab") return;
+    const closedAt = Number(sessionStorage.getItem("bab-popup-closed-at"));
+    if (!closedAt || sessionStorage.getItem("bab-popup-reminded")) return;
+    const tryShow = () => {
+      if (sessionStorage.getItem("bab-popup-reminded")) return;
+      if (QUIET_PATHS.some((p) => pathRef.current.startsWith(p))) return;
+      const el = document.activeElement;
+      if (el && ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName)) return;
+      sessionStorage.setItem("bab-popup-reminded", "true");
+      setOpen(officeIsOpen());
+      setState("open");
+      track("popup_shown", "reminder");
+    };
+    let retry: ReturnType<typeof setInterval> | undefined;
+    const first = setTimeout(() => {
+      tryShow();
+      // If they were typing or on a quiet page at the two-minute mark, check again every 15 seconds.
+      retry = setInterval(tryShow, 15000);
+    }, Math.max(0, REMIND_AFTER_MS - (Date.now() - closedAt)));
+    return () => {
+      clearTimeout(first);
+      if (retry) clearInterval(retry);
+    };
+  }, [state]);
 
   const reopen = () => {
     setOpen(officeIsOpen());
