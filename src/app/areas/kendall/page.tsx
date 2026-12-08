@@ -16,7 +16,6 @@ export default function KendallPage() {
       description="As a Kendall-based practice, Build-A-Block Therapy is deeply rooted in this community. Our clinic at 7990 SW 117th Ave is centrally located to serve families throughout Kendall, from The Hammocks and Kendale Lakes to Dadeland and Sunset. We understand the needs of Kendall families, and many of our team members live right here in the community. Whether your child attends a school in the Kendall area or takes part in local programs, our BCBAs work closely with teachers and caregivers so your child gets the same support in every setting."
       nearby={["South Miami", "Pinecrest", "Cutler Bay", "Coral Gables", "Homestead"]}
       mapQuery="Build-A-Block Therapy, 7990 SW 117th Ave Suite 134, Miami, FL 33183"
-      showReviews
       local={{
         title: "Kendall Neighborhoods We Serve",
         intro: "Our therapists travel to homes and schools across the Kendall area, and our clinic is right here in Kendall.",
