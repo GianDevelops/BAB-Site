@@ -15,14 +15,14 @@ const QUIET_PATHS = ["/careers", "/es/carreras", "/contact", "/es/contacto", "/p
 const text = {
   en: {
     title: "Find Out What Your Insurance Covers",
-    subOpen: "One free call. We call you back within minutes.",
-    subClosed: "One free call. We\u2019ll call you first thing next business day.",
+    subOpen: "Free benefits check. We call you back within minutes.",
+    subClosed: "Free benefits check. We\u2019ll call you first thing next business day.",
     rated: "Rated 5.0 on Google",
     name: "Your name",
     phone: "Phone number",
-    insQuestion: "Insurance (optional)",
+    insQuestion: "Select your insurance",
     other: "Other / not sure",
-    submit: "Call Me Back",
+    submit: "Call Me",
     call: "Or call us at",
     privacy: "No obligation.",
     privacyLink: "Privacy Policy",
@@ -35,12 +35,12 @@ const text = {
   },
   es: {
     title: "Averigüe Qué Cubre Su Seguro",
-    subOpen: "Una llamada gratis. Le devolvemos la llamada en minutos.",
-    subClosed: "Una llamada gratis. Le llamamos a primera hora del siguiente d\u00eda h\u00e1bil.",
+    subOpen: "Verificaci\u00f3n de beneficios gratis. Le devolvemos la llamada en minutos.",
+    subClosed: "Verificaci\u00f3n de beneficios gratis. Le llamamos a primera hora del siguiente d\u00eda h\u00e1bil.",
     rated: "5.0 en Google",
     name: "Su nombre",
     phone: "Teléfono",
-    insQuestion: "Seguro (opcional)",
+    insQuestion: "Seleccione su seguro",
     other: "Otro / no estoy seguro",
     submit: "Llámenme",
     call: "O ll\u00e1menos al",
@@ -236,8 +236,8 @@ export default function LeadPopup() {
                   <input name="parentName" type="text" required autoComplete="name" placeholder={t.name + " *"} aria-label={t.name} className={inputClass} />
                   <input name="phone" type="tel" required autoComplete="tel" placeholder={t.phone + " *"} aria-label={t.phone} className={inputClass} />
 
-                  <select name="insurance" aria-label={t.insQuestion} defaultValue="" className={inputClass}>
-                    <option value="">{t.insQuestion}</option>
+                  <select name="insurance" required aria-label={t.insQuestion} defaultValue="" className={inputClass}>
+                    <option value="" disabled>{t.insQuestion} *</option>
                     {insurers.map((ins) => (
                       <option key={ins} value={ins}>{ins}</option>
                     ))}
