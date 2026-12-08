@@ -122,8 +122,8 @@ export default function BlogPost() {
                   options available to Florida families.
                 </p>
                 <p className="text-gray leading-relaxed mb-4">
-                  <strong>Medicaid</strong> covers ABA therapy for eligible children in Florida. If your child qualifies
-                  for Medicaid, ABA services are covered at no cost to you.
+                  <strong>Medicaid</strong> covers ABA therapy for eligible children in Florida. Please note that
+                  Build-A-Block Therapy does not accept Medicaid, so a family using Medicaid would need a provider that does.
                 </p>
                 <p className="text-gray leading-relaxed mb-4">
                   <strong>Florida VPK</strong> (Voluntary Prekindergarten) can help cover costs for eligible children.

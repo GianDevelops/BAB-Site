@@ -443,7 +443,7 @@ export default function Home() {
               Insurance Accepted for ABA Therapy
             </h2>
             <p className="text-gray text-lg max-w-2xl mx-auto">
-              Most insurance plans cover ABA therapy in Florida. We handle the verification
+              Many insurance plans cover ABA therapy. We check your benefits for free,
               so you can focus on what matters: your child.
             </p>
           </div>
