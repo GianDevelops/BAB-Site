@@ -364,8 +364,8 @@ export default function PaginaInicio() {
               Trabajamos Con Su Seguro
             </h2>
             <p className="text-gray text-lg max-w-2xl mx-auto">
-              La mayoría de los planes de seguro cubren la terapia ABA en Florida. Nosotros nos encargamos
-              de la verificación para que usted se concentre en lo que importa: su hijo.
+              Muchos planes de seguro cubren la terapia ABA. Verificamos sus beneficios sin costo,
+              para que usted se concentre en lo que importa: su hijo.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
