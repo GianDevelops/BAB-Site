@@ -8,10 +8,10 @@ const PHONE = "(305) 741-2218";
 const PHONE_HREF = "tel:+13057412218";
 const insurers = ["Cigna", "Aetna", "Florida Blue", "United Healthcare", "Humana", "AvMed", "Oscar Health", "Anthem BCBS"];
 
-// Pages where a pop-up would get in the way: job seekers, existing clients paying a bill,
-// the privacy page, and the contact pages (which are already a form).
+// Pages where a pop-up would get in the way: job seekers, the privacy page,
+// and the contact pages (which are already a form).
 const REMIND_AFTER_MS = 2 * 60 * 1000;
-const QUIET_PATHS = ["/careers", "/es/carreras", "/contact", "/es/contacto", "/pay-invoice", "/privacy"];
+const QUIET_PATHS = ["/careers", "/es/carreras", "/contact", "/es/contacto", "/privacy"];
 
 const text = {
   en: {
