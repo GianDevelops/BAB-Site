@@ -183,7 +183,11 @@ export default function ServicePage({ service }: { service: ServiceDetail }) {
 
       <section className="py-16 bg-warm-white">
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-dark mb-8 text-center">Other Ways We Work With Your Child</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-dark mb-3 text-center">Other Ways We Work With Your Child</h2>
+          <p className="text-gray text-sm text-center mb-8">
+            Our clinic is in Kendall. See{" "}
+            <Link href="/areas/kendall" className="text-blue font-semibold hover:text-orange transition-colors">ABA therapy in Kendall</Link>.
+          </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {others.map((s) => (
               <Link key={s.href} href={s.href} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20 card-hover block">

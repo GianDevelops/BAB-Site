@@ -5,6 +5,7 @@ import LeadForm from "@/components/LeadForm";
 import LandingPage from "@/components/LandingPage";
 import { areaLanding } from "@/components/landingContent";
 import { HeroCta, MobileCtaBar } from "@/components/LeadCta";
+import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 
 interface AreaPageProps {
   city: string;
@@ -13,6 +14,12 @@ interface AreaPageProps {
   description: string;
   nearby: string[];
   mapQuery: string;
+  /** Extra questions specific to this city, shown after the three standard ones. */
+  extraFaqs?: { q: string; a: string }[];
+  /** Neighborhoods and ZIP codes, for the city where that local detail matters most. */
+  local?: { title: string; intro: string; neighborhoods: string[]; zips: string[] };
+  /** Show the three real Google reviews on this page. */
+  showReviews?: boolean;
 }
 
 const services = [
@@ -37,7 +44,7 @@ const insuranceProviders = [
   { name: "Step Up for Students", logo: "/images/insurance/stepup.svg" },
 ];
 
-export default function AreaPage({ city, slug, intro, description, nearby, mapQuery }: AreaPageProps) {
+export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs = [], local, showReviews = false }: AreaPageProps) {
   const faqs = [
     {
       q: `Do you provide in-home ABA therapy in ${city}?`,
@@ -51,6 +58,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
       q: `How do I get started with ABA therapy in ${city}?`,
       a: `Getting started is simple. Call us at (305) 741-2218 or fill out our contact form for a free consultation. We'll discuss your child's needs, verify your insurance, and create a personalized treatment plan.`,
     },
+    ...extraFaqs,
   ];
 
   return (
@@ -217,6 +225,19 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                 </p>
               </div>
 
+              {local && (
+                <div className="mb-10">
+                  <h3 className="text-xl font-bold text-dark mb-3">{local.title}</h3>
+                  <p className="text-gray leading-relaxed mb-4">{local.intro}</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {local.neighborhoods.map((n) => (
+                      <span key={n} className="bg-blue/5 text-blue text-xs font-semibold px-3 py-1.5 rounded-full">{n}</span>
+                    ))}
+                  </div>
+                  <p className="text-gray text-sm leading-relaxed">ZIP codes we serve in the {city} area: {local.zips.join(", ")}.</p>
+                </div>
+              )}
+
               {/* Services grid (links to other pages: hidden in ad mode) */}
               <div data-site-chrome className="contents">
               <h3 className="text-xl font-bold text-dark mb-5">Our Services Available in {city}</h3>
@@ -324,6 +345,31 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
           </div>
         </div>
       </section>
+
+      {showReviews && (
+        <section className="py-14 bg-white">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{reviewText.en.title}</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {googleReviews.map((t) => (
+                <div key={t.name} className="bg-warm-white rounded-3xl p-7 border border-blue-light/20 flex flex-col">
+                  <span className="text-yellow text-lg tracking-tight mb-3" aria-label="5 stars">★★★★★</span>
+                  <p className="text-gray text-sm leading-relaxed flex-1">&ldquo;{t.en}&rdquo;</p>
+                  <div className="mt-5">
+                    <p className="font-bold text-dark">{t.name}</p>
+                    <p className="text-sm text-blue">{reviewText.en.label}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-center mt-8">
+              <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-blue font-semibold underline hover:text-orange transition-colors">
+                {reviewText.en.all}
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Clinic */}
       <section className="py-14 bg-cream">
