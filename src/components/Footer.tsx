@@ -61,6 +61,7 @@ export default function Footer() {
               {[
                 { href: "/about", label: "About Us" },
                 { href: "/services", label: "Our Services" },
+                { href: "/insurance", label: "Insurance We Accept" },
                 { href: "/contact", label: "Contact Us" },
                 { href: "/careers", label: "Careers" },
                 { href: "/blog", label: "Parent Resources" },

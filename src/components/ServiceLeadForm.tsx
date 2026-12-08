@@ -21,11 +21,13 @@ export default function ServiceLeadForm({
   formId = "consultation",
   title = "Get Your Free Consultation",
   defaultTour = false,
+  submitLabel = "Get My Free Consultation",
 }: {
   pageKey: string;
   formId?: string;
   title?: string;
   defaultTour?: boolean;
+  submitLabel?: string;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [pickedIns, setPickedIns] = useState<string | null>(null);
@@ -135,7 +137,7 @@ export default function ServiceLeadForm({
               </details>
 
               <button type="submit" disabled={status === "sending"} className="btn-primary w-full justify-center text-lg !py-4 disabled:opacity-60">
-                {status === "sending" ? "Sending..." : "Get My Free Consultation"}
+                {status === "sending" ? "Sending..." : submitLabel}
               </button>
 
               {status === "error" && (
