@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CTABanner from "@/components/CTABanner";
+import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 import ConcernsSection from "@/components/ConcernsSection";
 import HeroBlocksVideo from "@/components/HeroBlocksVideo";
 
@@ -53,27 +54,6 @@ const insuranceProviders = [
   { name: "United Healthcare", logo: "/images/insurance/uhc.png" },
   { name: "Florida VPK", logo: "/images/insurance/vpk.png" },
   { name: "Step Up for Students", logo: "/images/insurance/stepup.svg" },
-];
-
-const testimonials = [
-  {
-    quote: "Build-A-Block changed our family's life. Within months, our son was communicating in ways we never thought possible. They don't just treat our child. They treat our whole family.",
-    name: "Maria G.",
-    role: "Parent of a 5-year-old",
-    stars: 5,
-  },
-  {
-    quote: "The team truly cares about every child. Our daughter looks forward to her sessions, and the progress she's made with social skills has been incredible. We finally feel hopeful.",
-    name: "David R.",
-    role: "Parent of a 7-year-old",
-    stars: 5,
-  },
-  {
-    quote: "Como familia bilingüe, encontrar un proveedor que entienda nuestra cultura era esencial. El enfoque de BAB es cálido, profesional y muy individualizado. Los recomiendo a todos los padres que conozco.",
-    name: "Carmen L.",
-    role: "Parent of a 4-year-old",
-    stars: 5,
-  },
 ];
 
 const faqs = [
@@ -407,31 +387,36 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <span className="text-orange font-semibold text-sm uppercase tracking-wider">Parent Testimonials</span>
+            <span className="text-orange font-semibold text-sm uppercase tracking-wider">{reviewText.en.eyebrow}</span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-dark mt-3 mb-5">
-              What Miami Families Say About Our ABA Therapy
+              {reviewText.en.title}
             </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
+            {googleReviews.map((t, i) => (
               <div key={i} className="bg-white rounded-3xl p-8 shadow-sm border border-blue-light/20 card-hover relative flex flex-col">
                 <div className="absolute top-6 right-8 text-6xl text-blue/10 font-serif leading-none">&ldquo;</div>
                 <div className="flex gap-1 mb-4">
-                  {[...Array(t.stars)].map((_, j) => (
+                  {[...Array(5)].map((_, j) => (
                     <svg key={j} className="w-5 h-5 text-yellow" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
                   ))}
                 </div>
-                <p className="text-gray text-sm leading-relaxed relative z-10 flex-1">&ldquo;{t.quote}&rdquo;</p>
+                <p className="text-gray text-sm leading-relaxed relative z-10 flex-1">&ldquo;{t.en}&rdquo;</p>
                 <div className="mt-6">
                   <p className="font-bold text-dark">{t.name}</p>
-                  <p className="text-sm text-blue">{t.role}</p>
+                  <p className="text-sm text-blue">{reviewText.en.label}</p>
                 </div>
               </div>
             ))}
           </div>
+          <p className="text-center mt-10">
+            <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-blue font-semibold underline hover:text-orange transition-colors">
+              {reviewText.en.all}
+            </a>
+          </p>
         </div>
       </section>
 
