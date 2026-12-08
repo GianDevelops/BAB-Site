@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
-  title: "ABA Therapy in Palmetto Bay, FL: Home, School & Clinic",
+  title: "ABA & Autism Therapy in Palmetto Bay, FL: Home, School & Clinic",
   description: "ABA therapy for children with autism in Palmetto Bay, FL, at home, at school or in our Kendall clinic. Most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/palmetto-bay" },
 };
