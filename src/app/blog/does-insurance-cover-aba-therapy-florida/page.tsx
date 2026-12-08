@@ -32,8 +32,8 @@ export default function BlogPost() {
             </h1>
             <p className="text-gray text-lg leading-relaxed">
               One of the first questions parents ask when exploring ABA therapy for their child is whether
-              insurance will cover the cost. The short answer is yes, most insurance plans in Florida are
-              required to cover ABA therapy. But the details matter, and understanding your coverage can
+              insurance will cover the cost. The short answer is that many insurance plans cover ABA therapy, and
+              Florida law requires it for certain plans. The details matter, and understanding your coverage can
               save you time, stress, and unexpected bills.
             </p>
           </div>
@@ -44,18 +44,19 @@ export default function BlogPost() {
             <div className="space-y-10">
 
               <div>
-                <h2 className="text-2xl font-bold text-dark mb-4">Florida Law Requires ABA Coverage</h2>
+                <h2 className="text-2xl font-bold text-dark mb-4">What Florida Law Requires</h2>
                 <p className="text-gray leading-relaxed mb-4">
-                  In 2008, Florida passed Steven&apos;s Law, which requires most health insurance plans to cover the
-                  diagnosis and treatment of autism spectrum disorder, including Applied Behavior Analysis. This means
-                  that if your child has a diagnosis of autism, your insurance company is legally obligated to cover
-                  ABA therapy as a medically necessary treatment.
+                  Florida has an autism coverage law, the Steven A. Geller Autism Coverage Act. It requires certain
+                  health plans to cover applied behavior analysis for eligible children. It applies to fully insured
+                  large group plans and HMOs regulated by Florida, including the state employee plan. An eligible child
+                  is under 18, or 18 or older and still in high school, and was diagnosed with a developmental
+                  disability at age 8 or younger.
                 </p>
                 <p className="text-gray leading-relaxed">
-                  This applies to most employer-sponsored plans, individual marketplace plans, and Medicaid managed care
-                  plans. However, there are exceptions. Self-funded employer plans (often used by large corporations) are
-                  regulated by federal law, not state law, and may have different coverage requirements. Your provider can
-                  help you determine which category your plan falls into.
+                  Not every plan falls under the state law. Self-funded employer plans (often used by large
+                  corporations) follow federal rules, and individual and small group plans have their own rules. Many
+                  of these plans still cover ABA therapy, but the only way to know is to check your specific plan. Your
+                  provider can help you find out which category your plan falls into.
                 </p>
               </div>
 

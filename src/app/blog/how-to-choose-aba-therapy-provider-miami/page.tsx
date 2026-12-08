@@ -91,8 +91,8 @@ export default function BlogPost() {
               <div>
                 <h2 className="text-2xl font-bold text-dark mb-4">Verify Insurance Coverage Before You Commit</h2>
                 <p className="text-gray leading-relaxed mb-4">
-                  Florida law mandates that most insurance plans cover ABA therapy for children diagnosed with autism
-                  spectrum disorder. However, coverage details vary significantly between plans. Before choosing a
+                  Many insurance plans cover ABA therapy for children with autism spectrum disorder, and Florida law
+                  requires it for certain plans. Coverage details vary significantly between plans. Before choosing a
                   provider, make sure they accept your insurance and will handle the verification process for you.
                 </p>
                 <p className="text-gray leading-relaxed mb-4">

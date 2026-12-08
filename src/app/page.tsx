@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     q: "Does insurance cover ABA therapy in Florida?",
-    a: "Yes! Florida law mandates that most insurance plans cover ABA therapy for children diagnosed with autism. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK, and Step Up for Students. Our team handles insurance verification to make the process easy for you.",
+    a: "Many insurance plans cover ABA therapy for children with autism, and Florida law requires it for certain plans. We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar Health, AvMed, Florida Blue, Florida VPK, and Step Up for Students. We check your benefits for free so you know where you stand.",
   },
   {
     q: "What areas in Miami do you serve?",
