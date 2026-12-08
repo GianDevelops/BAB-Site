@@ -5,6 +5,7 @@ import LeadForm from "@/components/LeadForm";
 import LandingPage from "@/components/LandingPage";
 import { areaLanding } from "@/components/landingContent";
 import { HeroCta, MobileCtaBar } from "@/components/LeadCta";
+import ClinicVideo from "@/components/ClinicVideo";
 import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 
 interface AreaPageProps {
@@ -20,6 +21,8 @@ interface AreaPageProps {
   local?: { title: string; intro: string; neighborhoods: string[]; zips: string[] };
   /** Show the three real Google reviews on this page. */
   showReviews?: boolean;
+  /** Show the clinic (photos and the group video) right under the header instead of near the bottom. */
+  clinicFirst?: boolean;
 }
 
 const services = [
@@ -44,7 +47,7 @@ const insuranceProviders = [
   { name: "Step Up for Students", logo: "/images/insurance/stepup.svg" },
 ];
 
-export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs = [], local, showReviews = false }: AreaPageProps) {
+export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs = [], local, showReviews = false, clinicFirst = false }: AreaPageProps) {
   const faqs = [
     {
       q: `Do you provide in-home ABA therapy in ${city}?`,
@@ -60,6 +63,64 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
     },
     ...extraFaqs,
   ];
+
+  const clinicPhotos = [
+    { src: "/images/bab-lobby-web.jpg", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
+    { src: "/images/bab-front-desk-web.jpg", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
+    { src: "/images/therapy-room-web.jpg", alt: "Build-A-Block ABA therapy room in Kendall, FL" },
+  ];
+  const clinicText = (
+    <div>
+      <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our Kendall Clinic</h2>
+      <p className="text-gray leading-relaxed mb-4">
+        Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming
+        atmosphere where children feel comfortable from the moment they walk in.
+      </p>
+      <p className="text-dark text-sm font-semibold">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
+      <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
+      {clinicFirst && (
+        <Link href="/clinic-based-aba-therapy#consultation" className="btn-outline justify-center mt-5">
+          Schedule a Clinic Tour
+        </Link>
+      )}
+    </div>
+  );
+  const clinicSection = clinicFirst ? (
+    <section className="py-14 bg-cream">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-[4fr_3fr_4fr] gap-8 lg:gap-10 items-center">
+          {clinicText}
+          <div className="max-w-xs w-full mx-auto lg:max-w-none">
+            <ClinicVideo src="/videos/social-skills-group.mp4" poster="/videos/social-skills-group-poster.jpg" caption="A social skills group in session" />
+          </div>
+          <div className="grid grid-cols-3 lg:grid-cols-1 gap-3">
+            {clinicPhotos.map((img) => (
+              <div key={img.src} className="aspect-square lg:aspect-[16/9] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section className="py-14 bg-cream">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-[2fr_3fr] gap-10 items-center">
+          {clinicText}
+          <div className="grid grid-cols-3 gap-3">
+            {clinicPhotos.map((img) => (
+              <div key={img.src} className="aspect-square lg:aspect-[5/4] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <>
@@ -181,6 +242,8 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
           </div>
         </div>
       </section>
+
+      {clinicFirst && clinicSection}
 
       {/* Settings */}
       <section className="py-14 bg-cream">
@@ -371,34 +434,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         </section>
       )}
 
-      {/* Clinic */}
-      <section className="py-14 bg-cream">
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid lg:grid-cols-[2fr_3fr] gap-10 items-center">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our Kendall Clinic</h2>
-              <p className="text-gray leading-relaxed mb-4">
-                Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming
-                atmosphere where children feel comfortable from the moment they walk in.
-              </p>
-              <p className="text-dark text-sm font-semibold">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
-              <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { src: "/images/bab-lobby-web.jpg", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
-                { src: "/images/bab-front-desk-web.jpg", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
-                { src: "/images/therapy-room-web.jpg", alt: "Build-A-Block ABA therapy room in Kendall, FL" },
-              ].map((img) => (
-                <div key={img.src} className="aspect-square lg:aspect-[5/4] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {!clinicFirst && clinicSection}
 
       {/* Founders */}
       <section className="py-14 bg-warm-white">
