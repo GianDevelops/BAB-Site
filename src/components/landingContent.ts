@@ -1,4 +1,4 @@
-export type LandingBlock = "settings" | "steps" | "clinic" | "founders" | "insurance" | "faq" | "concerns";
+export type LandingBlock = "settings" | "steps" | "clinic" | "founders" | "insurance" | "faq" | "concerns" | "reviews";
 
 export type LandingContent = {
   lang: "en" | "es";
@@ -107,7 +107,7 @@ export const generalEn: LandingContent = {
     h1After: "",
     sub: "One-on-one ABA therapy for children with autism, at home, at school or in our Kendall clinic. Board-certified, bilingual team. Most insurance accepted.",
   },
-  blocks: ["concerns", "settings", "steps", "clinic", "insurance", "founders", "faq"],
+  blocks: ["concerns", "reviews", "settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
   stepsNote: "",
@@ -129,7 +129,7 @@ export const diagnosisEn: LandingContent = {
     h1After: "",
     sub: "A new diagnosis brings a lot of questions. We walk you through insurance, assessment and starting ABA therapy, one step at a time, in English or Spanish.",
   },
-  blocks: ["concerns", "steps", "settings", "faq", "insurance", "clinic", "founders"],
+  blocks: ["concerns", "reviews", "steps", "settings", "faq", "insurance", "clinic", "founders"],
   stepsTitle: "Your Next Steps, One at a Time",
   steps: [
     { title: "Talk to us, free", desc: "Call or send the form. Tell us where you are in the process and we will explain your options in plain language. No obligation." },
@@ -157,7 +157,7 @@ export const settingsEn: LandingContent = {
     h1After: "",
     sub: "Your child learns in the place that works best for them. One-on-one ABA therapy for children with autism from a board-certified, bilingual team. Most insurance accepted.",
   },
-  blocks: ["settings", "concerns", "clinic", "steps", "insurance", "founders", "faq"],
+  blocks: ["settings", "concerns", "reviews", "clinic", "steps", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
   steps: stepsEn,
   stepsNote: "",
@@ -179,7 +179,7 @@ export const generalEs: LandingContent = {
     h1After: "",
     sub: "Terapia ABA individual para niños con autismo, en casa, en la escuela o en nuestra clínica de Kendall. Equipo bilingüe y certificado. Aceptamos la mayoría de los seguros.",
   },
-  blocks: ["concerns", "settings", "steps", "clinic", "insurance", "founders", "faq"],
+  blocks: ["concerns", "reviews", "settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "Cómo Empezar",
   steps: [
     { title: "Consulta gratuita", desc: "Llámenos o envíe el formulario. Le escuchamos, respondemos sus preguntas y le explicamos cómo funciona la terapia ABA. Sin compromiso." },

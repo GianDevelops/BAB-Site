@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, FormEvent } from "react";
 import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
+import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 import { HeroCta, MobileCtaBar } from "./LeadCta";
 
 const PHONE_HREF = "tel:+13057412218";
@@ -218,6 +219,34 @@ export default function LandingPage({
   };
 
   const sections: Record<LandingBlock, React.ReactNode> = {
+    reviews: (
+      <section key="reviews" className="py-14 bg-warm-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{reviewText[content.lang].title}</h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            {googleReviews.map((r) => (
+              <div key={r.name} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20 flex flex-col">
+                <div className="flex gap-0.5 mb-3" aria-hidden="true">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="w-4 h-4 text-yellow" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8L10 1.5z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-gray text-sm leading-relaxed flex-1">&ldquo;{r[content.lang]}&rdquo;</p>
+                <p className="font-bold text-dark mt-4">{r.name}</p>
+                <p className="text-xs text-blue">{reviewText[content.lang].label}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center mt-8">
+            <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-blue text-sm font-semibold underline">
+              {reviewText[content.lang].all}
+            </a>
+          </p>
+        </div>
+      </section>
+    ),
     concerns: content.concerns ? (
       <section key="concerns" className="py-14 bg-cream">
         <div className="max-w-6xl mx-auto px-6">
