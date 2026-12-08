@@ -1,6 +1,6 @@
 /**
  * One entry per service that has its own page built from the shared ServicePage layout.
- * Social Skills Groups and Parent Training have hand-built pages; they are listed in `allServices` for cross-links.
+ * `allServices` drives the cross-links between them.
  */
 export type ServiceFaq = { q: string; a: string };
 export type ServiceDetail = {
@@ -18,11 +18,11 @@ export type ServiceDetail = {
   img: string;
   imgAlt: string;
   gallery?: { src: string; alt: string }[];
-  ctaTitle: string;
-  ctaText: string;
-  ctaButton: string;
-  infoTitle: string;
-  infoText: string;
+  formTitle?: string;
+  defaultTour?: boolean;
+  infoTitle?: string;
+  infoText?: string;
+  mapQuery?: string;
   fitTitle: string;
   fit: string[];
   faqs: ServiceFaq[];
@@ -36,9 +36,6 @@ export const allServices = [
   { title: "Parent Training", href: "/parent-training", desc: "Hands-on coaching so you can support your child's progress every day." },
   { title: "Telehealth Services", href: "/telehealth-aba-therapy", desc: "Parent training and support by secure video, anywhere in Florida." },
 ];
-
-const INSURANCE_TEXT =
-  "We accept Cigna, Aetna, Anthem BCBS, United Healthcare, Humana, Oscar, AvMed and Florida Blue. Coverage depends on your plan, so we check your benefits for free before anything starts. We do not accept Medicaid.";
 
 export const serviceDetails: Record<string, ServiceDetail> = {
   "in-home-aba-therapy": {
@@ -66,11 +63,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     img: "/images/stock/service-inhome.jpg",
     imgAlt: "In-home ABA therapy session with a child in Miami-Dade",
-    ctaTitle: "Ask About In-Home Therapy",
-    ctaText: "Tell us about your child and we will explain how in-home therapy would work for your family. The consultation is free.",
-    ctaButton: "Request a Free Consultation",
-    infoTitle: "Insurance",
-    infoText: INSURANCE_TEXT,
     fitTitle: "In-Home Therapy Is Often a Good Fit When",
     fit: [
       "The hardest parts of the day happen at home, like meals, bedtime or getting ready",
@@ -115,9 +107,9 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { src: "/images/bab-lobby-web.jpg", alt: "Build-A-Block Therapy lobby in Kendall, FL" },
       { src: "/images/bab-front-desk-web.jpg", alt: "Build-A-Block Therapy front desk in Kendall, FL" },
     ],
-    ctaTitle: "Come See the Clinic",
-    ctaText: "The best way to know if the clinic is right for your child is to visit. Ask for a tour and we will show you around and answer your questions.",
-    ctaButton: "Schedule a Clinic Tour",
+    formTitle: "Schedule a Clinic Tour",
+    defaultTour: true,
+    mapQuery: "Build-A-Block Therapy, 7990 SW 117th Ave Suite 134, Miami, FL 33183",
     infoTitle: "Where to Find Us",
     infoText: "7990 SW 117th Ave, Suite 134, Kendall, FL 33183. Open Monday to Friday, 9:00 AM to 6:30 PM.",
     fitTitle: "The Clinic Is Often a Good Fit When",
@@ -159,11 +151,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     img: "/images/stock/service-school.jpg",
     imgAlt: "ABA school consultation for a child in a Miami-Dade classroom",
-    ctaTitle: "Ask About School Support",
-    ctaText: "Tell us what is happening at school and we will explain how we can help. The consultation is free.",
-    ctaButton: "Request a Free Consultation",
-    infoTitle: "Insurance",
-    infoText: INSURANCE_TEXT,
     fitTitle: "School Consultation Is Often a Good Fit When",
     fit: [
       "Your child does well in therapy but has a hard time in class",
@@ -203,11 +190,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     img: "/images/stock/service-telehealth.jpg",
     imgAlt: "Telehealth ABA therapy session by video in Florida",
-    ctaTitle: "Ask About Telehealth",
-    ctaText: "Tell us about your child and we will explain what can be done by video. The consultation is free.",
-    ctaButton: "Request a Free Consultation",
-    infoTitle: "Insurance",
-    infoText: INSURANCE_TEXT,
     fitTitle: "Telehealth Is Often a Good Fit When",
     fit: [
       "You want parent coaching without leaving home",
@@ -220,6 +202,90 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { q: "What can be done by telehealth?", a: "Parent training, check-ins with your BCBA, some direct therapy sessions and online social skills groups. Your BCBA will tell you which parts of your child's program work well by video." },
       { q: "Can telehealth be combined with in-person therapy?", a: "Yes. Many families use telehealth alongside therapy at home, at school or in our Kendall clinic." },
       { q: "Does insurance cover telehealth ABA services?", a: "Coverage depends on your plan. We check your benefits for free and explain what you would pay before anything starts. We do not accept Medicaid." },
+    ],
+  },
+  "social-skills": {
+    slug: "social-skills",
+    eyebrow: "Social Skills Groups",
+    metaTitle: "Social Skills Groups for Children with Autism in Kendall & Miami",
+    metaDescription:
+      "Social skills groups for children with autism in Kendall and Miami-Dade. Communication, friendship and emotional regulation. Call (305) 741-2218.",
+    h1: "Social Skills Groups for Children with",
+    h1Highlight: "Autism",
+    intro:
+      "Fun, structured group sessions where children practice communication, friendship-building, and emotional regulation with peers in a supportive, BCBA-supervised setting.",
+    heading: "Building Friendships, One Step at a Time",
+    paragraphs: [
+      "Social skills don't come naturally for every child. For children with autism, reading social cues, starting conversations, sharing, taking turns, and managing emotions in group settings can be especially challenging. Our social skills groups give your child a safe, guided space to practice these critical life skills.",
+      "Each group is led by a Board Certified Behavior Analyst (BCBA) and tailored to the participants' ages and developmental levels. We use evidence-based ABA techniques to teach skills in a way that feels like play, not work. Children practice with real peers in real situations, building confidence that carries over into school, home, and community settings.",
+    ],
+    listTitle: "What Your Child Will Practice",
+    list: [
+      "Starting and maintaining conversations with peers",
+      "Taking turns, sharing, and cooperative play",
+      "Reading facial expressions and body language",
+      "Managing frustration and regulating emotions",
+      "Problem-solving and conflict resolution",
+      "Perspective-taking and empathy",
+      "Making and keeping friends",
+      "Community outings to generalize skills in real-world settings",
+    ],
+    img: "/images/stock/service-social.jpg",
+    imgAlt: "Children in a social skills group session at Build-A-Block Therapy",
+    fitTitle: "A Social Skills Group Is Often a Good Fit When",
+    fit: [
+      "Your child wants friends but is not sure how to join in",
+      "Sharing, taking turns or losing a game often ends in frustration",
+      "Your child does well one-on-one and is ready to practice with peers",
+      "You want skills from therapy to carry over to school and the playground",
+    ],
+    faqs: [
+      { q: "How are the social skills groups organized?", a: "Groups are organized by age and skill level, and each group is led by a Board Certified Behavior Analyst (BCBA)." },
+      { q: "What ages do you work with?", a: "We work with children from 18 months to 18 years old. Call us and we will tell you which group fits your child." },
+      { q: "Can my child join a group and also have one-on-one therapy?", a: "Yes. Many families combine a social skills group with one-on-one therapy at home, at school or in our Kendall clinic." },
+      { q: "Does insurance cover social skills groups?", a: "Coverage depends on your plan. We check your benefits for free and explain what you would pay before anything starts. We do not accept Medicaid." },
+    ],
+  },
+  "parent-training": {
+    slug: "parent-training",
+    eyebrow: "Parent Training",
+    metaTitle: "ABA Parent Training in Kendall & Miami: Empower Your Family",
+    metaDescription:
+      "ABA parent training in Kendall and Miami-Dade. Learn practical strategies to support your child's progress at home. Call (305) 741-2218.",
+    h1: "ABA Parent Training:",
+    h1Highlight: "Empowering Your Family",
+    intro:
+      "You are your child's greatest advocate. Our parent training program equips you with proven ABA strategies so you can reinforce your child's progress every day, not just during therapy sessions.",
+    heading: "Because You Spend More Time With Your Child Than Anyone",
+    paragraphs: [
+      "Your child's therapist sees them for a few hours a week. You see them every day. That's why parent training is one of the most impactful parts of any ABA therapy program. When you understand the same strategies your child's therapist uses, you can reinforce progress during meals, bedtime, outings, and everyday routines.",
+      "Our BCBAs work directly with you in hands-on coaching sessions. This isn't a lecture or a handout. It's practical, real-time training where you practice techniques with your child while your BCBA provides feedback and guidance. We meet you where you are and build your confidence step by step.",
+    ],
+    listTitle: "What You'll Learn",
+    list: [
+      "How to use positive reinforcement effectively at home",
+      "Strategies for improving your child's communication",
+      "Techniques for reducing challenging behaviors",
+      "How to teach daily living skills (dressing, eating, toileting)",
+      "Creating structured routines and visual schedules",
+      "Managing transitions and preventing meltdowns",
+      "Promoting independence and self-help skills",
+      "How to generalize therapy gains across all settings",
+    ],
+    img: "/images/stock/service-parent.jpg",
+    imgAlt: "Parent training session at Build-A-Block Therapy",
+    fitTitle: "Parent Training Helps Most When",
+    fit: [
+      "You want to know what to do in the moment when a hard behavior starts",
+      "Progress in sessions is not yet showing up at home",
+      "Routines like meals, bedtime or leaving the house are a daily struggle",
+      "You want everyone at home using the same approach",
+    ],
+    faqs: [
+      { q: "Is parent training part of my child's ABA therapy?", a: "Yes. Parent training is included as part of your child's ABA therapy program." },
+      { q: "What happens in a parent training session?", a: "Your BCBA coaches you while you practice techniques with your child, and gives you feedback and guidance in real time. It is hands-on, not a lecture." },
+      { q: "Can parent training be done by video?", a: "Yes. Parent training is available in person throughout Miami-Dade County and by telehealth across Florida." },
+      { q: "Does insurance cover parent training?", a: "Coverage depends on your plan. We check your benefits for free and explain what you would pay before anything starts. We do not accept Medicaid." },
     ],
   },
 };
