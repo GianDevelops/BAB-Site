@@ -6,6 +6,8 @@ export type LandingContent = {
   pageKey: string;
   /** City ad pages other than Kendall: the clinic is "our clinic" with its Miami postal address. */
   clinicGeneric?: boolean;
+  /** Replaces the shared line under the headline on phones. */
+  topLine?: string;
   hero: { badge: string; h1Before: string; h1Highlight: string; h1After: string; sub: string };
   /** Optional. When set, the page uses the video header layout instead of the standard one. */
   heroVideo?: { src: string; poster: string };
@@ -218,12 +220,14 @@ export function areaLanding(city: string, slug: string): LandingContent {
     clinicGeneric: generic,
     steps: generalEn.steps.map((s) => ({ ...s, desc: plain(s.desc) })),
     faqs: generalEn.faqs.map((f) => ({ ...f, a: plain(f.a) })),
+    topLine: "No wait list. We accept Cigna, Aetna, Florida Blue and most major insurance, and we check your benefits for free.",
     hero: {
-      badge: generalEn.hero.badge,
-      h1Before: "ABA Therapy in ",
-      h1Highlight: city,
-      h1After: ", Built Around Your\u00a0Child",
-      sub: `One-on-one ABA therapy for children with autism in ${city}, at home, at school or in ${clinic}. Board-certified, bilingual team. Most insurance accepted.`,
+      // The city sits in the small label so the headline can carry the promise.
+      badge: `ABA Therapy in ${city}`,
+      h1Before: "Helping Your Child ",
+      h1Highlight: "Communicate, Connect and\u00a0Grow",
+      h1After: "",
+      sub: `One-on-one ABA therapy for children with autism in ${city}, at home, at school or in ${clinic}. No wait list. Board-certified, bilingual team. Most insurance accepted.`,
     },
   };
 }
