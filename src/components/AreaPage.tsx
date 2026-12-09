@@ -292,6 +292,32 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
 
       {clinicFirst && clinicSection}
 
+      {/* Reviews come early: the strongest proof, right after the clinic. */}
+      {showReviews && (
+        <section className="py-14 bg-gradient-to-br from-blue to-blue-dark">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-10">{reviewText.en.title}</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {googleReviews.map((t) => (
+                <div key={t.name} className="bg-white rounded-3xl p-7 flex flex-col">
+                  <span className="text-yellow text-lg tracking-tight mb-3" aria-label="5 stars">★★★★★</span>
+                  <p className="text-gray text-sm leading-relaxed flex-1">&ldquo;{t.en}&rdquo;</p>
+                  <div className="mt-5">
+                    <p className="font-bold text-dark">{t.name}</p>
+                    <p className="text-sm text-blue">{reviewText.en.label}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-center mt-8">
+              <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-white font-semibold underline">
+                {reviewText.en.all}
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Settings */}
       <section className="py-14 bg-cream">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -456,30 +482,6 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         </div>
       </section>
 
-      {showReviews && (
-        <section className="py-14 bg-gradient-to-br from-blue to-blue-dark">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-10">{reviewText.en.title}</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {googleReviews.map((t) => (
-                <div key={t.name} className="bg-white rounded-3xl p-7 flex flex-col">
-                  <span className="text-yellow text-lg tracking-tight mb-3" aria-label="5 stars">★★★★★</span>
-                  <p className="text-gray text-sm leading-relaxed flex-1">&ldquo;{t.en}&rdquo;</p>
-                  <div className="mt-5">
-                    <p className="font-bold text-dark">{t.name}</p>
-                    <p className="text-sm text-blue">{reviewText.en.label}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-center mt-8">
-              <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-white font-semibold underline">
-                {reviewText.en.all}
-              </a>
-            </p>
-          </div>
-        </section>
-      )}
 
       {!clinicFirst && clinicSection}
 
