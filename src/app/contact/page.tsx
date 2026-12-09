@@ -68,7 +68,7 @@ export default function ContactPage() {
             {/* Form */}
             <div className="lg:col-span-3">
               <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-blue-light/20">
-                <h2 className="text-2xl font-bold text-dark mb-2">Request a Free Consultation</h2>
+                <h2 className="text-2xl font-bold text-dark mb-2">Have Questions? Let&apos;s Chat</h2>
                 <p className="text-gray text-sm mb-8">We&apos;ll respond within 24 hours. All information is kept confidential.</p>
 
                 {status === "success" ? (

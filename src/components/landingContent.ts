@@ -4,6 +4,8 @@ export type LandingContent = {
   lang: "en" | "es";
   /** Short id sent with the lead and the conversion event so we can tell pages apart. No personal data. */
   pageKey: string;
+  /** City ad pages other than Kendall: the clinic is "our clinic" with its Miami postal address. */
+  clinicGeneric?: boolean;
   hero: { badge: string; h1Before: string; h1Highlight: string; h1After: string; sub: string };
   /** Optional. When set, the page uses the video header layout instead of the standard one. */
   heroVideo?: { src: string; poster: string };
@@ -98,7 +100,7 @@ export const generalEn: LandingContent = {
   lang: "en",
   pageKey: "lp_general",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEn,
   hero: {
     badge: "Now Accepting New Clients",
@@ -120,7 +122,7 @@ export const diagnosisEn: LandingContent = {
   lang: "en",
   pageKey: "lp_diagnosis",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEn,
   hero: {
     badge: "Free Consultation",
@@ -148,7 +150,7 @@ export const settingsEn: LandingContent = {
   lang: "en",
   pageKey: "lp_settings",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEn,
   hero: {
     badge: "Now Accepting New Clients",
@@ -170,7 +172,7 @@ export const generalEs: LandingContent = {
   lang: "es",
   pageKey: "lp_es",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEs,
   hero: {
     badge: "Aceptamos Nuevos Clientes",
@@ -203,15 +205,25 @@ export const generalEs: LandingContent = {
 
 /** City pages in ad mode use the same template as the landing pages, with the city in the headline. */
 export function areaLanding(city: string, slug: string): LandingContent {
+  // Someone who searched for another city should not meet "Kendall" before they decide to call.
+  const generic = slug !== "kendall";
+  const clinic = generic ? "our clinic" : "our Kendall clinic";
+  const plain = (text: string) =>
+    generic
+      ? text.replace("our Kendall clinic", "our clinic").replace("Suite 134, in Kendall.", "Suite 134, Miami, FL 33183.")
+      : text;
   return {
     ...generalEn,
     pageKey: `area_${slug}`,
+    clinicGeneric: generic,
+    steps: generalEn.steps.map((s) => ({ ...s, desc: plain(s.desc) })),
+    faqs: generalEn.faqs.map((f) => ({ ...f, a: plain(f.a) })),
     hero: {
       badge: generalEn.hero.badge,
       h1Before: "ABA Therapy in ",
       h1Highlight: city,
       h1After: ", Built Around Your\u00a0Child",
-      sub: `One-on-one ABA therapy for children with autism in ${city}, at home, at school or in our Kendall clinic. Board-certified, bilingual team. Most insurance accepted.`,
+      sub: `One-on-one ABA therapy for children with autism in ${city}, at home, at school or in ${clinic}. Board-certified, bilingual team. Most insurance accepted.`,
     },
   };
 }

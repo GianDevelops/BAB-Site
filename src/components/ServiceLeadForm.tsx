@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { stampLeadSource } from "@/lib/leadSource";
+import BestTimeSelect from "@/components/BestTimeSelect";
 
 const PHONE_HREF = "tel:+13057412218";
 const PHONE = "(305) 741-2218";
@@ -19,9 +20,9 @@ const inputClass =
 export default function ServiceLeadForm({
   pageKey,
   formId = "consultation",
-  title = "Get Your Free Consultation",
+  title = "Have Questions? Let's Chat",
   defaultTour = false,
-  submitLabel = "Get My Free Consultation",
+  submitLabel = "Request My Free Call",
 }: {
   pageKey: string;
   formId?: string;
@@ -30,7 +31,6 @@ export default function ServiceLeadForm({
   submitLabel?: string;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [pickedIns, setPickedIns] = useState<string | null>(null);
   const [wantsTour, setWantsTour] = useState(defaultTour);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -67,8 +67,7 @@ export default function ServiceLeadForm({
       <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
         <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
           <h2 className="text-xl font-bold text-white">{title}</h2>
-          <p className="text-white/90 text-sm mt-1 font-semibold text-balance">During office hours we call you back within minutes.</p>
-          <p className="text-white/60 text-xs mt-1">After hours? We call you the next business day.</p>
+          <p className="text-white/90 text-sm mt-1 font-semibold text-balance">A free, friendly call with our team.</p>
         </div>
 
         <div className="p-6">
@@ -85,40 +84,23 @@ export default function ServiceLeadForm({
                 Call Now: {PHONE}
               </a>
             </div>
-          ) : pickedIns === null ? (
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-orange mb-2">Step 1 of 2</p>
-              <p className="font-bold text-dark mb-4">What insurance does your child have?</p>
-              <div className="flex flex-wrap gap-2">
-                {insChoices.map((ins) => (
-                  <button
-                    key={ins}
-                    type="button"
-                    onClick={() => setPickedIns(ins)}
-                    className="rounded-full border border-blue-light/60 bg-warm-white px-4 py-2.5 text-sm font-semibold text-dark hover:border-blue hover:bg-blue-lightest"
-                  >
-                    {ins}
-                  </button>
-                ))}
-              </div>
-              <p className="text-xs text-gray mt-4">One tap, then your name and phone. We verify your benefits for free.</p>
-            </div>
           ) : (
             <form name="lp-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="space-y-4">
               <input type="hidden" name="form-name" value="lp-lead" />
               <input type="hidden" name="page" value={pageKey} />
               <p className="hidden"><label>Don&apos;t fill this out: <input name="bot-field" /></label></p>
 
-              <p className="text-sm text-gray">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange block mb-1">Step 2 of 2</span>
-                Insurance: <span className="font-semibold text-dark">{pickedIns}</span>{" "}
-                <button type="button" onClick={() => setPickedIns(null)} className="text-blue underline">Change</button>
-                <input type="hidden" name="insurance" value={pickedIns} />
-              </p>
 
               <input name="parentName" type="text" required placeholder="Your Name *" aria-label="Your Name" className={inputClass} />
               <input name="phone" type="tel" required placeholder="Phone *" aria-label="Phone" className={inputClass} />
               <input name="childAge" type="text" placeholder="Child's Age (optional)" aria-label="Child's Age" className={inputClass} />
+              <BestTimeSelect className={inputClass} />
+              <select name="insurance" aria-label="Insurance (optional)" className={inputClass} defaultValue="">
+                <option value="">Insurance (optional)</option>
+                {insChoices.map((ins) => (
+                  <option key={ins} value={ins}>{ins}</option>
+                ))}
+              </select>
 
               <label className="flex items-center gap-3 text-sm text-dark font-medium cursor-pointer">
                 <input name="tour" type="checkbox" value="Yes" checked={wantsTour} onChange={(e) => setWantsTour(e.target.checked)} className="w-5 h-5 rounded border-blue-light accent-[#F16624]" />

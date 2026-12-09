@@ -55,7 +55,7 @@ export default function ContactoPage() {
           <div className="grid lg:grid-cols-5 gap-12">
             <div className="lg:col-span-3">
               <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-blue-light/20">
-                <h2 className="text-2xl font-bold text-dark mb-2">Solicite una Consulta Gratuita</h2>
+                <h2 className="text-2xl font-bold text-dark mb-2">¿Tiene Preguntas? Conversemos</h2>
                 <p className="text-gray text-sm mb-8">Responderemos dentro de 24 horas. Toda la información es confidencial.</p>
 
                 {status === "success" ? (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, FormEvent } from "react";
+import BestTimeSelect from "@/components/BestTimeSelect";
 import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
 import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
@@ -28,15 +29,14 @@ const insurers = [
 
 const ui = {
   en: {
-    callBar: "Call Now for a Free Consultation:",
+    callBar: "Call Now, We're Happy to Talk:",
     badges: ["10+ Years Experience", "Board Certified (BCBA)", "Bilingual Team", "Most Insurance Accepted"],
-    formTitle: "Get Your Free Consultation",
-    formSub: "During office hours we call you back within minutes.",
-    formAfter: "After hours? We call you the next business day.",
+    formTitle: "Have Questions? Let's Chat",
+    formSub: "A free, friendly call with our team.",
     tour: "I'd like to tour the clinic",
     tourBtn: "Schedule a Clinic Tour",
     quoteBy: "Sylvie B., Google review",
-    details: "Add insurance or a note (optional)",
+    details: "Add an email or a note (optional)",
     privacy: "Your information stays private and is only used to contact you.",
     privacyLink: "Privacy Policy",
     step1: "Step 1 of 2",
@@ -63,7 +63,7 @@ const ui = {
     google: "Rated 5.0 on Google Reviews",
     other: "Other",
     noIns: "No Insurance / Self-Pay",
-    submit: "Get My Free Consultation",
+    submit: "Request My Free Call",
     sending: "Sending...",
     formNote: "No obligation. We'll verify your insurance for free.",
     error: "Something went wrong and your request wasn't sent. Please try again or call us at",
@@ -93,15 +93,14 @@ const ui = {
     fullSite: "Visit our full website",
   },
   es: {
-    callBar: "Llame Ahora para una Consulta Gratuita:",
+    callBar: "Llame Ahora, Con Gusto le Atendemos:",
     badges: ["Más de 10 Años de Experiencia", "Certificación BCBA", "Equipo Bilingüe", "Aceptamos la Mayoría de Seguros"],
-    formTitle: "Solicite su Consulta Gratuita",
-    formSub: "En horario de oficina le devolvemos la llamada en minutos.",
-    formAfter: "¿Fuera de horario? Le llamamos el siguiente día hábil.",
+    formTitle: "¿Tiene Preguntas? Conversemos",
+    formSub: "Una llamada gratuita y amable con nuestro equipo.",
     tour: "Me gustaría visitar la clínica",
     tourBtn: "Programe una Visita a la Clínica",
     quoteBy: "Sylvie B., reseña de Google, traducida del inglés",
-    details: "Agregar seguro o un mensaje (opcional)",
+    details: "Agregar un correo o un mensaje (opcional)",
     privacy: "Su información es privada y solo se usa para contactarle.",
     privacyLink: "Política de Privacidad",
     step1: "Paso 1 de 2",
@@ -128,7 +127,7 @@ const ui = {
     google: "Calificación 5.0 en Google",
     other: "Otro",
     noIns: "Sin Seguro / Pago Privado",
-    submit: "Solicitar Consulta Gratuita",
+    submit: "Solicitar Mi Llamada Gratuita",
     sending: "Enviando...",
     formNote: "Sin compromiso. Verificamos su seguro gratis.",
     error: "Algo salió mal y su solicitud no se envió. Inténtelo de nuevo o llámenos al",
@@ -180,7 +179,17 @@ export default function LandingPage({
   embedded?: boolean;
 }) {
   const Heading = embedded ? "h2" : "h1";
-  const t = ui[content.lang];
+  const base = ui[content.lang];
+  // City ad pages other than Kendall say "our clinic" and show the Miami postal address.
+  const address = content.clinicGeneric ? ADDRESS.replace("Kendall, FL", "Miami, FL") : ADDRESS;
+  const t = content.clinicGeneric
+    ? {
+        ...base,
+        clinicTitle: "Visit Our Clinic",
+        settings: base.settings.map((s, i) => (i === 2 ? { title: "In Our Clinic", desc: s.desc.replace(ADDRESS, address) } : s)),
+        alt: base.alt.map((x) => x.replace("in Kendall, FL", "in Miami, FL")),
+      }
+    : base;
   const homeHref = content.lang === "es" ? "/es/" : "/";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -335,7 +344,7 @@ export default function LandingPage({
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">{t.clinicTitle}</h2>
               <p className="text-gray leading-relaxed mb-4">{t.clinicDesc}</p>
-              <p className="text-dark text-sm font-semibold">{ADDRESS}</p>
+              <p className="text-dark text-sm font-semibold">{address}</p>
               <p className="text-gray text-sm">{t.hours}</p>
               <a href={`#${formId}`} onClick={() => setWantsTour(true)} className="btn-outline justify-center mt-5">
                 {t.tourBtn}
@@ -422,7 +431,6 @@ export default function LandingPage({
                 <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
                   <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
                   <p className="text-white/90 text-sm mt-1 font-semibold text-balance">{t.formSub}</p>
-                  <p className="text-white/60 text-xs mt-1">{t.formAfter}</p>
                 </div>
 
                 <div className="p-6">
@@ -482,6 +490,18 @@ export default function LandingPage({
                       <input name="parentName" type="text" required placeholder={t.name} aria-label={t.name} className={inputClass} />
                       <input name="phone" type="tel" required placeholder={t.phone} aria-label={t.phone} className={inputClass} />
                       <input name="childAge" type="text" placeholder={t.childAge} aria-label={t.childAge} className={inputClass} />
+                      <BestTimeSelect lang={content.lang} className={inputClass} />
+                      {!content.insuranceFirst && (
+                        <select name="insurance" aria-label={t.insurance} className={inputClass} defaultValue="">
+                      <option value="">{t.insurance}</option>
+                      {insurers.map((ins) => (
+                        <option key={ins} value={ins}>{ins}</option>
+                      ))}
+                      <option value="Other">{t.other}</option>
+                      <option value="No Insurance / Self-Pay">{t.noIns}</option>
+                      <option value="Not sure">{t.insNotSure}</option>
+                    </select>
+                      )}
 
                       <label className="flex items-center gap-3 text-sm text-dark font-medium cursor-pointer">
                         <input id={`${formId}-tour`} name="tour" type="checkbox" value="Yes" checked={wantsTour} onChange={(e) => setWantsTour(e.target.checked)} className="w-5 h-5 rounded border-blue-light accent-[#F16624]" />
@@ -495,16 +515,6 @@ export default function LandingPage({
                         </summary>
                         <div className="space-y-4 mt-4">
                           <input name="email" type="email" placeholder={t.email} aria-label={t.email} className={inputClass} />
-                          {!content.insuranceFirst && (
-                            <select name="insurance" aria-label={t.insurance} className={inputClass} defaultValue="">
-                              <option value="">{t.insurance}</option>
-                              {insurers.map((ins) => (
-                                <option key={ins} value={ins}>{ins}</option>
-                              ))}
-                              <option value="Other">{t.other}</option>
-                              <option value="No Insurance / Self-Pay">{t.noIns}</option>
-                            </select>
-                          )}
                           <textarea name="message" rows={2} placeholder={t.message} aria-label={t.message} className={inputClass + " resize-none"} />
                         </div>
                       </details>
@@ -734,7 +744,7 @@ export default function LandingPage({
           <p className="text-white/70 text-lg mb-8">{content.finalSub}</p>
           <a href={PHONE_HREF} className="btn-primary text-xl !py-5 !px-10">{PHONE}</a>
           <p className="text-white/50 text-sm mt-4">
-            {ADDRESS} &bull; {t.hours}
+            {address} &bull; {t.hours}
           </p>
           <p className="mt-6">
             <a href={homeHref} className="text-white/80 text-sm underline hover:text-white">
