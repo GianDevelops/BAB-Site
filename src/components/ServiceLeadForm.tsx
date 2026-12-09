@@ -63,7 +63,7 @@ export default function ServiceLeadForm({
   };
 
   return (
-    <div id={formId} className="scroll-mt-24">
+    <div id={formId} className="scroll-mt-24" data-track-section="Lead form">
       <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
         <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
           <h2 className="text-xl font-bold text-white">{title}</h2>
