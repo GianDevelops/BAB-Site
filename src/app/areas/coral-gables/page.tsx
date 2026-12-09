@@ -3,7 +3,7 @@ import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
   title: "ABA & Autism Therapy in Coral Gables, FL: Home, School & Clinic",
-  description: "ABA therapy for children with autism in Coral Gables, FL, at home, at school or in our Kendall clinic. Most insurance accepted. Call (305) 741-2218.",
+  description: "ABA therapy for children with autism in Coral Gables, FL, at home, at school or in our clinic. Most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/coral-gables" },
 };
 
@@ -12,7 +12,7 @@ export default function CoralGablesPage() {
     <AreaPage
       city="Coral Gables"
       slug="coral-gables"
-      intro="Build-A-Block Therapy provides compassionate, evidence-based ABA therapy for children with autism in Coral Gables, delivered in the comfort of your own home."
+      intro="Build-A-Block Therapy provides compassionate, evidence-based ABA therapy for children with autism in Coral Gables, at home, at school or in our clinic."
       description="Coral Gables families value excellence, and that's exactly what Build-A-Block delivers. Our board-certified behavior analysts bring individualized ABA therapy directly to your Coral Gables home, creating a natural learning environment where your child can thrive. We serve families throughout the Gables, from the areas near Coral Gables Preparatory Academy to neighborhoods along Miracle Mile and beyond. Our approach blends clinical rigor with genuine warmth, and our bilingual team ensures clear communication with every family we serve."
       nearby={["South Miami", "Kendall", "Doral", "Miami Beach", "Pinecrest"]}
       mapQuery="Coral Gables, FL"

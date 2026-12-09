@@ -3,7 +3,7 @@ import AreaPage from "@/components/AreaPage";
 
 export const metadata: Metadata = {
   title: "ABA & Autism Therapy in Homestead, FL: Home, School & Clinic",
-  description: "ABA therapy for children with autism in Homestead, FL, at home, at school or in our Kendall clinic. Most insurance accepted. Call (305) 741-2218.",
+  description: "ABA therapy for children with autism in Homestead, FL, at home, at school or in our clinic. Most insurance accepted. Call (305) 741-2218.",
   alternates: { canonical: "https://buildablocktherapy.com/areas/homestead" },
 };
 
