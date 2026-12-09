@@ -106,7 +106,7 @@ export const generalEn: LandingContent = {
   concerns: concernsEn,
   topLine: "No wait list. We accept Cigna, Aetna, Florida Blue and most major insurance, and we check your benefits for free.",
   hero: {
-    badge: "ABA Therapy in Kendall & Miami",
+    badge: "ABA Therapy in Miami",
     h1Before: "Helping Your Child ",
     h1Highlight: "Communicate, Connect and\u00a0Grow",
     h1After: "",
@@ -179,7 +179,7 @@ export const generalEs: LandingContent = {
   concerns: concernsEs,
   topLine: "Sin lista de espera. Aceptamos Cigna, Aetna, Florida Blue y la mayoría de los seguros principales, y verificamos sus beneficios sin costo.",
   hero: {
-    badge: "Terapia ABA en Kendall y Miami",
+    badge: "Terapia ABA en Miami",
     h1Before: "Ayudamos a Su Hijo a ",
     h1Highlight: "Comunicarse, Conectar y\u00a0Crecer",
     h1After: "",
