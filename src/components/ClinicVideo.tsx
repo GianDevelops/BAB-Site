@@ -36,7 +36,7 @@ export default function ClinicVideo({ src, poster, caption }: { src: string; pos
   };
 
   return (
-    <figure>
+    <figure data-track-section="Clinic video">
       <div className="relative aspect-[4/5] lg:aspect-[9/16] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white bg-blue-lightest">
         <video ref={ref} className="absolute inset-0 w-full h-full object-cover" poster={poster} muted loop playsInline preload="none" aria-hidden="true" />
         <button

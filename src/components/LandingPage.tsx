@@ -541,7 +541,7 @@ export default function LandingPage({
             <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
           </a>
 
-          <figure className="row-start-2 mx-6 lg:row-start-1 lg:col-start-2 lg:mx-0">
+          <figure data-track-section="Hero video" className="row-start-2 mx-6 lg:row-start-1 lg:col-start-2 lg:mx-0">
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:rotate-1">
             <video
               ref={videoRef}

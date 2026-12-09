@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import LayoutShell from "@/components/LayoutShell";
+import EngagementTracker from "@/components/EngagementTracker";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://buildablocktherapy.com"),
@@ -196,6 +197,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <LayoutShell>{children}</LayoutShell>
+        <EngagementTracker />
       </body>
     </html>
   );
