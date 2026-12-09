@@ -180,7 +180,17 @@ export default function LandingPage({
   embedded?: boolean;
 }) {
   const Heading = embedded ? "h2" : "h1";
-  const t = ui[content.lang];
+  const base = ui[content.lang];
+  // City ad pages other than Kendall say "our clinic" and show the Miami postal address.
+  const address = content.clinicGeneric ? ADDRESS.replace("Kendall, FL", "Miami, FL") : ADDRESS;
+  const t = content.clinicGeneric
+    ? {
+        ...base,
+        clinicTitle: "Visit Our Clinic",
+        settings: base.settings.map((s, i) => (i === 2 ? { title: "In Our Clinic", desc: s.desc.replace(ADDRESS, address) } : s)),
+        alt: base.alt.map((x) => x.replace("in Kendall, FL", "in Miami, FL")),
+      }
+    : base;
   const homeHref = content.lang === "es" ? "/es/" : "/";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -335,7 +345,7 @@ export default function LandingPage({
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">{t.clinicTitle}</h2>
               <p className="text-gray leading-relaxed mb-4">{t.clinicDesc}</p>
-              <p className="text-dark text-sm font-semibold">{ADDRESS}</p>
+              <p className="text-dark text-sm font-semibold">{address}</p>
               <p className="text-gray text-sm">{t.hours}</p>
               <a href={`#${formId}`} onClick={() => setWantsTour(true)} className="btn-outline justify-center mt-5">
                 {t.tourBtn}
@@ -734,7 +744,7 @@ export default function LandingPage({
           <p className="text-white/70 text-lg mb-8">{content.finalSub}</p>
           <a href={PHONE_HREF} className="btn-primary text-xl !py-5 !px-10">{PHONE}</a>
           <p className="text-white/50 text-sm mt-4">
-            {ADDRESS} &bull; {t.hours}
+            {address} &bull; {t.hours}
           </p>
           <p className="mt-6">
             <a href={homeHref} className="text-white/80 text-sm underline hover:text-white">
