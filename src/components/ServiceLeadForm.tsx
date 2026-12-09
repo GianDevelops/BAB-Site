@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { stampLeadSource } from "@/lib/leadSource";
+import BestTimeSelect from "@/components/BestTimeSelect";
 
 const PHONE_HREF = "tel:+13057412218";
 const PHONE = "(305) 741-2218";
@@ -19,9 +20,9 @@ const inputClass =
 export default function ServiceLeadForm({
   pageKey,
   formId = "consultation",
-  title = "Get Your Free Consultation",
+  title = "Have Questions? Let's Chat",
   defaultTour = false,
-  submitLabel = "Get My Free Consultation",
+  submitLabel = "Request My Free Call",
 }: {
   pageKey: string;
   formId?: string;
@@ -67,8 +68,7 @@ export default function ServiceLeadForm({
       <div className="bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
         <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
           <h2 className="text-xl font-bold text-white">{title}</h2>
-          <p className="text-white/90 text-sm mt-1 font-semibold text-balance">During office hours we call you back within minutes.</p>
-          <p className="text-white/60 text-xs mt-1">After hours? We call you the next business day.</p>
+          <p className="text-white/90 text-sm mt-1 font-semibold text-balance">A free, friendly call with our team.</p>
         </div>
 
         <div className="p-6">
@@ -119,6 +119,7 @@ export default function ServiceLeadForm({
               <input name="parentName" type="text" required placeholder="Your Name *" aria-label="Your Name" className={inputClass} />
               <input name="phone" type="tel" required placeholder="Phone *" aria-label="Phone" className={inputClass} />
               <input name="childAge" type="text" placeholder="Child's Age (optional)" aria-label="Child's Age" className={inputClass} />
+              <BestTimeSelect className={inputClass} />
 
               <label className="flex items-center gap-3 text-sm text-dark font-medium cursor-pointer">
                 <input name="tour" type="checkbox" value="Yes" checked={wantsTour} onChange={(e) => setWantsTour(e.target.checked)} className="w-5 h-5 rounded border-blue-light accent-[#F16624]" />

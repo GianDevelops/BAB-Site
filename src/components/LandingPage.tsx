@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, FormEvent } from "react";
+import BestTimeSelect from "@/components/BestTimeSelect";
 import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
 import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
@@ -31,8 +32,7 @@ const ui = {
     callBar: "Call Now, We're Happy to Talk:",
     badges: ["10+ Years Experience", "Board Certified (BCBA)", "Bilingual Team", "Most Insurance Accepted"],
     formTitle: "Have Questions? Let's Chat",
-    formSub: "A free, friendly call with our team. During office hours we call you back within minutes.",
-    formAfter: "After hours? We call you the next business day.",
+    formSub: "A free, friendly call with our team.",
     tour: "I'd like to tour the clinic",
     tourBtn: "Schedule a Clinic Tour",
     quoteBy: "Sylvie B., Google review",
@@ -96,8 +96,7 @@ const ui = {
     callBar: "Llame Ahora, Con Gusto le Atendemos:",
     badges: ["Más de 10 Años de Experiencia", "Certificación BCBA", "Equipo Bilingüe", "Aceptamos la Mayoría de Seguros"],
     formTitle: "¿Tiene Preguntas? Conversemos",
-    formSub: "Una llamada gratuita y amable con nuestro equipo. En horario de oficina le devolvemos la llamada en minutos.",
-    formAfter: "¿Fuera de horario? Le llamamos el siguiente día hábil.",
+    formSub: "Una llamada gratuita y amable con nuestro equipo.",
     tour: "Me gustaría visitar la clínica",
     tourBtn: "Programe una Visita a la Clínica",
     quoteBy: "Sylvie B., reseña de Google, traducida del inglés",
@@ -432,7 +431,6 @@ export default function LandingPage({
                 <div className="bg-gradient-to-r from-blue to-blue-dark p-6 text-center">
                   <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
                   <p className="text-white/90 text-sm mt-1 font-semibold text-balance">{t.formSub}</p>
-                  <p className="text-white/60 text-xs mt-1">{t.formAfter}</p>
                 </div>
 
                 <div className="p-6">
@@ -492,6 +490,7 @@ export default function LandingPage({
                       <input name="parentName" type="text" required placeholder={t.name} aria-label={t.name} className={inputClass} />
                       <input name="phone" type="tel" required placeholder={t.phone} aria-label={t.phone} className={inputClass} />
                       <input name="childAge" type="text" placeholder={t.childAge} aria-label={t.childAge} className={inputClass} />
+                      <BestTimeSelect lang={content.lang} className={inputClass} />
 
                       <label className="flex items-center gap-3 text-sm text-dark font-medium cursor-pointer">
                         <input id={`${formId}-tour`} name="tour" type="checkbox" value="Yes" checked={wantsTour} onChange={(e) => setWantsTour(e.target.checked)} className="w-5 h-5 rounded border-blue-light accent-[#F16624]" />
