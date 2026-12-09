@@ -239,11 +239,15 @@ export default function LandingPage({
     }
   };
 
+  // The Google reviews sit on a bold blue band, the one strong break in the page.
+  const band: string = "reviews";
+  const bandBg = "bg-gradient-to-br from-blue to-blue-dark";
+
   const sections: Record<LandingBlock, React.ReactNode> = {
     reviews: (
-      <section key="reviews" className="py-14 bg-warm-white">
+      <section key="reviews" className={`py-14 ${band === "reviews" ? bandBg : "bg-warm-white"}`}>
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{reviewText[content.lang].title}</h2>
+          <h2 className={`text-2xl md:text-3xl font-bold text-center mb-10 ${band === "reviews" ? "text-white" : "text-dark"}`}>{reviewText[content.lang].title}</h2>
           <div className="grid md:grid-cols-3 gap-5">
             {googleReviews.map((r) => (
               <div key={r.name} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20 flex flex-col">
@@ -261,7 +265,7 @@ export default function LandingPage({
             ))}
           </div>
           <p className="text-center mt-8">
-            <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-blue text-sm font-semibold underline">
+            <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className={`text-sm font-semibold underline ${band === "reviews" ? "text-white" : "text-blue"}`}>
               {reviewText[content.lang].all}
             </a>
           </p>
@@ -288,9 +292,9 @@ export default function LandingPage({
       </section>
     ) : null,
     settings: (
-      <section key="settings" className="py-14 bg-warm-white">
+      <section key="settings" className={`py-14 ${band === "settings" ? bandBg : "bg-warm-white"}`}>
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{t.settingsTitle}</h2>
+          <h2 className={`text-2xl md:text-3xl font-bold text-center mb-10 ${band === "settings" ? "text-white" : "text-dark"}`}>{t.settingsTitle}</h2>
           <div className="grid md:grid-cols-3 gap-5">
             {t.settings.map((s) => (
               <div key={s.title} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20">

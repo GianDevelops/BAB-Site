@@ -28,7 +28,7 @@ interface AreaPageProps {
 
 const services = [
   { title: "In-Home ABA Therapy", href: "/in-home-aba-therapy", desc: "One-on-one therapy sessions in your home, tailored to your child's unique needs and goals." },
-  { title: "Clinic-Based ABA Therapy", href: "/clinic-based-aba-therapy", desc: "One-on-one therapy at our Kendall clinic, in rooms set up for learning and play." },
+  { title: "Clinic-Based ABA Therapy", href: "/clinic-based-aba-therapy", desc: "One-on-one therapy at our clinic, in rooms set up for learning and play." },
   { title: "Social Skills Groups", href: "/social-skills", desc: "Structured group sessions where children practice communication, friendship-building, and emotional regulation." },
   { title: "Parent Training", href: "/parent-training", desc: "Hands-on coaching in ABA strategies so you can support your child's progress every day." },
   { title: "School Consultation", href: "/school-consultation", desc: "We collaborate with your child's school on IEP goals, behavior plans, and staff training." },
@@ -53,6 +53,11 @@ function listWithAnd(items: string[]) {
 }
 
 export default function AreaPage({ city, slug, intro, description, nearby, mapQuery, extraFaqs: givenFaqs, local: givenLocal, showReviews = true, clinicFirst = true }: AreaPageProps) {
+  // Only the Kendall page names Kendall. Elsewhere the clinic is "our clinic" with its Miami postal address,
+  // so the location never reads as a reason not to call.
+  const clinicWord = slug === "kendall" ? "Kendall Clinic" : "Clinic";
+  const clinicAddress = `7990 SW 117th Ave, Suite 134, ${slug === "kendall" ? "Kendall" : "Miami"}, FL 33183`;
+
   // Pages that do not pass their own local details get them from the shared list, written for that city.
   const fromList = areaLocal[slug];
   const local =
@@ -68,7 +73,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
     (fromList
       ? [
           { q: `Which areas of ${city} do you serve?`, a: `We serve families in and around ${city}, including ${listWithAnd(fromList.neighborhoods)}.` },
-          { q: `Where is your clinic, and can ${city} families use it?`, a: `Our clinic is at 7990 SW 117th Ave, Suite 134, Kendall, FL 33183, open Monday to Friday, 9:00 AM to 6:30 PM. ${city} families are welcome there, and we also come to homes and schools in ${city}, so you can choose what works for your family.` },
+          { q: `Where is your clinic, and can ${city} families use it?`, a: `Our clinic is at ${clinicAddress}, open Monday to Friday, 9:00 AM to 6:30 PM. ${city} families are welcome there, and we also come to homes and schools in ${city}, so you can choose what works for your family.` },
           { q: `Can you work with my child's school in ${city}?`, a: `Yes. With the school's agreement, our BCBAs work with teachers and staff in ${city} so the same strategies are used in the classroom and in therapy.` },
           { q: `What ages do you work with in ${city}?`, a: "We work with children from 18 months to 18 years old." },
           { q: "Do you accept Medicaid?", a: "No. We do not accept Medicaid. We accept most major private insurance plans, Step Up for Students scholarships and self-pay, and we check your benefits for free." },
@@ -98,12 +103,12 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
   ];
   const clinicText = (
     <div>
-      <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our Kendall Clinic</h2>
+      <h2 className="text-2xl md:text-3xl font-bold text-dark mb-4">Visit Our {clinicWord}</h2>
       <p className="text-gray leading-relaxed mb-4">
         Our clinic was designed with your child in mind: bright colors, organized play areas and a welcoming
         atmosphere where children feel comfortable from the moment they walk in.
       </p>
-      <p className="text-dark text-sm font-semibold">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
+      <p className="text-dark text-sm font-semibold">{clinicAddress}</p>
       <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
       {clinicFirst && (
         <Link href="/clinic-based-aba-therapy#consultation" className="btn-outline justify-center mt-5">
@@ -277,8 +282,8 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
                     </div>
                   ))}
                 </div>
-                <p className="text-dark font-bold mt-5">Visit Our Kendall Clinic</p>
-                <p className="text-dark text-sm font-semibold mt-1">7990 SW 117th Ave, Suite 134, Kendall, FL 33183</p>
+                <p className="text-dark font-bold mt-5">Visit Our {clinicWord}</p>
+                <p className="text-dark text-sm font-semibold mt-1">{clinicAddress}</p>
                 <p className="text-gray text-sm">Mon–Fri 9AM–6:30PM</p>
                 <Link href="/clinic-based-aba-therapy#consultation" className="btn-outline justify-center mt-4">
                   Schedule a Clinic Tour
@@ -292,6 +297,32 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
 
       {clinicFirst && clinicSection}
 
+      {/* Reviews come early: the strongest proof, right after the clinic. */}
+      {showReviews && (
+        <section className="py-14 bg-gradient-to-br from-blue to-blue-dark">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-10">{reviewText.en.title}</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {googleReviews.map((t) => (
+                <div key={t.name} className="bg-white rounded-3xl p-7 flex flex-col">
+                  <span className="text-yellow text-lg tracking-tight mb-3" aria-label="5 stars">★★★★★</span>
+                  <p className="text-gray text-sm leading-relaxed flex-1">&ldquo;{t.en}&rdquo;</p>
+                  <div className="mt-5">
+                    <p className="font-bold text-dark">{t.name}</p>
+                    <p className="text-sm text-blue">{reviewText.en.label}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-center mt-8">
+              <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-white font-semibold underline">
+                {reviewText.en.all}
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Settings */}
       <section className="py-14 bg-cream">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -300,7 +331,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
             {[
               { title: "At Home", desc: `Sessions in your home in ${city}, where daily routines happen. Your child builds skills in a familiar place and you see the strategies firsthand.` },
               { title: "At School", desc: "We work alongside your child's teachers so progress carries into the classroom, from behavior plans to IEP support." },
-              { title: "In Our Kendall Clinic", desc: "Bright, organized play areas designed for children, with our team on site. 7990 SW 117th Ave, Suite 134, Kendall, FL 33183." },
+              { title: `In Our ${clinicWord}`, desc: `Bright, organized play areas designed for children, with our team on site. ${clinicAddress}.` },
             ].map((s) => (
               <div key={s.title} className="bg-white rounded-2xl p-6 shadow-sm border border-blue-light/20">
                 <h3 className="font-bold text-dark text-lg mb-2">{s.title}</h3>
@@ -323,7 +354,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
               <div className="text-gray leading-relaxed space-y-4 mb-10">
                 <p>{description}</p>
                 <p>
-                  Our office is conveniently located at <strong>7990 SW 117th Ave, Suite 134, Kendall, FL 33183</strong>,
+                  Our office is conveniently located at <strong>{clinicAddress}</strong>,
                   and our therapists also travel to homes and schools in {city}. Families can choose therapy at home,
                   at school, in our clinic, or a mix, because children learn best where they feel most comfortable.
                 </p>
@@ -456,30 +487,6 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
         </div>
       </section>
 
-      {showReviews && (
-        <section className="py-14 bg-white">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-10">{reviewText.en.title}</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {googleReviews.map((t) => (
-                <div key={t.name} className="bg-warm-white rounded-3xl p-7 border border-blue-light/20 flex flex-col">
-                  <span className="text-yellow text-lg tracking-tight mb-3" aria-label="5 stars">★★★★★</span>
-                  <p className="text-gray text-sm leading-relaxed flex-1">&ldquo;{t.en}&rdquo;</p>
-                  <div className="mt-5">
-                    <p className="font-bold text-dark">{t.name}</p>
-                    <p className="text-sm text-blue">{reviewText.en.label}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-center mt-8">
-              <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-blue font-semibold underline hover:text-orange transition-colors">
-                {reviewText.en.all}
-              </a>
-            </p>
-          </div>
-        </section>
-      )}
 
       {!clinicFirst && clinicSection}
 
@@ -524,7 +531,7 @@ export default function AreaPage({ city, slug, intro, description, nearby, mapQu
               your insurance benefits at no cost.
             </p>
             <a href="tel:+13057412218" className="btn-primary text-xl !py-5 !px-10">(305) 741-2218</a>
-            <p className="text-white/50 text-sm mt-4">7990 SW 117th Ave, Suite 134, Kendall, FL 33183 &bull; Mon–Fri 9AM–6:30PM</p>
+            <p className="text-white/50 text-sm mt-4">{clinicAddress} &bull; Mon–Fri 9AM–6:30PM</p>
             <p className="mt-6">
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href="/" className="text-white/80 text-sm underline hover:text-white">Visit our full website</a>
