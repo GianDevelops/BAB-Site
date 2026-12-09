@@ -100,7 +100,7 @@ export const generalEn: LandingContent = {
   lang: "en",
   pageKey: "lp_general",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEn,
   hero: {
     badge: "Now Accepting New Clients",
@@ -122,7 +122,7 @@ export const diagnosisEn: LandingContent = {
   lang: "en",
   pageKey: "lp_diagnosis",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEn,
   hero: {
     badge: "Free Consultation",
@@ -150,7 +150,7 @@ export const settingsEn: LandingContent = {
   lang: "en",
   pageKey: "lp_settings",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEn,
   hero: {
     badge: "Now Accepting New Clients",
@@ -172,7 +172,7 @@ export const generalEs: LandingContent = {
   lang: "es",
   pageKey: "lp_es",
   heroVideo: videoEn,
-  insuranceFirst: true,
+  insuranceFirst: false,
   concerns: concernsEs,
   hero: {
     badge: "Aceptamos Nuevos Clientes",

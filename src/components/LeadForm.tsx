@@ -76,22 +76,23 @@ export default function LeadForm({ pageKey }: { pageKey: string }) {
             <input name="phone" type="tel" required placeholder="Phone *" aria-label="Phone" className={inputClass} />
             <input name="childAge" type="text" placeholder="Child's Age (optional)" aria-label="Child's Age (optional)" className={inputClass} />
             <BestTimeSelect className={inputClass} />
+            <select name="insurance" aria-label="Insurance (optional)" className={inputClass} defaultValue="">
+              <option value="">Insurance (optional)</option>
+              {insurers.map((ins) => (
+                <option key={ins} value={ins}>{ins}</option>
+              ))}
+              <option value="Other">Other</option>
+              <option value="No Insurance / Self-Pay">No Insurance / Self-Pay</option>
+              <option value="Not sure">Not sure</option>
+            </select>
 
             <details className="group">
               <summary className="cursor-pointer list-none text-sm font-semibold text-blue flex items-center gap-2">
                 <span className="text-lg leading-none group-open:rotate-45 transition-transform">+</span>
-                Add insurance or a note (optional)
+                Add an email or a note (optional)
               </summary>
               <div className="space-y-4 mt-4">
                 <input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)" className={inputClass} />
-                <select name="insurance" aria-label="Insurance (optional)" className={inputClass} defaultValue="">
-                  <option value="">Insurance (optional)</option>
-                  {insurers.map((ins) => (
-                    <option key={ins} value={ins}>{ins}</option>
-                  ))}
-                  <option value="Other">Other</option>
-                  <option value="No Insurance / Self-Pay">No Insurance / Self-Pay</option>
-                </select>
                 <textarea name="message" rows={2} placeholder="Anything you'd like us to know? (optional)" aria-label="Anything you'd like us to know? (optional)" className={inputClass + " resize-none"} />
               </div>
             </details>
