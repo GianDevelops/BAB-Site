@@ -239,12 +239,8 @@ export default function LandingPage({
     }
   };
 
-  // Mock-up only: ?band=settings or ?band=reviews shows that section as a bold blue band.
-  const [band, setBand] = useState<string | null>(null);
-  useEffect(() => {
-    const id = window.setTimeout(() => setBand(new URLSearchParams(window.location.search).get("band")), 0);
-    return () => window.clearTimeout(id);
-  }, []);
+  // The Google reviews sit on a bold blue band, the one strong break in the page.
+  const band: string = "reviews";
   const bandBg = "bg-gradient-to-br from-blue to-blue-dark";
 
   const sections: Record<LandingBlock, React.ReactNode> = {
