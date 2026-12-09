@@ -50,6 +50,7 @@ const ui = {
     insNotSure: "Not sure",
     playVideo: "Play video",
     videoCaption: "A social skills group in session",
+    topLine: "We accept Cigna, Aetna, Florida Blue and most major insurance. We check your benefits for free.",
     pauseVideo: "Pause video",
     insuranceLine: "We accept Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health and Anthem BCBS, and we verify your benefits for free. We do not accept Medicaid.",
     ledBy: "Founded and led by Kristel Arauz, BCBA, and Ana Jacome",
@@ -114,6 +115,7 @@ const ui = {
     insNotSure: "No estoy seguro",
     playVideo: "Reproducir video",
     videoCaption: "Un grupo de habilidades sociales en sesi\u00f3n",
+    topLine: "Aceptamos Cigna, Aetna, Florida Blue y la mayor\u00eda de los seguros principales. Verificamos sus beneficios sin costo.",
     pauseVideo: "Pausar video",
     insuranceLine: "Aceptamos Cigna, Aetna, Florida Blue, United Healthcare, Humana, AvMed, Oscar Health y Anthem BCBS, y verificamos sus beneficios gratis. No aceptamos Medicaid.",
     ledBy: "Fundada y dirigida por Kristel Arauz, BCBA, y Ana Jacome",
@@ -541,7 +543,23 @@ export default function LandingPage({
             <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
           </a>
 
-          <figure data-track-section="Hero video" className="row-start-2 mx-6 lg:row-start-1 lg:col-start-2 lg:mx-0">
+          {/* Phones: the words that confirm "you are in the right place" come before the clip. */}
+          <div className="lg:hidden row-start-2 px-6 pb-5">
+            <div className="flex">
+              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-3">
+                <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
+                {content.hero.badge}
+              </div>
+            </div>
+            <Heading className="text-3xl sm:text-4xl font-bold text-dark leading-[1.15] mb-3 text-balance">
+              {content.hero.h1Before}
+              <span className="text-blue">{content.hero.h1Highlight}</span>
+              {content.hero.h1After}
+            </Heading>
+            <p className="text-dark text-[15px] font-semibold leading-snug text-pretty">{t.topLine}</p>
+          </div>
+
+          <figure data-track-section="Hero video" className="row-start-3 mx-6 lg:row-start-1 lg:col-start-2 lg:mx-0">
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white lg:aspect-[9/16] lg:rounded-[2rem] lg:shadow-2xl lg:ring-8 lg:rotate-1">
             <video
               ref={videoRef}
@@ -565,20 +583,20 @@ export default function LandingPage({
           <figcaption className="text-xs text-gray text-center mt-2 lg:mt-4">{t.videoCaption}</figcaption>
           </figure>
 
-          <div className="row-start-3 px-6 pt-6 pb-8 lg:row-start-1 lg:col-start-1 lg:p-0">
+          <div className="row-start-4 px-6 pt-6 pb-8 lg:row-start-1 lg:col-start-1 lg:p-0">
             <a href={homeHref} aria-label={t.fullSite} className="hidden lg:inline-block mb-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-20" />
             </a>
 
-            <div className="flex">
+            <div className="hidden lg:flex">
               <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
                 <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
                 {content.hero.badge}
               </div>
             </div>
 
-            <Heading className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-dark leading-[1.15] mb-4 text-balance">
+            <Heading className="hidden lg:block text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-dark leading-[1.15] mb-4 text-balance">
               {content.hero.h1Before}
               <span className="text-blue">{content.hero.h1Highlight}</span>
               {content.hero.h1After}
@@ -614,7 +632,7 @@ export default function LandingPage({
             <p className="hidden lg:block text-dark text-sm leading-relaxed mt-5 bg-white/70 border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
           </div>
 
-          <div className="row-start-4 lg:col-start-3 lg:row-start-1 px-6 pb-8 lg:p-0">
+          <div className="row-start-5 lg:col-start-3 lg:row-start-1 px-6 pb-8 lg:p-0">
             <p className="lg:hidden text-dark text-sm leading-relaxed mb-5 bg-white border border-blue-light/30 rounded-2xl px-4 py-3">{t.insuranceLine}</p>
             {formCard}
           </div>
