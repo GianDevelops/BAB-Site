@@ -6,6 +6,8 @@ export type LandingContent = {
   pageKey: string;
   /** City ad pages other than Kendall: the clinic is "our clinic" with its Miami postal address. */
   clinicGeneric?: boolean;
+  /** Replaces the shared line under the headline on phones. */
+  topLine?: string;
   hero: { badge: string; h1Before: string; h1Highlight: string; h1After: string; sub: string };
   /** Optional. When set, the page uses the video header layout instead of the standard one. */
   heroVideo?: { src: string; poster: string };
@@ -102,12 +104,13 @@ export const generalEn: LandingContent = {
   heroVideo: videoEn,
   insuranceFirst: false,
   concerns: concernsEn,
+  topLine: "No wait list. We accept Cigna, Aetna, Florida Blue and most major insurance, and we check your benefits for free.",
   hero: {
-    badge: "Now Accepting New Clients",
-    h1Before: "ABA Therapy in Kendall & Miami, Built Around ",
-    h1Highlight: "Your\u00a0Child",
+    badge: "ABA Therapy in Miami",
+    h1Before: "Helping Your Child ",
+    h1Highlight: "Communicate, Connect and\u00a0Grow",
     h1After: "",
-    sub: "One-on-one ABA therapy for children with autism, at home, at school or in our Kendall clinic. Board-certified, bilingual team. Most insurance accepted.",
+    sub: "One-on-one ABA therapy for children with autism, at home, at school or in our Kendall clinic. No wait list. Board-certified, bilingual team. Most insurance accepted.",
   },
   blocks: ["concerns", "reviews", "settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "How Getting Started Works",
@@ -174,12 +177,13 @@ export const generalEs: LandingContent = {
   heroVideo: videoEn,
   insuranceFirst: false,
   concerns: concernsEs,
+  topLine: "Sin lista de espera. Aceptamos Cigna, Aetna, Florida Blue y la mayoría de los seguros principales, y verificamos sus beneficios sin costo.",
   hero: {
-    badge: "Aceptamos Nuevos Clientes",
-    h1Before: "Terapia ABA en Kendall y Miami, Diseñada Para ",
-    h1Highlight: "Su\u00a0Hijo",
+    badge: "Terapia ABA en Miami",
+    h1Before: "Ayudamos a Su Hijo a ",
+    h1Highlight: "Comunicarse, Conectar y\u00a0Crecer",
     h1After: "",
-    sub: "Terapia ABA individual para niños con autismo, en casa, en la escuela o en nuestra clínica de Kendall. Equipo bilingüe y certificado. Aceptamos la mayoría de los seguros.",
+    sub: "Terapia ABA individual para niños con autismo, en casa, en la escuela o en nuestra clínica de Kendall. Sin lista de espera. Equipo bilingüe y certificado. Aceptamos la mayoría de los seguros.",
   },
   blocks: ["concerns", "reviews", "settings", "steps", "clinic", "insurance", "founders", "faq"],
   stepsTitle: "Cómo Empezar",
@@ -219,11 +223,12 @@ export function areaLanding(city: string, slug: string): LandingContent {
     steps: generalEn.steps.map((s) => ({ ...s, desc: plain(s.desc) })),
     faqs: generalEn.faqs.map((f) => ({ ...f, a: plain(f.a) })),
     hero: {
-      badge: generalEn.hero.badge,
-      h1Before: "ABA Therapy in ",
-      h1Highlight: city,
-      h1After: ", Built Around Your\u00a0Child",
-      sub: `One-on-one ABA therapy for children with autism in ${city}, at home, at school or in ${clinic}. Board-certified, bilingual team. Most insurance accepted.`,
+      // The city sits in the small label so the headline can carry the promise.
+      badge: `ABA Therapy in ${city}`,
+      h1Before: "Helping Your Child ",
+      h1Highlight: "Communicate, Connect and\u00a0Grow",
+      h1After: "",
+      sub: `One-on-one ABA therapy for children with autism in ${city}, at home, at school or in ${clinic}. No wait list. Board-certified, bilingual team. Most insurance accepted.`,
     },
   };
 }

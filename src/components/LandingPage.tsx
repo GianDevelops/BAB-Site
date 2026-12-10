@@ -570,7 +570,7 @@ export default function LandingPage({
               <span className="text-blue">{content.hero.h1Highlight}</span>
               {content.hero.h1After}
             </Heading>
-            <p className="text-dark text-[15px] font-semibold leading-snug text-pretty">{t.topLine}</p>
+            <p className="text-dark text-[15px] font-semibold leading-snug text-pretty">{content.topLine ?? t.topLine}</p>
           </div>
 
           <figure data-track-section="Hero video" className="row-start-3 mx-6 lg:row-start-1 lg:col-start-2 lg:mx-0">
@@ -616,7 +616,7 @@ export default function LandingPage({
               {content.hero.h1After}
             </Heading>
 
-            <p className="text-gray text-base lg:text-lg leading-relaxed mb-6">{content.hero.sub}</p>
+            <p className="text-gray text-base lg:text-lg leading-relaxed mb-6 text-pretty">{content.hero.sub}</p>
 
             <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 mb-5">
               <a href={PHONE_HREF} className="btn-primary justify-center">
