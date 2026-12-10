@@ -117,10 +117,10 @@ export default function LeadPopup() {
       track("popup_shown", trigger);
     };
 
-    const timer = setInterval(() => show("time"), 25000);
+    const timer = setInterval(() => show("time"), 35000);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 600 && window.scrollY / max >= 0.5) show("scroll");
+      if (max > 600 && window.scrollY / max >= 0.65) show("scroll");
     };
     const onLeave = (e: MouseEvent) => {
       if (e.clientY <= 0 && !e.relatedTarget) show("exit");
