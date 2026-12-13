@@ -57,6 +57,19 @@ const worryWhy = [
   "School asks a lot at once: sitting, listening, switching activities and being around many children. There is usually a reason behind what the school is seeing.",
 ];
 
+/**
+ * One small thing a parent can try at home for each worry, same order as the concerns list.
+ * DRAFT wording: the BCBAs are to verify every tip before this goes live.
+ */
+const worryTry = [
+  "Start a note on your phone. Write down what your child enjoys, what is hard, and questions as they come up. It makes the first call much easier.",
+  "Name what your child is reaching for in one word, like \u201Cjuice\u201D or \u201Cball,\u201D as you hand it over. Short, clear words, many times a day.",
+  "When things are calm, jot down what happened right before the last few tantrums. A pattern such as hungry, tired or hearing \u201Cno\u201D often shows up.",
+  "Pick one routine and one small step, such as pulling up socks. Do the rest yourself, let your child finish that one step, and cheer for it.",
+  "Play a quick turn-taking game together, like rolling a ball back and forth, and say \u201Cmy turn\u201D and \u201Cyour turn\u201D as you go.",
+  "Ask the teacher when the hard moments usually happen: which activity and what time of day. Details like that help everyone find the reason.",
+];
+
 const blockColors = ["bg-blue", "bg-orange", "bg-yellow", "bg-blue-dark"];
 const blockText = ["text-white", "text-white", "text-dark", "text-white"];
 
@@ -337,7 +350,20 @@ export default function GuidedStart({
             <p className="text-[11px] font-bold uppercase tracking-wider text-orange mb-1.5">How we help</p>
             <p className="text-dark leading-relaxed">{concerns.items[i].help}</p>
           </div>
-          <div className="guide-in-later pt-4 border-t border-blue-light/30">
+          {worryTry[i] && (
+            <div className="guide-in-later flex gap-3 items-start bg-yellow-light rounded-2xl p-4">
+              <span className="guide-bob w-9 h-9 shrink-0 rounded-xl bg-yellow text-dark flex items-center justify-center" aria-hidden="true">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.600.500 1 1.200 1 2V16h5v-.100c0-.800.400-1.500 1-2A6 6 0 0012 3z" />
+                </svg>
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-dark mb-1">Something to try at home today</p>
+                <p className="text-dark text-[15px] leading-relaxed">{worryTry[i]}</p>
+              </div>
+            </div>
+          )}
+          <div className="guide-in-last pt-4 border-t border-blue-light/30">
             <p className="text-[11px] font-bold uppercase tracking-wider text-blue mb-2">{extra.label}</p>
             {extra.body}
           </div>
