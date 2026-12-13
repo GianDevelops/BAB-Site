@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LandingPage content={generalEn} />;
+  return <LandingPage content={{ ...generalEn, guide: true }} />;
 }

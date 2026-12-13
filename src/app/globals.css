@@ -288,3 +288,14 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .hb, .hb * { transition: none !important; }
 }
+
+/* Tap-through guide on ad pages: answers and side cards ease in as each step is picked. */
+@keyframes guide-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.guide-in { animation: guide-in 0.45s ease-out both; }
+.guide-in-late { animation: guide-in 0.5s ease-out 0.35s both; }
+@media (prefers-reduced-motion: reduce) {
+  .guide-in, .guide-in-late { animation: none; }
+}

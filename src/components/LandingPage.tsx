@@ -6,6 +6,7 @@ import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
 import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 import { HeroCta, MobileCtaBar } from "./LeadCta";
+import GuidedStart from "./GuidedStart";
 
 const PHONE_HREF = "tel:+13057412218";
 const PHONE = "(305) 741-2218";
@@ -281,7 +282,22 @@ export default function LandingPage({
         </div>
       </section>
     ),
-    concerns: content.concerns ? (
+    concerns: content.concerns && content.guide && content.lang === "en" ? (
+      <GuidedStart
+        key="concerns"
+        pageKey={content.pageKey}
+        concerns={content.concerns}
+        settings={t.settings}
+        steps={content.steps}
+        founders={t.founders}
+        clinicTitle={t.clinicTitle}
+        address={address}
+        hours={t.hours}
+        photoAlt={t.alt}
+        status={status}
+        onSubmit={handleSubmit}
+      />
+    ) : content.concerns ? (
       <section key="concerns" className="py-14 bg-cream">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-3 text-balance">{content.concerns.title}</h2>

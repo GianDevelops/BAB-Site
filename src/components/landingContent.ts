@@ -15,6 +15,8 @@ export type LandingContent = {
   insuranceFirst?: boolean;
   /** Optional "what is hard right now" section, shown where blocks includes "concerns". */
   concerns?: { title: string; sub: string; items: { worry: string; help: string }[] };
+  /** Preview only. When true, the "concerns" block becomes the tap-through guide (English pages). */
+  guide?: boolean;
   blocks: LandingBlock[];
   stepsTitle: string;
   steps: { title: string; desc: string }[];
