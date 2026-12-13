@@ -280,7 +280,7 @@ export default function GuidedStart({
             </div>,
             picks.age !== null ? ages[picks.age].label : "",
             picks.age !== null ? ages[picks.age].answer : "",
-            <Tidbit label="Who you will work with">
+            <Tidbit label="Founded and led by">
               <div className="space-y-3">
                 {founders.map((f, i) => (
                   <div key={f.name} className="flex items-center gap-3">
@@ -298,7 +298,7 @@ export default function GuidedStart({
                   </div>
                 ))}
               </div>
-              <p className="text-gray text-sm leading-relaxed mt-3">Our founders each bring over 10 years of experience, and our team is bilingual.</p>
+              <p className="text-gray text-sm leading-relaxed mt-3">Our founders each bring over 10 years of experience and lead a board-certified, bilingual team.</p>
             </Tidbit>
           )}
 
