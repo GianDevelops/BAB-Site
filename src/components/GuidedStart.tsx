@@ -701,7 +701,7 @@ export default function GuidedStart({
                       <p className="font-bold text-dark text-lg leading-tight">Ready to talk it through?</p>
                       <p className="text-gray text-sm">A free, friendly call with our team. No wait list.</p>
                       <input type="hidden" name="form-name" value="lp-lead" />
-                      <input type="hidden" name="page" value={`${pageKey}_guide`} />
+                      <input type="hidden" name="page" value={`${pageKey}_result`} />
                       <input type="hidden" name="childAge" value={picks.age !== null ? ages[picks.age].label : ""} />
                       <input type="hidden" name="insurance" value={picks.ins ?? ""} />
                       <input type="hidden" name="message" value={summary} />
