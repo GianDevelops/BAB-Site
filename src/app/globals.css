@@ -289,13 +289,61 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
   .hb, .hb * { transition: none !important; }
 }
 
-/* Tap-through guide on ad pages: answers and side cards ease in as each step is picked. */
+/* Tap-through guide on ad pages: answers ease in, blocks drop into place, and the small drawings move. */
 @keyframes guide-in {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes guide-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22) rotate(-7deg); }
+  70% { transform: scale(0.93) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+@keyframes guide-drop {
+  0% { opacity: 0; transform: translateY(-22px) scale(0.8); }
+  60% { opacity: 1; transform: translateY(3px) scale(1.06); }
+  80% { transform: translateY(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes guide-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes gi-sway {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes gi-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gi-blink {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes gi-hop {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+  60% { transform: translateY(0); }
+}
+@keyframes gi-peek {
+  0%, 100% { transform: translate(-5px, 6px); }
+  50% { transform: translate(2px, -2px); }
+}
 .guide-in { animation: guide-in 0.45s ease-out both; }
 .guide-in-late { animation: guide-in 0.5s ease-out 0.35s both; }
+.guide-in-later { animation: guide-in 0.5s ease-out 0.7s both; }
+.guide-pop { animation: guide-pop 0.5s ease-out both; }
+.guide-drop { animation: guide-drop 0.55s ease-out both; }
+.guide-bob { animation: guide-bob 2.4s ease-in-out infinite; }
+.gi * { transform-box: fill-box; transform-origin: center; }
+.gi .gi-sway { animation: gi-sway 2.4s ease-in-out infinite; }
+.gi .gi-hand { transform-origin: 50% 100%; animation: gi-spin 5s linear infinite; }
+.gi .gi-blink { animation: gi-blink 1.4s ease-in-out infinite; }
+.gi .gi-hop { animation: gi-hop 1.6s ease-in-out infinite; }
+.gi .gi-peek { animation: gi-peek 3.2s ease-in-out infinite; }
+.gi .gi-bob { animation: guide-bob 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .guide-in, .guide-in-late { animation: none; }
+  .guide-in, .guide-in-late, .guide-in-later, .guide-pop, .guide-drop, .guide-bob,
+  .gi .gi-sway, .gi .gi-hand, .gi .gi-blink, .gi .gi-hop, .gi .gi-peek, .gi .gi-bob { animation: none; }
 }

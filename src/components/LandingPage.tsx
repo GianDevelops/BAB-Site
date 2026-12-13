@@ -294,6 +294,7 @@ export default function LandingPage({
         address={address}
         hours={t.hours}
         photoAlt={t.alt}
+        videoPoster={content.heroVideo?.poster}
         status={status}
         onSubmit={handleSubmit}
       />
