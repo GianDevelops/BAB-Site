@@ -280,25 +280,39 @@ export default function GuidedStart({
             </div>,
             picks.age !== null ? ages[picks.age].label : "",
             picks.age !== null ? ages[picks.age].answer : "",
-            <Tidbit label="Founded and led by">
-              <div className="space-y-3">
-                {founders.map((f, i) => (
-                  <div key={f.name} className="flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+            <Tidbit label="Your child&rsquo;s team">
+              <ul className="space-y-3">
+                <li className="flex gap-3 items-start">
+                  <span className="w-3 h-3 mt-1.5 rounded-[4px] bg-blue shrink-0" aria-hidden="true" />
+                  <div>
+                    <p className="font-bold text-dark text-sm leading-tight">A Board Certified Behavior Analyst (BCBA)</p>
+                    <p className="text-gray text-sm leading-relaxed">Gets to know your child, builds the plan and oversees it.</p>
+                  </div>
+                </li>
+                <li className="flex gap-3 items-start">
+                  <span className="w-3 h-3 mt-1.5 rounded-[4px] bg-orange shrink-0" aria-hidden="true" />
+                  <div>
+                    <p className="font-bold text-dark text-sm leading-tight">A therapist, one-on-one</p>
+                    <p className="text-gray text-sm leading-relaxed">Works with your child in every session.</p>
+                  </div>
+                </li>
+              </ul>
+              <p className="text-dark text-sm font-semibold mt-3">We match both to your child when you start.</p>
+              <div className="flex items-center gap-3 mt-4 pt-4 border-t border-blue-light/30">
+                <div className="flex -space-x-2 shrink-0">
+                  {founders.map((f, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img
+                      key={f.name}
                       src={i === 0 ? "/images/kristel-arauz.jpg" : "/images/ana-jacome.jpg"}
-                      alt={f.name}
-                      className="w-14 h-14 rounded-2xl object-cover shadow-sm shrink-0"
+                      alt=""
+                      className="w-10 h-10 rounded-full object-cover ring-2 ring-white"
                       loading="lazy"
                     />
-                    <div>
-                      <p className="font-bold text-dark text-sm leading-tight">{f.name}</p>
-                      <p className="text-blue text-xs font-semibold">{f.role}</p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <p className="text-xs text-gray leading-snug">Founded and led by Kristel Arauz, BCBA, and Ana Jacome</p>
               </div>
-              <p className="text-gray text-sm leading-relaxed mt-3">Our founders each bring over 10 years of experience and lead a board-certified, bilingual team.</p>
             </Tidbit>
           )}
 
