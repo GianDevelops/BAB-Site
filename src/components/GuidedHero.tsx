@@ -401,11 +401,11 @@ export default function GuidedHero({
   if (view.step === 0 && view.mode === "pick") {
     panel = (
       <div>
-        <p className={`${eyebrow} mb-1.5 flex items-center gap-2`}>
+        <p className={`${eyebrow} mb-1 flex items-center gap-2`}>
           {explored.length === 0 && <span className="quiz-pulse w-2 h-2 rounded-full bg-orange" aria-hidden="true" />}
           1-minute guide. Tap one.
         </p>
-        <h2 className={`${question} tall:text-[22px] mb-2.5`}>{concerns.title}</h2>
+        <h2 className={`${question} tall:text-[22px] mb-2`}>{concerns.title}</h2>
         <div className="grid grid-cols-2 gap-1.5 tall:gap-2 sm:gap-2.5">
           {concerns.items.map((c, i) => {
             const seen = explored.includes(i);
@@ -415,7 +415,7 @@ export default function GuidedHero({
                 type="button"
                 onClick={() => openWorry(i)}
                 aria-label={clean(c.worry)}
-                className={`guide-drop ${tile} flex items-center gap-2.5 px-2 py-1.5 tall:py-2.5 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
+                className={`guide-drop ${tile} flex items-center gap-2.5 px-2 py-1.5 tall:py-2 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
                 style={delay(0.08 + i * 0.07)}
               >
                 <span className={`w-10 h-10 tall:w-11 tall:h-11 shrink-0 rounded-xl flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`}>
@@ -728,7 +728,7 @@ export default function GuidedHero({
   const showPhoto = !started;
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream flex flex-col min-h-[calc(100svh-36px)] pb-[77px] md:pb-10 lg:block lg:min-h-0 lg:py-12" data-track-section="Guided top">
+    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream flex flex-col min-h-[calc(100svh-36px)] pb-[73px] md:pb-10 lg:block lg:min-h-0 lg:py-12" data-track-section="Guided top">
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         {floaters.map((f) => (
           <span key={f.cls} className={`quiz-float absolute rounded-2xl ${f.cls}`} style={{ "--r0": `${f.r}deg`, "--dur": `${f.dur}s` } as CSSProperties} />
@@ -813,12 +813,12 @@ export default function GuidedHero({
                   <img
                     src="/images/hero-blocks-800.webp"
                     alt="A therapist and a child building a tower of blocks together"
-                    className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
+                    className="absolute inset-0 w-full h-full object-cover object-[50%_24%]"
                     fetchPriority="high"
                   />
                 </div>
               )}
-              <div className="shrink-0 flex items-center gap-2 px-3 pt-2.5">
+              <div className={`shrink-0 flex items-center gap-2 px-3 ${started ? "pt-2.5" : "pt-1 lg:pt-2.5"}`}>
                 {canBack ? (
                   <button type="button" onClick={back} aria-label="Back" className="w-9 h-9 rounded-full text-blue hover:bg-blue-lightest flex items-center justify-center">
                     <Arrow className="w-4 h-4 rotate-180" />
@@ -835,7 +835,7 @@ export default function GuidedHero({
               </div>
               {/* The step itself. It is sized to fit; on a very small phone it scrolls here and the button below stays put. */}
               <div className={`${started ? "flex-1" : "flex-none"} min-h-0 overflow-y-auto overscroll-contain flex flex-col`}>
-                <div key={move.n} className={`${move.n === 0 ? "" : move.dir > 0 ? "quiz-in-right" : "quiz-in-left"} ${started ? "my-auto lg:my-0" : ""} px-4 pt-2 pb-3 sm:px-6`}>
+                <div key={move.n} className={`${move.n === 0 ? "" : move.dir > 0 ? "quiz-in-right" : "quiz-in-left"} ${started ? "my-auto lg:my-0 pb-3" : "pb-2.5 lg:pb-3"} px-4 pt-2 sm:px-6`}>
                   {panel}
                 </div>
               </div>
