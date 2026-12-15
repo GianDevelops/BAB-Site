@@ -369,7 +369,7 @@ export default function GuidedHero({
 
   const answerCard = (text: ReactNode) => (
     <div className="guide-in bg-cream rounded-2xl px-4 py-3 border-l-4 border-orange" style={delay(0.15)}>
-      <p className="text-dark text-[15px] leading-snug">{text}</p>
+      <p className="text-dark text-[15px] tall:text-[17px] leading-snug">{text}</p>
     </div>
   );
 
@@ -384,8 +384,8 @@ export default function GuidedHero({
           {explored.length === 0 && <span className="quiz-pulse w-2 h-2 rounded-full bg-orange" aria-hidden="true" />}
           1-minute guide. Tap one.
         </p>
-        <h2 className={`${question} mb-2.5`}>{concerns.title}</h2>
-        <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5">
+        <h2 className={`${question} tall:text-[22px] mb-2.5`}>{concerns.title}</h2>
+        <div className="grid grid-cols-2 gap-1.5 tall:gap-2 sm:gap-2.5">
           {concerns.items.map((c, i) => {
             const seen = explored.includes(i);
             return (
@@ -394,13 +394,13 @@ export default function GuidedHero({
                 type="button"
                 onClick={() => openWorry(i)}
                 aria-label={clean(c.worry)}
-                className={`guide-drop ${tile} flex items-center gap-2.5 px-2 py-1.5 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
+                className={`guide-drop ${tile} flex items-center gap-2.5 px-2 py-1.5 tall:py-2.5 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
                 style={delay(0.08 + i * 0.07)}
               >
-                <span className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`}>
+                <span className={`w-10 h-10 tall:w-11 tall:h-11 shrink-0 rounded-xl flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`}>
                   <WorryIcon index={i} />
                 </span>
-                <span className="text-[14px] font-bold text-dark leading-tight">{worryShort[i]}</span>
+                <span className="text-[14px] tall:text-[15px] font-bold text-dark leading-tight">{worryShort[i]}</span>
                 {seen && (
                   <span className="guide-pop absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-blue text-white flex items-center justify-center">
                     <Check className="w-3 h-3" />
@@ -421,20 +421,20 @@ export default function GuidedHero({
   } else if (view.step === 0 && view.mode === "answer" && view.worry !== undefined) {
     const i = view.worry;
     panel = (
-      <div className="space-y-3 short:space-y-2">
+      <div className="space-y-3 short:space-y-2 tall:space-y-4">
         <div className={`short:hidden rounded-2xl px-3.5 py-2.5 flex items-center gap-3 ${blockColors[i % 4]} ${blockText[i % 4]}`}>
           <span className="guide-pop shrink-0">
             <WorryIcon index={i} className="w-8 h-8" />
           </span>
-          <p className="font-bold text-[15px] leading-snug">{concerns.items[i].worry}</p>
+          <p className="font-bold text-[15px] tall:text-[17px] leading-snug">{concerns.items[i].worry}</p>
         </div>
         <div className="guide-in" style={delay(0.15)}>
           <p className={`${eyebrow} mb-0.5`}>What may be going on</p>
-          <p className="text-dark text-[15px] leading-snug">{worryWhy[i] ?? ""}</p>
+          <p className="text-dark text-[15px] tall:text-[17px] leading-snug">{worryWhy[i] ?? ""}</p>
         </div>
         <div className="guide-in" style={delay(0.4)}>
           <p className={`${eyebrow} mb-0.5`}>How we help</p>
-          <p className="text-dark text-[15px] leading-snug">{worryHelp[i] ?? concerns.items[i].help}</p>
+          <p className="text-dark text-[15px] tall:text-[17px] leading-snug">{worryHelp[i] ?? concerns.items[i].help}</p>
         </div>
         {worryTry[i] && (
           <div className="guide-in flex gap-3 items-start bg-yellow-light rounded-2xl px-3.5 py-3" style={delay(0.65)}>
@@ -445,7 +445,7 @@ export default function GuidedHero({
             </span>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-dark mb-0.5">Try at home today</p>
-              <p className="text-dark text-[15px] leading-snug">{worryTry[i]}</p>
+              <p className="text-dark text-[15px] tall:text-[17px] leading-snug">{worryTry[i]}</p>
             </div>
           </div>
         )}
@@ -692,7 +692,7 @@ export default function GuidedHero({
   const showPhoto = !started;
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream pb-10 lg:py-12" data-track-section="Guided top">
+    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream flex flex-col min-h-[calc(100svh-44px)] pb-[77px] md:pb-10 lg:block lg:min-h-0 lg:py-12" data-track-section="Guided top">
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         {floaters.map((f) => (
           <span key={f.cls} className={`quiz-float absolute rounded-2xl ${f.cls}`} style={{ "--r0": `${f.r}deg`, "--dur": `${f.dur}s` } as CSSProperties} />
@@ -700,7 +700,7 @@ export default function GuidedHero({
       </div>
 
       {/* Phones: a blue band holds the logo and the headline, and the quiz card (with the photo as its top) overlaps it. */}
-      <div className="lg:hidden bg-blue rounded-b-[40px] px-5 sm:px-8 pt-3 pb-[76px]">
+      <div className="lg:hidden shrink-0 bg-blue rounded-b-[40px] px-5 sm:px-8 pt-3 pb-[76px]">
         <div className="flex items-center justify-between gap-3 mb-1.5">
           <a href={homeHref} aria-label="Visit our full website">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -708,7 +708,7 @@ export default function GuidedHero({
           </a>
           <span className="shrink-0 rounded-full bg-yellow text-dark text-[11px] font-extrabold uppercase tracking-wide px-3 py-1">No wait list</span>
         </div>
-        <h1 className="text-[23px] sm:text-3xl font-bold text-white leading-[1.15] text-balance">
+        <h1 className="text-[23px] tall:text-[25px] sm:text-3xl font-bold text-white leading-[1.15] text-balance">
           {content.hero.h1Before}
           <span className="text-yellow">{content.hero.h1Highlight}</span>
           {content.hero.h1After}
@@ -716,8 +716,8 @@ export default function GuidedHero({
         {content.topLine && <p className="text-white/90 text-[13px] sm:text-base font-semibold leading-snug mt-1">{content.topLine}</p>}
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 -mt-[64px] lg:mt-0">
-        <div className="grid lg:grid-cols-[5fr_6fr] gap-4 lg:gap-12 lg:items-center">
+      <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 -mt-[64px] lg:mt-0 flex-1 flex flex-col lg:block">
+        <div className="flex-1 flex flex-col lg:grid lg:grid-cols-[5fr_6fr] gap-4 lg:gap-12 lg:items-center">
           {/* Computers: words on top, then the photo with soft edges so it sits in the page instead of on it. */}
           <div className="hidden lg:block">
             <a href={homeHref} aria-label="Visit our full website" className="inline-block mb-4">
@@ -757,7 +757,7 @@ export default function GuidedHero({
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative flex-1 flex flex-col lg:block">
             {/* Phones: chunky blocks peeking out from behind the card. */}
             <span className="lg:hidden quiz-float absolute -right-2 top-8 w-14 h-14 rounded-2xl bg-orange shadow-md" style={{ "--r0": "15deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
             <span className="lg:hidden quiz-float absolute -left-3 top-[42%] w-12 h-12 rounded-xl bg-yellow shadow-md" style={{ "--r0": "-12deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
@@ -766,16 +766,16 @@ export default function GuidedHero({
             {/* Once started, phones give the card the whole space between the call bar (44px) and the bottom buttons. */}
             <div
               ref={cardRef}
-              className={`relative scroll-mt-[52px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden flex flex-col ${started ? "h-[calc(100svh-132px)] md:h-[calc(100svh-64px)] lg:h-auto" : ""}`}
+              className={`relative scroll-mt-[52px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden flex flex-col ${started ? "flex-none h-[calc(100svh-132px)] md:h-[calc(100svh-64px)] lg:h-auto" : "flex-1 lg:flex-none"}`}
             >
               {/* Phones: the photo is the top of the card until the first tile is tapped. */}
               {showPhoto && (
-                <div className="lg:hidden relative h-[106px] short:h-[78px] sm:h-[230px] md:h-[290px] shrink-0">
+                <div className="lg:hidden relative grow basis-[96px] short:basis-[72px] sm:basis-[230px] min-h-[96px] short:min-h-[72px] max-h-[300px] sm:max-h-[440px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/hero-blocks-800.webp"
                     alt="A therapist and a child building a tower of blocks together"
-                    className="absolute inset-0 w-full h-full object-cover object-[50%_15%] sm:object-[50%_22%]"
+                    className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
                     fetchPriority="high"
                   />
                 </div>
@@ -796,8 +796,8 @@ export default function GuidedHero({
                 <span className="w-9 text-right text-[11px] font-bold text-gray pr-1">{view.mode === "result" ? "" : `${view.step + 1}/4`}</span>
               </div>
               {/* The step itself. It is sized to fit; on a very small phone it scrolls here and the button below stays put. */}
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col">
-                <div key={move.n} className={`${move.n === 0 ? "" : move.dir > 0 ? "quiz-in-right" : "quiz-in-left"} ${started ? "my-auto lg:my-0" : ""} px-4 pt-2 pb-2 sm:px-6`}>
+              <div className={`${started ? "flex-1" : "flex-none"} min-h-0 overflow-y-auto overscroll-contain flex flex-col`}>
+                <div key={move.n} className={`${move.n === 0 ? "" : move.dir > 0 ? "quiz-in-right" : "quiz-in-left"} ${started ? "my-auto lg:my-0" : ""} px-4 pt-2 pb-3 sm:px-6`}>
                   {panel}
                 </div>
               </div>
