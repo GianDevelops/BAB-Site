@@ -20,6 +20,68 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "child-just-diagnosed-with-autism-what-to-do-first",
+    title: "My Child Was Just Diagnosed With Autism. What Do I Do First?",
+    short: "Just Diagnosed: What to Do First",
+    description: "The first steps after an autism diagnosis in Florida: the report, insurance, therapy, school support and where to start this week.",
+    category: "Parent Guide",
+    date: "December 2026",
+    isoDate: "2026-12-15",
+    readTime: "6 min read",
+    excerpt: "A diagnosis brings a lot of questions at once. You do not have to answer all of them this week. Here are the first steps, in an order that makes the rest easier.",
+    answer: "Start with three things: get a copy of the full evaluation report, ask your insurance what it covers, and contact therapy providers early, because assessments and approvals take time. Everything else can follow from there.",
+    sections: [
+      {
+        h: "First, give yourself a moment",
+        body: [
+          "Your child is the same child they were the day before the diagnosis. What changed is that you now have a name for what you have been seeing, and that name opens doors to services and support. It is normal to feel relief, worry and grief all in the same day.",
+        ],
+      },
+      {
+        h: "Step 1: Get the full written report",
+        body: [
+          "Ask the doctor or psychologist who made the diagnosis for the complete evaluation report, not only the summary. Insurance plans and therapy providers will ask for it. Keep a paper copy and a digital copy, because you will send it more than once.",
+        ],
+      },
+      {
+        h: "Step 2: Find out what your insurance covers",
+        body: [
+          "Many plans in Florida cover ABA therapy for children with autism, but the details depend on your plan. You can call the number on your card, or ask a provider to do a free benefits check for you. Ask about your deductible, your copay and whether prior authorization is required.",
+        ],
+      },
+      {
+        h: "Step 3: Contact therapy providers early",
+        body: [
+          "Starting therapy involves several steps: an intake call, an insurance approval, an assessment and a treatment plan. Reaching out soon after the diagnosis means those steps can begin while you are still learning. When you talk to a provider, it helps to ask:",
+          { list: [
+            "Who designs my child's plan, and are they a Board Certified Behavior Analyst?",
+            "Where does therapy happen: at home, at school or in a clinic?",
+            "How are parents involved, and is parent training included?",
+            "How will I hear about my child's progress?",
+          ] },
+        ],
+      },
+      {
+        h: "Step 4: Ask about other therapies",
+        body: [
+          "Many children with autism also benefit from speech therapy or occupational therapy. Ask your pediatrician whether a referral makes sense for your child. These can happen alongside ABA therapy.",
+        ],
+      },
+      {
+        h: "Step 5: Connect with early intervention and school services",
+        body: [
+          "In Florida, Early Steps is the state's early intervention program for children from birth to 36 months. For children ages 3 to 5, the school district's Child Find program can evaluate your child for preschool services. If your child is already in school, you can ask the school in writing for an evaluation for an Individualized Education Program, known as an IEP.",
+        ],
+      },
+      {
+        h: "You do not have to do this alone",
+        body: [
+          "Write your questions down as they come up, and bring them to every appointment. If you are in Miami-Dade and want to talk through where to start, our team is glad to help, in English or Spanish, whether or not you choose us.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "aba-therapy-cost-with-insurance-florida",
     title: "How Much Does ABA Therapy Cost With Insurance in Florida?",
     short: "ABA Therapy Cost With Insurance",
