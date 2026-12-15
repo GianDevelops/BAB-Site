@@ -64,6 +64,27 @@ const worryTry = [
   "Ask the teacher which activity and time of day are hardest.",
 ];
 
+/**
+ * A second sentence for each at-home tip, shown only on taller phones where the step has room.
+ * DRAFT wording: the BCBAs are to verify it before this goes live.
+ */
+const worryTryMore = [
+  "It makes the first call much easier.",
+  "Short, clear words, many times a day.",
+  "A pattern such as hungry, tired or hearing \u201Cno\u201D often shows up.",
+  "You do the rest of the routine for now.",
+  "Keep it quick and fun.",
+  "Details like that help everyone find the reason.",
+];
+
+/** One short line under each getting-started step on the result, shown only on taller phones. */
+const stepShort = [
+  "We listen and answer your questions. No obligation.",
+  "We check your plan before anything starts.",
+  "A plan built around your child.",
+  "One-on-one, with parent support.",
+];
+
 const blockColors = ["bg-blue", "bg-orange", "bg-yellow", "bg-blue-dark"];
 const blockText = ["text-white", "text-white", "text-dark", "text-white"];
 
@@ -445,7 +466,10 @@ export default function GuidedHero({
             </span>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-dark mb-0.5">Try at home today</p>
-              <p className="text-dark text-[15px] tall:text-[17px] leading-snug">{worryTry[i]}</p>
+              <p className="text-dark text-[15px] tall:text-[17px] leading-snug">
+                {worryTry[i]}
+                {worryTryMore[i] && <span className="hidden tall:inline"> {worryTryMore[i]}</span>}
+              </p>
             </div>
           </div>
         )}
@@ -549,6 +573,15 @@ export default function GuidedHero({
               <video className="absolute inset-0 w-full h-full object-cover" src={content.heroVideo.src} poster={content.heroVideo.poster} muted loop playsInline autoPlay aria-hidden="true" />
             </div>
             <p className="short:hidden text-xs text-gray mt-1.5">A social skills group in session</p>
+            {/* Tallest phones have room for a look at the clinic too. */}
+            <div className="hidden xtall:grid grid-cols-3 gap-2 mt-2.5">
+              {["/images/bab-lobby-web.jpg", "/images/bab-front-desk-web.jpg", "/images/therapy-room-web.jpg"].map((src, i) => (
+                <div key={src} className="guide-drop aspect-[3/2] rounded-xl overflow-hidden shadow-sm" style={delay(0.6 + i * 0.12)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
           </div>
         ) : null}
       </div>
@@ -638,11 +671,14 @@ export default function GuidedHero({
         <h2 className={`${question} text-center mb-3 short:text-lg short:mb-2`}>Here is what getting started looks like for you</h2>
         <ol className="grid grid-cols-2 gap-2">
           {steps.map((s, i) => (
-            <li key={s.title} className="guide-in flex gap-2 items-center rounded-xl bg-cream px-2.5 py-2 short:py-1" style={delay(0.3 + i * 0.15)}>
+            <li key={s.title} className="guide-in flex gap-2 items-center tall:items-start rounded-xl bg-cream px-2.5 py-2 short:py-1" style={delay(0.3 + i * 0.15)}>
               <span className={`w-7 h-7 shrink-0 rounded-lg text-sm font-bold flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`} aria-hidden="true">
                 {i + 1}
               </span>
-              <span className="text-[13px] font-bold text-dark leading-tight">{i === 1 && acceptedPlan ? `We verify your ${picks.ins} benefits` : s.title}</span>
+              <span className="leading-tight">
+                <span className="block text-[13px] font-bold text-dark leading-tight">{i === 1 && acceptedPlan ? `We verify your ${picks.ins} benefits` : s.title}</span>
+                {stepShort[i] && <span className="hidden tall:block text-[12px] text-gray leading-snug mt-0.5">{stepShort[i]}</span>}
+              </span>
             </li>
           ))}
         </ol>

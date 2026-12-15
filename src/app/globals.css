@@ -53,6 +53,8 @@
 @custom-variant short (@media (max-height: 600px));
 /* "tall:" applies on phones with height to spare, where the first screen can be roomier. */
 @custom-variant tall (@media (min-height: 700px));
+/* "xtall:" applies on the tallest phones, which can show a few more extras. */
+@custom-variant xtall (@media (min-height: 770px));
 
 @theme inline {
   --color-blue: var(--blue);
