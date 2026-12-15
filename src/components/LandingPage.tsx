@@ -6,7 +6,7 @@ import type { LandingContent, LandingBlock } from "./landingContent";
 import { stampLeadSource } from "@/lib/leadSource";
 import { googleReviews, reviewText, GOOGLE_LISTING_URL } from "@/lib/googleReviews";
 import { HeroCta, MobileCtaBar } from "./LeadCta";
-import GuidedStart from "./GuidedStart";
+import GuidedHero from "./GuidedHero";
 
 const PHONE_HREF = "tel:+13057412218";
 const PHONE = "(305) 741-2218";
@@ -192,6 +192,8 @@ export default function LandingPage({
       }
     : base;
   const homeHref = content.lang === "es" ? "/es/" : "/";
+  // Test layout: the quiz-first top. English pages only for now.
+  const guided = Boolean(content.guide && content.concerns && content.lang === "en");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPaused, setVideoPaused] = useState(false);
@@ -282,23 +284,7 @@ export default function LandingPage({
         </div>
       </section>
     ),
-    concerns: content.concerns && content.guide && content.lang === "en" ? (
-      <GuidedStart
-        key="concerns"
-        pageKey={content.pageKey}
-        concerns={content.concerns}
-        settings={t.settings}
-        steps={content.steps}
-        founders={t.founders}
-        clinicTitle={t.clinicTitle}
-        address={address}
-        hours={t.hours}
-        photoAlt={t.alt}
-        videoPoster={content.heroVideo?.poster}
-        status={status}
-        onSubmit={handleSubmit}
-      />
-    ) : content.concerns ? (
+    concerns: guided ? null : content.concerns ? (
       <section key="concerns" className="py-14 bg-cream">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-bold text-dark text-center mb-3 text-balance">{content.concerns.title}</h2>
@@ -684,7 +670,21 @@ export default function LandingPage({
       </div>
 
       {/* Hero */}
-      {content.heroVideo ? (
+      {guided ? (
+        <GuidedHero
+          content={content}
+          settings={t.settings}
+          founders={t.founders}
+          hours={t.hours}
+          address={address}
+          homeHref={homeHref}
+          google={t.google}
+          quote={pullQuote[content.lang]}
+          quoteBy={t.quoteBy}
+          status={status}
+          onSubmit={handleSubmit}
+        />
+      ) : content.heroVideo ? (
         videoHero
       ) : (
         <section className="bg-gradient-to-br from-warm-white via-blue-lightest to-cream py-10 md:py-16">
@@ -753,6 +753,13 @@ export default function LandingPage({
       )}
 
       {content.blocks.map((b) => sections[b])}
+
+      {/* The quiz-first layout has no form at the top, so the full form sits here for the "Request a Call" buttons. */}
+      {guided && (
+        <section className="py-14 bg-cream">
+          <div className="max-w-md mx-auto px-6">{formCard}</div>
+        </section>
+      )}
 
       {/* Final CTA */}
       <section className="bg-gradient-to-r from-blue to-blue-dark py-14">
