@@ -663,7 +663,7 @@ export default function LandingPage({
     <div className="min-h-screen bg-warm-white pb-20 md:pb-0" lang={content.lang}>
       <MobileCtaBar lang={content.lang} pageKey={content.pageKey} formId={formId} />
       {/* Sticky top bar */}
-      <div className="bg-blue text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50">
+      <div className={`${guided ? "bg-blue-dark" : "bg-blue"} text-white py-3 px-4 text-center text-sm font-semibold sticky top-0 z-50`}>
         <a href={PHONE_HREF} className="hover:underline">
           {t.callBar} <span className="whitespace-nowrap">{PHONE}</span>
         </a>

@@ -378,8 +378,8 @@ export default function GuidedHero({
           {explored.length === 0 && <span className="quiz-pulse w-2 h-2 rounded-full bg-orange" aria-hidden="true" />}
           1-minute guide. Tap one.
         </p>
-        <h2 className={`${question} mb-3`}>{concerns.title}</h2>
-        <div className="grid grid-cols-2 gap-2">
+        <h2 className={`${question} mb-2.5`}>{concerns.title}</h2>
+        <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5">
           {concerns.items.map((c, i) => {
             const seen = explored.includes(i);
             return (
@@ -388,7 +388,7 @@ export default function GuidedHero({
                 type="button"
                 onClick={() => openWorry(i)}
                 aria-label={clean(c.worry)}
-                className={`guide-drop ${tile} flex items-center gap-2.5 p-2 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
+                className={`guide-drop ${tile} flex items-center gap-2.5 px-2 py-1.5 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
                 style={delay(0.08 + i * 0.07)}
               >
                 <span className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`}>
@@ -691,6 +691,8 @@ export default function GuidedHero({
   }
 
   const filled = view.mode === "result" ? 4 : view.step + (view.mode === "answer" ? 1 : 0);
+  // The photo tops the card only while the first question is showing.
+  const showPhoto = view.step === 0 && view.mode === "pick";
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream pb-10 lg:py-12" data-track-section="Guided top">
@@ -700,33 +702,24 @@ export default function GuidedHero({
         ))}
       </div>
 
-      {/* Phones: the photo runs edge to edge under the call bar and melts into the page. The headline sits on the fade. */}
-      <div className="lg:hidden relative">
-        <div className="relative h-[178px] sm:h-[300px] md:h-[380px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hero-blocks-800.webp"
-            alt="A therapist and a child building a tower of blocks together"
-            className="hero-melt absolute inset-0 w-full h-full object-cover object-[50%_28%]"
-            fetchPriority="high"
-          />
-          <a href={homeHref} aria-label="Visit our full website" className="absolute top-2 right-3 bg-white/90 rounded-full px-3 py-1.5 shadow-sm">
+      {/* Phones: a blue band holds the logo and the headline, and the quiz card (with the photo as its top) overlaps it. */}
+      <div className="lg:hidden bg-blue rounded-b-[40px] px-5 sm:px-8 pt-3 pb-[76px]">
+        <div className="flex items-center justify-between gap-3 mb-1.5">
+          <a href={homeHref} aria-label="Visit our full website">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-6" />
+            <img src="/logo-on-blue.svg" alt="Build-A-Block Therapy" className="h-7 sm:h-9 -ml-0.5" />
           </a>
-          {/* A few loose blocks, as if they rolled off the table. */}
-          <span className="quiz-float absolute left-3 bottom-9 w-6 h-6 rounded-lg bg-yellow shadow-sm" style={{ "--r0": "-14deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
-          <span className="quiz-float absolute right-5 bottom-14 w-5 h-5 rounded-md bg-orange shadow-sm" style={{ "--r0": "18deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
-          <span className="quiz-float absolute right-14 bottom-5 w-4 h-4 rounded-md bg-blue shadow-sm" style={{ "--r0": "-24deg", "--dur": "6.500s" } as CSSProperties} aria-hidden="true" />
+          <span className="shrink-0 rounded-full bg-yellow text-dark text-[11px] font-extrabold uppercase tracking-wide px-3 py-1">No wait list</span>
         </div>
-        <h1 className="relative -mt-9 px-4 sm:px-6 mb-3 text-[23px] sm:text-3xl font-bold text-dark leading-[1.15] text-balance [text-shadow:0_1px_14px_rgba(255,253,247,0.95)]">
+        <h1 className="text-[23px] sm:text-3xl font-bold text-white leading-[1.15] text-balance">
           {content.hero.h1Before}
-          <span className="text-blue">{content.hero.h1Highlight}</span>
+          <span className="text-yellow">{content.hero.h1Highlight}</span>
           {content.hero.h1After}
         </h1>
+        {content.topLine && <p className="text-white/90 text-[13px] sm:text-base font-semibold leading-snug mt-1">{content.topLine}</p>}
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 -mt-[64px] lg:mt-0">
         <div className="grid lg:grid-cols-[5fr_6fr] gap-4 lg:gap-12 lg:items-center">
           {/* Computers: words on top, then the photo with soft edges so it sits in the page instead of on it. */}
           <div className="hidden lg:block">
@@ -745,6 +738,11 @@ export default function GuidedHero({
               <span className="text-blue">{content.hero.h1Highlight}</span>
               {content.hero.h1After}
             </p>
+            {content.topLine && (
+              <p className="text-gray text-lg leading-relaxed mt-3">
+                {content.topLine} <span className="font-extrabold text-orange whitespace-nowrap">No wait list.</span>
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
               <a href={PHONE_HREF} className="btn-primary justify-center">Call Now: {PHONE}</a>
               <div className="flex items-center gap-2">
@@ -766,14 +764,35 @@ export default function GuidedHero({
             </div>
           </div>
 
-          <div ref={cardRef} className="scroll-mt-[56px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
-            <div className="flex items-center gap-2 px-3 pt-3">
+          <div className="relative">
+            {/* Phones: chunky blocks peeking out from behind the card. */}
+            <span className="lg:hidden quiz-float absolute -right-2 top-8 w-14 h-14 rounded-2xl bg-orange shadow-md" style={{ "--r0": "15deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
+            <span className="lg:hidden quiz-float absolute -left-3 top-[42%] w-12 h-12 rounded-xl bg-yellow shadow-md" style={{ "--r0": "-12deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
+            <span className="lg:hidden quiz-float absolute -right-2 bottom-3 w-12 h-12 rounded-xl bg-blue-light shadow-md" style={{ "--r0": "20deg", "--dur": "9s" } as CSSProperties} aria-hidden="true" />
+          <div ref={cardRef} className="relative scroll-mt-[56px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
+            {/* Phones: the photo is the top of the card on the first question and folds away after that. */}
+            <div
+              className={`lg:hidden relative overflow-hidden transition-[max-height,opacity] duration-500 ease-out ${showPhoto ? "max-h-[300px] opacity-100" : "max-h-0 opacity-0"}`}
+              aria-hidden={!showPhoto}
+            >
+              <div className="relative h-[112px] sm:h-[230px] md:h-[290px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/hero-blocks-800.webp"
+                  alt="A therapist and a child building a tower of blocks together"
+                  className="absolute inset-0 w-full h-full object-cover object-[50%_15%] sm:object-[50%_22%]"
+                  fetchPriority="high"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[78%] to-white" />
+              </div>
+            </div>
+            <div className={`flex items-center gap-2 px-3 ${showPhoto ? "pt-0.5 lg:pt-3" : "pt-3"}`}>
               {canBack ? (
                 <button type="button" onClick={back} aria-label="Back" className="w-9 h-9 rounded-full text-blue hover:bg-blue-lightest flex items-center justify-center">
                   <Arrow className="w-4 h-4 rotate-180" />
                 </button>
               ) : (
-                <span className="w-9 h-9" />
+                <span className="w-9 h-6 lg:h-9" />
               )}
               <div className="flex-1 flex items-center justify-center gap-1.5" role="img" aria-label={`Step ${Math.min(view.step + 1, 4)} of 4`}>
                 {blockColors.map((c, i) => (
@@ -785,6 +804,7 @@ export default function GuidedHero({
             <div key={move.n} className={`${move.n === 0 ? "" : move.dir > 0 ? "quiz-in-right" : "quiz-in-left"} p-4 pt-2.5 sm:p-6 sm:pt-3`}>
               {panel}
             </div>
+          </div>
           </div>
         </div>
       </div>

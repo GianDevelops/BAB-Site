@@ -9,5 +9,16 @@ export const metadata: Metadata = {
 // Test version of the main Miami ad page: same page, with the tap-through guide in place of the
 // "hardest part of your day" section. Its own page key so leads and events can be told apart.
 export default function Page() {
-  return <LandingPage content={{ ...generalEn, pageKey: "lp_guide", guide: true }} />;
+  return (
+    <LandingPage
+      content={{
+        ...generalEn,
+        pageKey: "lp_guide",
+        guide: true,
+        // Says what we do first; the quiz right under it carries the feeling.
+        hero: { ...generalEn.hero, h1Before: "ABA Therapy ", h1Highlight: "at Home, at School or in\u00a0Our\u00a0Clinic", h1After: "" },
+        topLine: "Helping your child communicate, connect and grow.",
+      }}
+    />
+  );
 }
