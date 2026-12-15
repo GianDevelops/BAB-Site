@@ -370,6 +370,15 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
   70% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
 }
+/* The photo at the top of the quiz-first page: no hard edges, so it sits in the page instead of on it. */
+.hero-melt {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 92%);
+}
+.hero-soft {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+}
 .quiz-in-right { animation: quiz-in-right 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 .quiz-in-left { animation: quiz-in-left 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 .quiz-float { animation: quiz-float var(--dur, 8s) ease-in-out infinite; }

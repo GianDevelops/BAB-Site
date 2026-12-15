@@ -679,8 +679,6 @@ export default function LandingPage({
           address={address}
           homeHref={homeHref}
           google={t.google}
-          quote={pullQuote[content.lang]}
-          quoteBy={t.quoteBy}
           status={status}
           onSubmit={handleSubmit}
         />

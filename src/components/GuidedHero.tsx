@@ -266,8 +266,6 @@ export default function GuidedHero({
   address,
   homeHref,
   google,
-  quote,
-  quoteBy,
   status,
   onSubmit,
 }: {
@@ -278,8 +276,6 @@ export default function GuidedHero({
   address: string;
   homeHref: string;
   google: string;
-  quote: string;
-  quoteBy: string;
   status: "idle" | "sending" | "success" | "error";
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
 }) {
@@ -378,9 +374,12 @@ export default function GuidedHero({
   if (view.step === 0 && view.mode === "pick") {
     panel = (
       <div>
-        <p className={`${eyebrow} mb-1.5`}>1-minute guide. Just tap.</p>
-        <h2 className={`${question} mb-3.5`}>{concerns.title}</h2>
-        <div className="grid grid-cols-2 gap-2.5">
+        <p className={`${eyebrow} mb-1.5 flex items-center gap-2`}>
+          {explored.length === 0 && <span className="quiz-pulse w-2 h-2 rounded-full bg-orange" aria-hidden="true" />}
+          1-minute guide. Tap one.
+        </p>
+        <h2 className={`${question} mb-3`}>{concerns.title}</h2>
+        <div className="grid grid-cols-2 gap-2">
           {concerns.items.map((c, i) => {
             const seen = explored.includes(i);
             return (
@@ -389,10 +388,10 @@ export default function GuidedHero({
                 type="button"
                 onClick={() => openWorry(i)}
                 aria-label={clean(c.worry)}
-                className={`guide-drop ${tile} flex items-center gap-2.5 p-2.5 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
+                className={`guide-drop ${tile} flex items-center gap-2.5 p-2 ${seen ? "!border-blue !bg-blue-lightest" : ""}`}
                 style={delay(0.08 + i * 0.07)}
               >
-                <span className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`}>
+                <span className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`}>
                   <WorryIcon index={i} />
                 </span>
                 <span className="text-[14px] font-bold text-dark leading-tight">{worryShort[i]}</span>
@@ -405,15 +404,10 @@ export default function GuidedHero({
             );
           })}
         </div>
-        {explored.length > 0 ? (
+        {explored.length > 0 && (
           <button type="button" onClick={next} className={`guide-in ${nextBtn} mt-4`}>
             Next <Arrow />
           </button>
-        ) : (
-          <p className="flex items-center justify-center gap-2 text-xs text-gray mt-3.5">
-            <span className="quiz-pulse w-2 h-2 rounded-full bg-orange" aria-hidden="true" />
-            Tap the one that sounds most like your day
-          </p>
         )}
       </div>
     );
@@ -699,46 +693,76 @@ export default function GuidedHero({
   const filled = view.mode === "result" ? 4 : view.step + (view.mode === "answer" ? 1 : 0);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream pt-4 pb-10 lg:py-14" data-track-section="Guided top">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream pb-10 lg:py-12" data-track-section="Guided top">
+      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         {floaters.map((f) => (
           <span key={f.cls} className={`quiz-float absolute rounded-2xl ${f.cls}`} style={{ "--r0": `${f.r}deg`, "--dur": `${f.dur}s` } as CSSProperties} />
         ))}
       </div>
 
+      {/* Phones: the photo runs edge to edge under the call bar and melts into the page. The headline sits on the fade. */}
+      <div className="lg:hidden relative">
+        <div className="relative h-[178px] sm:h-[300px] md:h-[380px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-blocks-800.webp"
+            alt="A therapist and a child building a tower of blocks together"
+            className="hero-melt absolute inset-0 w-full h-full object-cover object-[50%_28%]"
+            fetchPriority="high"
+          />
+          <a href={homeHref} aria-label="Visit our full website" className="absolute top-2 right-3 bg-white/90 rounded-full px-3 py-1.5 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-6" />
+          </a>
+          {/* A few loose blocks, as if they rolled off the table. */}
+          <span className="quiz-float absolute left-3 bottom-9 w-6 h-6 rounded-lg bg-yellow shadow-sm" style={{ "--r0": "-14deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
+          <span className="quiz-float absolute right-5 bottom-14 w-5 h-5 rounded-md bg-orange shadow-sm" style={{ "--r0": "18deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
+          <span className="quiz-float absolute right-14 bottom-5 w-4 h-4 rounded-md bg-blue shadow-sm" style={{ "--r0": "-24deg", "--dur": "6.500s" } as CSSProperties} aria-hidden="true" />
+        </div>
+        <h1 className="relative -mt-9 px-4 sm:px-6 mb-3 text-[23px] sm:text-3xl font-bold text-dark leading-[1.15] text-balance [text-shadow:0_1px_14px_rgba(255,253,247,0.95)]">
+          {content.hero.h1Before}
+          <span className="text-blue">{content.hero.h1Highlight}</span>
+          {content.hero.h1After}
+        </h1>
+      </div>
+
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-[5fr_6fr] gap-4 lg:gap-12 lg:items-center">
-          <div>
-            <a href={homeHref} aria-label="Visit our full website" className="inline-block mb-2.5 lg:mb-6">
+          {/* Computers: words on top, then the photo with soft edges so it sits in the page instead of on it. */}
+          <div className="hidden lg:block">
+            <a href={homeHref} aria-label="Visit our full website" className="inline-block mb-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-10 lg:h-20" />
+              <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
             </a>
-            <div className="hidden lg:flex">
-              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="flex">
+              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-3">
                 <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
                 {content.hero.badge}
               </div>
             </div>
-            <h1 className="text-[23px] sm:text-3xl lg:text-[2.6rem] font-bold text-dark leading-[1.15] text-balance">
+            <p className="text-[2.6rem] font-display font-bold text-dark leading-[1.12] text-balance" role="heading" aria-level={1}>
               {content.hero.h1Before}
               <span className="text-blue">{content.hero.h1Highlight}</span>
               {content.hero.h1After}
-            </h1>
-
-            {/* Computers have room for a little more beside the card. */}
-            <div className="hidden lg:block">
-              <p className="text-gray text-lg leading-relaxed mt-4 mb-6 text-pretty">
-                One-on-one ABA therapy at home, at school or in our clinic. No wait list.
-              </p>
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
               <a href={PHONE_HREF} className="btn-primary justify-center">Call Now: {PHONE}</a>
-              <div className="flex items-center gap-2 mt-6">
+              <div className="flex items-center gap-2">
                 <Stars />
                 <span className="text-sm text-gray font-medium">{google}</span>
               </div>
-              <figure className="mt-4 border-l-4 border-orange pl-4">
-                <blockquote className="text-dark font-semibold leading-snug">&ldquo;{quote}&rdquo;</blockquote>
-                <figcaption className="text-xs text-gray mt-1.5">{quoteBy}</figcaption>
-              </figure>
+            </div>
+            <div className="relative mt-3 -mx-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/hero-blocks-1200.webp"
+                alt="A therapist and a child building a tower of blocks together"
+                className="hero-soft w-full aspect-[3/2] object-cover"
+              />
+              <span className="quiz-float absolute left-[6%] top-[16%] w-9 h-9 rounded-xl bg-yellow shadow-md" style={{ "--r0": "-14deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
+              <span className="quiz-float absolute right-[5%] top-[26%] w-7 h-7 rounded-lg bg-orange shadow-md" style={{ "--r0": "18deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
+              <span className="quiz-float absolute right-[14%] bottom-[9%] w-10 h-10 rounded-xl bg-blue shadow-md" style={{ "--r0": "-22deg", "--dur": "9s" } as CSSProperties} aria-hidden="true" />
+              <span className="quiz-float absolute left-[12%] bottom-[12%] w-6 h-6 rounded-lg bg-blue-light shadow-md" style={{ "--r0": "26deg", "--dur": "6.500s" } as CSSProperties} aria-hidden="true" />
             </div>
           </div>
 
