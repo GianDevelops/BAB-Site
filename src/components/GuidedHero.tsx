@@ -21,56 +21,47 @@ const OTHER = "Other plan";
 const NOT_SURE = "Not sure";
 const SELF_PAY = "No insurance / self-pay";
 
+// One short line per age, so the step fits a phone screen. The team card under it says the rest.
 const ages = [
-  {
-    label: "Under 3",
-    answer:
-      "Yes, we work with children as young as 18 months. A Board Certified Behavior Analyst gets to know your child and builds a plan around their strengths, needs and goals.",
-  },
-  {
-    label: "3 to 5",
-    answer:
-      "A Board Certified Behavior Analyst gets to know your child and builds a plan around their strengths, needs and goals, with parent support along the way.",
-  },
-  {
-    label: "6 to 12",
-    answer:
-      "We work with school-age children at home, at school and in our clinic. When it helps, we work alongside your child’s teachers so the same plan follows them into the classroom.",
-  },
-  {
-    label: "13 to 18",
-    answer:
-      "Yes, we work with teens up to 18. The plan is built around your teen’s strengths, needs and goals, and what matters most to your family right now.",
-  },
+  { label: "Under 3", answer: "Yes, we work with children as young as 18 months." },
+  { label: "3 to 5", answer: "Yes. A BCBA builds a plan around your child\u2019s strengths, needs and goals." },
+  { label: "6 to 12", answer: "Yes. We work with school-age children at home, at school and in our clinic." },
+  { label: "13 to 18", answer: "Yes, we work with teens up to 18." },
 ];
 
 /** Short tile labels for the six worries, same order as the page's concerns list. */
 const worryShort = ["Just diagnosed", "No words yet", "Tantrums", "Daily routines", "Other kids", "School calls"];
 
 /**
- * A short, plain "what may be going on" note for each worry.
- * DRAFT wording: the BCBAs are to verify it before this goes live.
+ * The three short lines shown for each worry, same order as the concerns list. One sentence each,
+ * so the whole answer fits a phone screen without scrolling.
+ * DRAFT wording: the BCBAs are to verify all of it before this goes live.
  */
 const worryWhy = [
-  "The first weeks after a diagnosis bring a lot of new words and a lot of waiting. You do not need to have it all figured out before you call.",
-  "Children often communicate long before they talk: pulling your hand, pointing, making sounds. Those are the starting points we build on.",
-  "A tantrum is often a child’s way of saying something they cannot say yet: I want that, I need a break, this is too much.",
-  "Getting dressed or sitting down for a meal is really many small steps in a row. When one step is hard, the whole routine can fall apart.",
-  "Playing with other children takes skills most of us never think about: joining in, waiting, taking turns, and coping when the game changes.",
-  "School asks a lot at once: sitting, listening, switching activities and being around many children. There is usually a reason behind what the school is seeing.",
+  "You do not need to have it all figured out before you call.",
+  "Children often communicate before they talk, by pointing, pulling your hand or making sounds.",
+  "A tantrum is often a child\u2019s way of saying something they cannot say yet.",
+  "Getting dressed or eating a meal is really many small steps in a row.",
+  "Playing with other children takes skills like joining in, waiting and taking turns.",
+  "There is usually a reason behind what the school is seeing.",
 ];
 
-/**
- * One small thing a parent can try at home for each worry.
- * DRAFT wording: the BCBAs are to verify every tip before this goes live.
- */
+const worryHelp = [
+  "We walk you through each step, from checking your insurance to the first session.",
+  "We build communication step by step, starting with sounds, signs, pictures or first words.",
+  "We find what is behind it and teach your child a better way to ask.",
+  "We practice daily routines in small steps your child can master.",
+  "Our social skills groups give children a fun, guided place to practice.",
+  "We work with your child\u2019s teachers so the same plan follows them into class.",
+];
+
 const worryTry = [
-  "Start a note on your phone. Write down what your child enjoys, what is hard, and questions as they come up. It makes the first call much easier.",
-  "Name what your child is reaching for in one word, like “juice” or “ball,” as you hand it over. Short, clear words, many times a day.",
-  "When things are calm, jot down what happened right before the last few tantrums. A pattern such as hungry, tired or hearing “no” often shows up.",
-  "Pick one routine and one small step, such as pulling up socks. Do the rest yourself, let your child finish that one step, and cheer for it.",
-  "Play a quick turn-taking game together, like rolling a ball back and forth, and say “my turn” and “your turn” as you go.",
-  "Ask the teacher when the hard moments usually happen: which activity and what time of day. Details like that help everyone find the reason.",
+  "Start a phone note of what your child enjoys, what is hard, and your questions.",
+  "Name what your child reaches for in one word, like \u201Cjuice,\u201D as you hand it over.",
+  "Jot down what happened right before the last few tantrums.",
+  "Pick one small step, like pulling up socks, let your child finish it, and cheer.",
+  "Roll a ball back and forth and say \u201Cmy turn\u201D and \u201Cyour turn.\u201D",
+  "Ask the teacher which activity and time of day are hardest.",
 ];
 
 const blockColors = ["bg-blue", "bg-orange", "bg-yellow", "bg-blue-dark"];
@@ -253,9 +244,13 @@ type Picks = { age: number | null; where: number | null; ins: string | null };
 type View = { step: number; mode: "pick" | "answer" | "result"; worry?: number };
 
 /**
- * Quiz-first top of an ad page. Almost nothing to read: the headline, then a card that asks one
+ * Quiz-first top of an ad page. A blue band with the logo and headline, then a card that asks one
  * question at a time (what is hard, age, where, insurance) and answers each tap on the spot,
  * ending in a "what getting started looks like" summary with a two-field form.
+ *
+ * On phones the card takes over the screen once the first tile is tapped: it fills the space
+ * between the call bar and the bottom buttons, every step is sized to fit without scrolling, and
+ * the button to continue stays pinned to the bottom of the card.
  * Nothing is required: the call bar stays on top and the rest of the page is below.
  */
 export default function GuidedHero({
@@ -263,7 +258,6 @@ export default function GuidedHero({
   settings,
   founders,
   hours,
-  address,
   homeHref,
   google,
   status,
@@ -273,7 +267,6 @@ export default function GuidedHero({
   settings: { title: string; desc: string }[];
   founders: { name: string }[];
   hours: string;
-  address: string;
   homeHref: string;
   google: string;
   status: "idle" | "sending" | "success" | "error";
@@ -288,6 +281,8 @@ export default function GuidedHero({
   const [explored, setExplored] = useState<number[]>([]);
   const [picks, setPicks] = useState<Picks>({ age: null, where: null, ins: null });
   const cardRef = useRef<HTMLDivElement>(null);
+  // Once the first tile is tapped the quiz is "on": on phones the card fills the screen from here.
+  const started = move.n > 0;
 
   const whereOptions = [...settings.map((s) => s.title), "Not sure yet"];
   const whereAnswer = (i: number) =>
@@ -298,16 +293,24 @@ export default function GuidedHero({
     setMove((m) => ({ dir, n: m.n + 1 }));
   };
 
-  // Keep the card in view as it changes size from one panel to the next.
+  // Phones: bring the card right under the call bar on every step so the whole step is on screen.
+  // Computers: only if the card has drifted out of view.
   useEffect(() => {
     if (move.n === 0) return;
     const el = cardRef.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top;
-    if (top < 48 || top > window.innerHeight * 0.45) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    }
+    const phone = !window.matchMedia("(min-width: 1024px)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const align = () => {
+      const top = el.getBoundingClientRect().top;
+      if (phone ? Math.abs(top - 52) > 4 : top < 48 || top > window.innerHeight * 0.45) {
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    };
+    align();
+    // Check once more after the step has settled, in case the page moved in the meantime.
+    const again = window.setTimeout(align, 450);
+    return () => window.clearTimeout(again);
   }, [move.n]);
 
   useEffect(() => {
@@ -355,21 +358,24 @@ export default function GuidedHero({
   const tile =
     "relative w-full rounded-2xl border border-blue-light/50 bg-white text-left shadow-sm transition active:scale-[0.97] hover:border-blue hover:bg-blue-lightest hover:-translate-y-0.5";
   const nextBtn = "btn-secondary w-full justify-center !py-3.5";
+  const input = "w-full px-4 py-3 rounded-xl border border-blue-light/40 bg-white text-dark placeholder:text-gray/50 text-[15px]";
 
   const pickedChip = (label: string) => (
-    <span className="guide-pop inline-flex items-center gap-2 rounded-full bg-blue text-white text-sm font-semibold px-4 py-2">
+    <span className="guide-pop short:hidden inline-flex items-center gap-2 rounded-full bg-blue text-white text-sm font-semibold px-4 py-2">
       <Check className="w-4 h-4 shrink-0" />
       {label}
     </span>
   );
 
   const answerCard = (text: ReactNode) => (
-    <div className="guide-in bg-cream rounded-2xl p-4 border-l-4 border-orange" style={delay(0.15)}>
-      <p className="text-dark leading-relaxed">{text}</p>
+    <div className="guide-in bg-cream rounded-2xl px-4 py-3 border-l-4 border-orange" style={delay(0.15)}>
+      <p className="text-dark text-[15px] leading-snug">{text}</p>
     </div>
   );
 
+  // Each step is a body that fits one phone screen, plus (when there is one) the button that moves on.
   let panel: ReactNode = null;
+  let footer: ReactNode = null;
 
   if (view.step === 0 && view.mode === "pick") {
     panel = (
@@ -404,52 +410,55 @@ export default function GuidedHero({
             );
           })}
         </div>
-        {explored.length > 0 && (
-          <button type="button" onClick={next} className={`guide-in ${nextBtn} mt-4`}>
-            Next <Arrow />
-          </button>
-        )}
       </div>
     );
+    if (explored.length > 0)
+      footer = (
+        <button type="button" onClick={next} className={nextBtn}>
+          Next <Arrow />
+        </button>
+      );
   } else if (view.step === 0 && view.mode === "answer" && view.worry !== undefined) {
     const i = view.worry;
     panel = (
-      <div className="space-y-3.5">
-        <div className={`rounded-2xl px-4 py-3 flex items-center gap-3 ${blockColors[i % 4]} ${blockText[i % 4]}`}>
+      <div className="space-y-3 short:space-y-2">
+        <div className={`short:hidden rounded-2xl px-3.5 py-2.5 flex items-center gap-3 ${blockColors[i % 4]} ${blockText[i % 4]}`}>
           <span className="guide-pop shrink-0">
-            <WorryIcon index={i} className="w-9 h-9" />
+            <WorryIcon index={i} className="w-8 h-8" />
           </span>
-          <p className="font-bold leading-snug">{concerns.items[i].worry}</p>
+          <p className="font-bold text-[15px] leading-snug">{concerns.items[i].worry}</p>
         </div>
         <div className="guide-in" style={delay(0.15)}>
-          <p className={`${eyebrow} mb-1`}>What may be going on</p>
-          <p className="text-dark leading-relaxed">{worryWhy[i] ?? ""}</p>
+          <p className={`${eyebrow} mb-0.5`}>What may be going on</p>
+          <p className="text-dark text-[15px] leading-snug">{worryWhy[i] ?? ""}</p>
         </div>
-        <div className="guide-in" style={delay(0.45)}>
-          <p className={`${eyebrow} mb-1`}>How we help</p>
-          <p className="text-dark leading-relaxed">{concerns.items[i].help}</p>
+        <div className="guide-in" style={delay(0.4)}>
+          <p className={`${eyebrow} mb-0.5`}>How we help</p>
+          <p className="text-dark text-[15px] leading-snug">{worryHelp[i] ?? concerns.items[i].help}</p>
         </div>
         {worryTry[i] && (
-          <div className="guide-in flex gap-3 items-start bg-yellow-light rounded-2xl p-4" style={delay(0.75)}>
-            <span className="guide-bob w-9 h-9 shrink-0 rounded-xl bg-yellow text-dark flex items-center justify-center" aria-hidden="true">
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+          <div className="guide-in flex gap-3 items-start bg-yellow-light rounded-2xl px-3.5 py-3" style={delay(0.65)}>
+            <span className="guide-bob w-8 h-8 shrink-0 rounded-xl bg-yellow text-dark flex items-center justify-center" aria-hidden="true">
+              <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.600.500 1 1.200 1 2V16h5v-.100c0-.800.400-1.500 1-2A6 6 0 0012 3z" />
               </svg>
             </span>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-dark mb-1">Something to try at home today</p>
-              <p className="text-dark text-[15px] leading-relaxed">{worryTry[i]}</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-dark mb-0.5">Try at home today</p>
+              <p className="text-dark text-[15px] leading-snug">{worryTry[i]}</p>
             </div>
           </div>
         )}
-        <div className="guide-in grid grid-cols-2 gap-2.5 pt-1" style={delay(0.95)}>
-          <button type="button" onClick={back} className="btn-outline justify-center !px-3 !py-3 text-sm">
-            See another
-          </button>
-          <button type="button" onClick={next} className="btn-secondary justify-center !px-3 !py-3.5">
-            Next <Arrow />
-          </button>
-        </div>
+      </div>
+    );
+    footer = (
+      <div className="grid grid-cols-2 gap-2.5">
+        <button type="button" onClick={back} className="btn-outline justify-center !px-3 !py-3 text-sm">
+          See another
+        </button>
+        <button type="button" onClick={next} className="btn-secondary justify-center !px-3 !py-3.5">
+          Next <Arrow />
+        </button>
       </div>
     );
   } else if (view.step === 1 && view.mode === "pick") {
@@ -474,40 +483,42 @@ export default function GuidedHero({
     );
   } else if (view.step === 1 && picks.age !== null) {
     panel = (
-      <div className="space-y-3.5">
+      <div className="space-y-3">
         {pickedChip(ages[picks.age].label)}
         {answerCard(ages[picks.age].answer)}
-        <div className="guide-in rounded-2xl border border-blue-light/40 p-4" style={delay(0.45)}>
-          <p className={`${eyebrow} mb-2.5`}>Your child&rsquo;s team</p>
-          <ul className="space-y-2.5">
+        <div className="guide-in rounded-2xl border border-blue-light/40 px-4 py-3" style={delay(0.4)}>
+          <p className={`${eyebrow} mb-2`}>Your child&rsquo;s team</p>
+          <ul className="space-y-2">
             <li className="flex gap-3 items-start">
-              <span className="guide-drop w-3.5 h-3.5 mt-1 rounded-[4px] bg-blue shrink-0" style={delay(0.6)} aria-hidden="true" />
+              <span className="guide-drop w-3.5 h-3.5 mt-1 rounded-[4px] bg-blue shrink-0" style={delay(0.55)} aria-hidden="true" />
               <p className="text-sm text-gray leading-snug">
-                <span className="font-bold text-dark">A Board Certified Behavior Analyst (BCBA)</span> gets to know your child, builds the plan and oversees it.
+                <span className="font-bold text-dark">A BCBA</span> gets to know your child, builds the plan and oversees it.
               </p>
             </li>
             <li className="flex gap-3 items-start">
-              <span className="guide-drop w-3.5 h-3.5 mt-1 rounded-[4px] bg-orange shrink-0" style={delay(0.75)} aria-hidden="true" />
+              <span className="guide-drop w-3.5 h-3.5 mt-1 rounded-[4px] bg-orange shrink-0" style={delay(0.7)} aria-hidden="true" />
               <p className="text-sm text-gray leading-snug">
                 <span className="font-bold text-dark">A therapist, one-on-one,</span> works with your child in every session.
               </p>
             </li>
           </ul>
-          <p className="text-dark text-sm font-semibold mt-2.5">We match both to your child when you start.</p>
-          <div className="flex items-center gap-3 mt-3 pt-3 border-t border-blue-light/30">
+          <p className="text-dark text-sm font-semibold mt-2">We match both to your child when you start.</p>
+          <div className="short:hidden flex items-center gap-3 mt-2.5 pt-2.5 border-t border-blue-light/30">
             <div className="flex -space-x-2 shrink-0">
               {founders.map((f, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={f.name} src={i === 0 ? "/images/kristel-arauz.jpg" : "/images/ana-jacome.jpg"} alt="" className="w-9 h-9 rounded-full object-cover ring-2 ring-white" loading="lazy" />
+                <img key={f.name} src={i === 0 ? "/images/kristel-arauz.jpg" : "/images/ana-jacome.jpg"} alt="" className="w-8 h-8 rounded-full object-cover ring-2 ring-white" loading="lazy" />
               ))}
             </div>
             <p className="text-xs text-gray leading-snug">Founded and led by Kristel Arauz, BCBA, and Ana Jacome</p>
           </div>
         </div>
-        <button type="button" onClick={next} className={`guide-in ${nextBtn}`} style={delay(0.8)}>
-          Next <Arrow />
-        </button>
       </div>
+    );
+    footer = (
+      <button type="button" onClick={next} className={nextBtn}>
+        Next <Arrow />
+      </button>
     );
   } else if (view.step === 2 && view.mode === "pick") {
     panel = (
@@ -528,58 +539,52 @@ export default function GuidedHero({
     );
   } else if (view.step === 2 && picks.where !== null) {
     panel = (
-      <div className="space-y-3.5">
+      <div className="space-y-3">
         {pickedChip(whereOptions[picks.where])}
         {answerCard(whereAnswer(picks.where))}
-        <div className="guide-in" style={delay(0.45)}>
-          <p className={`${eyebrow} mb-2`}>A look inside</p>
-          {content.heroVideo ? (
-            <div className="relative aspect-[16/11] rounded-2xl overflow-hidden shadow-md ring-4 ring-white">
+        {content.heroVideo ? (
+          <div className="guide-in" style={delay(0.4)}>
+            <p className={`${eyebrow} mb-1.5`}>A look inside</p>
+            <div className="relative aspect-[16/9] short:aspect-[5/2] rounded-2xl overflow-hidden shadow-md">
               <video className="absolute inset-0 w-full h-full object-cover" src={content.heroVideo.src} poster={content.heroVideo.poster} muted loop playsInline autoPlay aria-hidden="true" />
             </div>
-          ) : null}
-          <div className="grid grid-cols-3 gap-2 mt-2">
-            {["/images/bab-lobby-web.jpg", "/images/bab-front-desk-web.jpg", "/images/therapy-room-web.jpg"].map((src, i) => (
-              <div key={src} className="guide-drop aspect-[4/3] rounded-xl overflow-hidden shadow-sm" style={delay(0.6 + i * 0.12)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
-              </div>
-            ))}
+            <p className="short:hidden text-xs text-gray mt-1.5">A social skills group in session</p>
           </div>
-          <p className="text-xs text-gray mt-2">A social skills group in session, and our clinic at {address}.</p>
-        </div>
-        <button type="button" onClick={next} className={`guide-in ${nextBtn}`} style={delay(0.9)}>
-          Next <Arrow />
-        </button>
+        ) : null}
       </div>
+    );
+    footer = (
+      <button type="button" onClick={next} className={nextBtn}>
+        Next <Arrow />
+      </button>
     );
   } else if (view.step === 3 && view.mode === "pick") {
     panel = (
       <div>
-        <p className={`${eyebrow} mb-1.5`}>Last one</p>
-        <h2 className={`${question} mb-3.5`}>What insurance does your child have?</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5">
+        <p className={`${eyebrow} mb-1.5 short:hidden`}>Last one</p>
+        <h2 className={`${question} mb-3 short:text-lg short:mb-2`}>What insurance does your child have?</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2">
           {plans.map((p, i) => (
             <button
               key={p.name}
               type="button"
               onClick={() => pick("ins", p.name, 3)}
               aria-label={p.name}
-              className={`guide-drop ${tile} flex items-center justify-center h-[58px] px-2`}
+              className={`guide-drop ${tile} flex items-center justify-center h-[50px] short:h-[40px] px-2`}
               style={delay(0.06 + i * 0.05)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.logo} alt="" className="h-7 w-auto object-contain max-w-[104px]" />
+              <img src={p.logo} alt="" className="h-6 w-auto object-contain max-w-[104px]" />
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2 mt-3">
+        <div className="flex flex-wrap gap-1.5 mt-2.5">
           {[...morePlans, OTHER, NOT_SURE, SELF_PAY].map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => pick("ins", p, 3)}
-              className="rounded-full border border-blue-light/60 bg-white px-3.5 py-2 text-[13px] font-semibold text-dark hover:border-blue hover:bg-blue-lightest"
+              className="rounded-full border border-blue-light/60 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-dark hover:border-blue hover:bg-blue-lightest"
             >
               {p}
             </button>
@@ -590,20 +595,20 @@ export default function GuidedHero({
   } else if (view.step === 3 && picks.ins !== null) {
     const a = insuranceAnswer(picks.ins);
     panel = (
-      <div className="space-y-3.5">
-        <div className="flex flex-col items-center text-center pt-1">
-          <svg className="w-16 h-16 text-blue" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <div className="space-y-3.5 short:space-y-2">
+        <div className="flex flex-col items-center text-center pt-1 short:pt-0">
+          <svg className="w-16 h-16 short:w-11 short:h-11 text-blue" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle className="quiz-draw" style={{ "--len": 126 } as CSSProperties} cx="24" cy="24" r="20" />
             <path className="quiz-draw" style={{ "--len": 30, animationDelay: "0.55s" } as CSSProperties} d="M14.500 24.500l6.500 6.500 12.500-13.500" />
           </svg>
           <p className="guide-in font-display text-2xl font-bold text-dark leading-tight mt-2 text-balance" style={delay(0.5)}>
             {a.head}
           </p>
-          <p className="guide-in text-gray leading-relaxed mt-1.5" style={delay(0.7)}>
+          <p className="guide-in text-gray text-[15px] leading-snug mt-1.5" style={delay(0.7)}>
             {a.body}
           </p>
         </div>
-        <ul className="rounded-2xl bg-cream p-4 space-y-2 text-sm text-dark font-semibold">
+        <ul className="rounded-2xl bg-cream px-4 py-3 space-y-1.5 text-sm text-dark font-semibold">
           {["No wait list", "Bilingual team, English and Spanish", `A real person answers the phone, ${hours}`].map((line, i) => (
             <li key={line} className="guide-in flex gap-2" style={delay(0.9 + i * 0.15)}>
               <Check />
@@ -611,15 +616,17 @@ export default function GuidedHero({
             </li>
           ))}
         </ul>
-        <button type="button" onClick={next} className={`guide-in ${nextBtn}`} style={delay(1.3)}>
-          See My Next Steps <Arrow />
-        </button>
       </div>
+    );
+    footer = (
+      <button type="button" onClick={next} className={nextBtn}>
+        See My Next Steps <Arrow />
+      </button>
     );
   } else if (view.mode === "result") {
     panel = (
       <div className="relative">
-        <div className="pointer-events-none absolute left-1/2 top-8" aria-hidden="true">
+        <div className="pointer-events-none absolute left-1/2 top-4" aria-hidden="true">
           {confetti.map((c, i) => (
             <span
               key={i}
@@ -628,29 +635,19 @@ export default function GuidedHero({
             />
           ))}
         </div>
-        <div className="text-center mb-4">
-          <div className="flex items-end justify-center gap-1.5 mb-2.5" aria-hidden="true">
-            {blockColors.map((c, i) => (
-              <span key={c} className={`guide-drop w-6 h-6 rounded-md ${c}`} style={delay(0.1 + i * 0.12)} />
-            ))}
-          </div>
-          <h2 className={question}>Here is what getting started looks like for you</h2>
-        </div>
-        <ol className="space-y-3">
+        <h2 className={`${question} text-center mb-3 short:text-lg short:mb-2`}>Here is what getting started looks like for you</h2>
+        <ol className="grid grid-cols-2 gap-2">
           {steps.map((s, i) => (
-            <li key={s.title} className="guide-in flex gap-3 items-start" style={delay(0.35 + i * 0.18)}>
-              <span className={`w-8 h-8 shrink-0 rounded-xl font-bold flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`} aria-hidden="true">
+            <li key={s.title} className="guide-in flex gap-2 items-center rounded-xl bg-cream px-2.5 py-2 short:py-1" style={delay(0.3 + i * 0.15)}>
+              <span className={`w-7 h-7 shrink-0 rounded-lg text-sm font-bold flex items-center justify-center ${blockColors[i % 4]} ${blockText[i % 4]}`} aria-hidden="true">
                 {i + 1}
               </span>
-              <div>
-                <p className="font-bold text-dark leading-snug">{i === 1 && acceptedPlan ? `We verify your ${picks.ins} benefits` : s.title}</p>
-                <p className="text-gray text-sm leading-snug">{s.desc}</p>
-              </div>
+              <span className="text-[13px] font-bold text-dark leading-tight">{i === 1 && acceptedPlan ? `We verify your ${picks.ins} benefits` : s.title}</span>
             </li>
           ))}
         </ol>
 
-        <div className="guide-in bg-cream rounded-2xl p-4 mt-5" style={delay(1.1)}>
+        <div className="guide-in mt-3.5" style={delay(0.95)}>
           {status === "success" ? (
             <div className="text-center py-4">
               <p className="text-xl font-bold text-dark mb-2">Thank You!</p>
@@ -658,18 +655,19 @@ export default function GuidedHero({
               <a href={PHONE_HREF} className="btn-primary justify-center w-full">Call Now: {PHONE}</a>
             </div>
           ) : (
-            <form name="lp-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit} className="space-y-3">
-              <p className="font-bold text-dark text-lg leading-tight">Ready to talk it through?</p>
-              <p className="text-gray text-sm">A free, friendly call with our team. No wait list.</p>
+            <form name="lp-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit} className="space-y-2">
+              <p className="short:hidden font-bold text-dark text-[17px] leading-tight">Ready to talk it through? It is a free call.</p>
               <input type="hidden" name="form-name" value="lp-lead" />
               <input type="hidden" name="page" value={`${pageKey}_result`} />
               <input type="hidden" name="childAge" value={picks.age !== null ? ages[picks.age].label : ""} />
               <input type="hidden" name="insurance" value={picks.ins ?? ""} />
               <input type="hidden" name="message" value={summary} />
               <p className="hidden"><label>Don&apos;t fill this out: <input name="bot-field" /></label></p>
-              <input name="parentName" type="text" required placeholder="Your Name *" aria-label="Your Name" className="w-full px-4 py-3.5 rounded-xl border border-blue-light/40 bg-white text-dark placeholder:text-gray/50 text-sm" />
-              <input name="phone" type="tel" required placeholder="Phone *" aria-label="Phone" className="w-full px-4 py-3.5 rounded-xl border border-blue-light/40 bg-white text-dark placeholder:text-gray/50 text-sm" />
-              <button type="submit" disabled={status === "sending"} className="btn-primary w-full justify-center text-lg !py-4 disabled:opacity-60">
+              <div className="space-y-2 short:space-y-0 short:grid short:grid-cols-2 short:gap-2">
+                <input name="parentName" type="text" required placeholder="Your Name *" aria-label="Your Name" className={input} />
+                <input name="phone" type="tel" required placeholder="Phone *" aria-label="Phone" className={input} />
+              </div>
+              <button type="submit" disabled={status === "sending"} className="btn-primary w-full justify-center text-lg !py-3.5 disabled:opacity-60">
                 {status === "sending" ? "Sending..." : "Request My Free Call"}
               </button>
               {status === "error" && (
@@ -678,8 +676,7 @@ export default function GuidedHero({
                   <a href={PHONE_HREF} className="font-bold underline">{PHONE}</a>.
                 </p>
               )}
-              <a href={PHONE_HREF} className="btn-outline w-full justify-center !px-4 whitespace-nowrap">Or Call {PHONE}</a>
-              <p className="text-center text-xs text-gray">
+              <p className="text-center text-[11px] leading-snug text-gray">
                 No obligation. Your information stays private and is only used to contact you.{" "}
                 <a href="/privacy/" className="underline">Privacy Policy</a>
               </p>
@@ -691,8 +688,8 @@ export default function GuidedHero({
   }
 
   const filled = view.mode === "result" ? 4 : view.step + (view.mode === "answer" ? 1 : 0);
-  // The photo tops the card only while the first question is showing.
-  const showPhoto = view.step === 0 && view.mode === "pick";
+  // The photo tops the card until the first tile is tapped.
+  const showPhoto = !started;
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream pb-10 lg:py-12" data-track-section="Guided top">
@@ -752,11 +749,7 @@ export default function GuidedHero({
             </div>
             <div className="relative mt-3 -mx-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero-blocks-1200.webp"
-                alt="A therapist and a child building a tower of blocks together"
-                className="hero-soft w-full aspect-[3/2] object-cover"
-              />
+              <img src="/images/hero-blocks-1200.webp" alt="A therapist and a child building a tower of blocks together" className="hero-soft w-full aspect-[3/2] object-cover" />
               <span className="quiz-float absolute left-[6%] top-[16%] w-9 h-9 rounded-xl bg-yellow shadow-md" style={{ "--r0": "-14deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
               <span className="quiz-float absolute right-[5%] top-[26%] w-7 h-7 rounded-lg bg-orange shadow-md" style={{ "--r0": "18deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
               <span className="quiz-float absolute right-[14%] bottom-[9%] w-10 h-10 rounded-xl bg-blue shadow-md" style={{ "--r0": "-22deg", "--dur": "9s" } as CSSProperties} aria-hidden="true" />
@@ -769,42 +762,47 @@ export default function GuidedHero({
             <span className="lg:hidden quiz-float absolute -right-2 top-8 w-14 h-14 rounded-2xl bg-orange shadow-md" style={{ "--r0": "15deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
             <span className="lg:hidden quiz-float absolute -left-3 top-[42%] w-12 h-12 rounded-xl bg-yellow shadow-md" style={{ "--r0": "-12deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
             <span className="lg:hidden quiz-float absolute -right-2 bottom-3 w-12 h-12 rounded-xl bg-blue-light shadow-md" style={{ "--r0": "20deg", "--dur": "9s" } as CSSProperties} aria-hidden="true" />
-          <div ref={cardRef} className="relative scroll-mt-[56px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden">
-            {/* Phones: the photo is the top of the card on the first question and folds away after that. */}
+
+            {/* Once started, phones give the card the whole space between the call bar (44px) and the bottom buttons. */}
             <div
-              className={`lg:hidden relative overflow-hidden transition-[max-height,opacity] duration-500 ease-out ${showPhoto ? "max-h-[300px] opacity-100" : "max-h-0 opacity-0"}`}
-              aria-hidden={!showPhoto}
+              ref={cardRef}
+              className={`relative scroll-mt-[52px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden flex flex-col ${started ? "h-[calc(100svh-132px)] md:h-[calc(100svh-64px)] lg:h-auto" : ""}`}
             >
-              <div className="relative h-[112px] sm:h-[230px] md:h-[290px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/hero-blocks-800.webp"
-                  alt="A therapist and a child building a tower of blocks together"
-                  className="absolute inset-0 w-full h-full object-cover object-[50%_15%] sm:object-[50%_22%]"
-                  fetchPriority="high"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[78%] to-white" />
-              </div>
-            </div>
-            <div className={`flex items-center gap-2 px-3 ${showPhoto ? "pt-0.5 lg:pt-3" : "pt-3"}`}>
-              {canBack ? (
-                <button type="button" onClick={back} aria-label="Back" className="w-9 h-9 rounded-full text-blue hover:bg-blue-lightest flex items-center justify-center">
-                  <Arrow className="w-4 h-4 rotate-180" />
-                </button>
-              ) : (
-                <span className="w-9 h-6 lg:h-9" />
+              {/* Phones: the photo is the top of the card until the first tile is tapped. */}
+              {showPhoto && (
+                <div className="lg:hidden relative h-[106px] short:h-[78px] sm:h-[230px] md:h-[290px] shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/hero-blocks-800.webp"
+                    alt="A therapist and a child building a tower of blocks together"
+                    className="absolute inset-0 w-full h-full object-cover object-[50%_15%] sm:object-[50%_22%]"
+                    fetchPriority="high"
+                  />
+                </div>
               )}
-              <div className="flex-1 flex items-center justify-center gap-1.5" role="img" aria-label={`Step ${Math.min(view.step + 1, 4)} of 4`}>
-                {blockColors.map((c, i) => (
-                  <span key={c} className={`h-2.5 w-9 rounded-md transition-colors duration-500 ${i < filled ? `${c} guide-drop` : "bg-blue-light/30"}`} />
-                ))}
+              <div className="shrink-0 flex items-center gap-2 px-3 pt-2.5">
+                {canBack ? (
+                  <button type="button" onClick={back} aria-label="Back" className="w-9 h-9 rounded-full text-blue hover:bg-blue-lightest flex items-center justify-center">
+                    <Arrow className="w-4 h-4 rotate-180" />
+                  </button>
+                ) : (
+                  <span className="w-9 h-6 lg:h-9" />
+                )}
+                <div className="flex-1 flex items-center justify-center gap-1.5" role="img" aria-label={`Step ${Math.min(view.step + 1, 4)} of 4`}>
+                  {blockColors.map((c, i) => (
+                    <span key={c} className={`h-2.5 w-9 rounded-md transition-colors duration-500 ${i < filled ? `${c} guide-drop` : "bg-blue-light/30"}`} />
+                  ))}
+                </div>
+                <span className="w-9 text-right text-[11px] font-bold text-gray pr-1">{view.mode === "result" ? "" : `${view.step + 1}/4`}</span>
               </div>
-              <span className="w-9 text-right text-[11px] font-bold text-gray pr-1">{view.mode === "result" ? "" : `${view.step + 1}/4`}</span>
+              {/* The step itself. It is sized to fit; on a very small phone it scrolls here and the button below stays put. */}
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col">
+                <div key={move.n} className={`${move.n === 0 ? "" : move.dir > 0 ? "quiz-in-right" : "quiz-in-left"} ${started ? "my-auto lg:my-0" : ""} px-4 pt-2 pb-2 sm:px-6`}>
+                  {panel}
+                </div>
+              </div>
+              {footer && <div className="shrink-0 px-4 pb-4 pt-1 sm:px-6">{footer}</div>}
             </div>
-            <div key={move.n} className={`${move.n === 0 ? "" : move.dir > 0 ? "quiz-in-right" : "quiz-in-left"} p-4 pt-2.5 sm:p-6 sm:pt-3`}>
-              {panel}
-            </div>
-          </div>
           </div>
         </div>
       </div>

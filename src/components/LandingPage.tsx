@@ -676,7 +676,6 @@ export default function LandingPage({
           settings={t.settings}
           founders={t.founders}
           hours={t.hours}
-          address={address}
           homeHref={homeHref}
           google={t.google}
           status={status}

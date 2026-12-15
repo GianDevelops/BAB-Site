@@ -49,6 +49,9 @@
   --cream: #FFF9EE;
 }
 
+/* "short:" applies on screens that are not tall (small phones), so quiz steps can shed extras and still fit. */
+@custom-variant short (@media (max-height: 600px));
+
 @theme inline {
   --color-blue: var(--blue);
   --color-blue-dark: var(--blue-dark);
@@ -371,10 +374,6 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
   100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
 }
 /* The photo at the top of the quiz-first page: no hard edges, so it sits in the page instead of on it. */
-.hero-melt {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 92%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 92%);
-}
 .hero-soft {
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
