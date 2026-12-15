@@ -324,7 +324,7 @@ export default function GuidedHero({
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const align = () => {
       const top = el.getBoundingClientRect().top;
-      if (phone ? Math.abs(top - 52) > 4 : top < 48 || top > window.innerHeight * 0.45) {
+      if (phone ? Math.abs(top - 44) > 4 : top < 48 || top > window.innerHeight * 0.45) {
         el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       }
     };
@@ -728,7 +728,7 @@ export default function GuidedHero({
   const showPhoto = !started;
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream flex flex-col min-h-[calc(100svh-44px)] pb-[77px] md:pb-10 lg:block lg:min-h-0 lg:py-12" data-track-section="Guided top">
+    <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-blue-lightest to-cream flex flex-col min-h-[calc(100svh-36px)] pb-[77px] md:pb-10 lg:block lg:min-h-0 lg:py-12" data-track-section="Guided top">
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         {floaters.map((f) => (
           <span key={f.cls} className={`quiz-float absolute rounded-2xl ${f.cls}`} style={{ "--r0": `${f.r}deg`, "--dur": `${f.dur}s` } as CSSProperties} />
@@ -736,17 +736,17 @@ export default function GuidedHero({
       </div>
 
       {/* Phones: a blue band holds the logo and the headline, and the quiz card (with the photo as its top) overlaps it. */}
-      <div className="lg:hidden shrink-0 bg-blue rounded-b-[40px] px-5 sm:px-8 pt-3 pb-[76px]">
+      <div className="lg:hidden shrink-0 bg-blue rounded-b-[40px] px-5 sm:px-8 pt-2.5 pb-[76px]">
         <div className="flex items-center justify-between gap-3 mb-1.5">
           <a href={homeHref} aria-label="Visit our full website">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-on-blue.svg" alt="Build-A-Block Therapy" className="h-7 sm:h-9 -ml-0.5" />
+            <img src="/logo-on-blue.svg" alt="Build-A-Block Therapy" className="h-[38px] tall:h-[42px] sm:h-12 -ml-0.5" />
           </a>
           <span className="shrink-0 rounded-full bg-yellow text-dark text-[11px] font-extrabold uppercase tracking-wide px-3 py-1">No wait list</span>
         </div>
-        <h1 className="text-[23px] tall:text-[25px] sm:text-3xl font-bold text-white leading-[1.15] text-balance">
-          {content.hero.h1Before}
-          <span className="text-yellow">{content.hero.h1Highlight}</span>
+        <h1 className="font-bold text-white leading-[1.12]">
+          <span className="block text-[25px] tall:text-[27px] sm:text-4xl">{content.hero.h1Before}</span>
+          <span className="block text-yellow text-[19px] tall:text-[20px] sm:text-2xl leading-tight mt-0.5 text-balance">{content.hero.h1Highlight}</span>
           {content.hero.h1After}
         </h1>
         {content.topLine && <p className="text-white/90 text-[13px] sm:text-base font-semibold leading-snug mt-1">{content.topLine}</p>}
@@ -760,15 +760,17 @@ export default function GuidedHero({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.svg" alt="Build-A-Block Therapy" className="h-14" />
             </a>
-            <div className="flex">
-              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-3">
-                <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
-                {content.hero.badge}
+            {content.hero.badge && (
+              <div className="flex">
+                <div className="inline-flex items-center gap-2 bg-orange/10 text-orange rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-3">
+                  <span className="w-1.5 h-1.5 bg-orange rounded-full animate-pulse" />
+                  {content.hero.badge}
+                </div>
               </div>
-            </div>
+            )}
             <p className="text-[2.6rem] font-display font-bold text-dark leading-[1.12] text-balance" role="heading" aria-level={1}>
               {content.hero.h1Before}
-              <span className="text-blue">{content.hero.h1Highlight}</span>
+              <span className="block text-blue text-[2rem] leading-tight mt-1.5">{content.hero.h1Highlight}</span>
               {content.hero.h1After}
             </p>
             {content.topLine && (
@@ -802,7 +804,7 @@ export default function GuidedHero({
             {/* Once started, phones give the card the whole space between the call bar (44px) and the bottom buttons. */}
             <div
               ref={cardRef}
-              className={`relative scroll-mt-[52px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden flex flex-col ${started ? "flex-none h-[calc(100svh-132px)] md:h-[calc(100svh-64px)] lg:h-auto" : "flex-1 lg:flex-none"}`}
+              className={`relative scroll-mt-[44px] bg-white rounded-3xl shadow-xl border border-blue-light/20 overflow-hidden flex flex-col ${started ? "flex-none h-[calc(100svh-124px)] md:h-[calc(100svh-56px)] lg:h-auto" : "flex-1 lg:flex-none"}`}
             >
               {/* Phones: the photo is the top of the card until the first tile is tapped. */}
               {showPhoto && (

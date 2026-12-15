@@ -16,7 +16,7 @@ export default function Page() {
         pageKey: "lp_guide",
         guide: true,
         // Says what we do first; the quiz right under it carries the feeling.
-        hero: { ...generalEn.hero, h1Before: "ABA Therapy ", h1Highlight: "at Home, at School or in\u00a0Our\u00a0Clinic", h1After: "" },
+        hero: { ...generalEn.hero, badge: "", h1Before: "ABA Therapy in Miami", h1Highlight: "At Home, at School or in\u00a0Our\u00a0Clinic", h1After: "" },
         topLine: "Helping your child communicate, connect and grow.",
       }}
     />
