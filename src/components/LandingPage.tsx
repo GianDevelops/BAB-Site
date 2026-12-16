@@ -660,7 +660,7 @@ export default function LandingPage({
 
 
   return (
-    <div className="min-h-screen bg-warm-white pb-20 md:pb-0" lang={content.lang}>
+    <div className={`min-h-screen bg-warm-white pb-20 md:pb-0 ${content.look === "pastel" ? "look-pastel" : ""}`} lang={content.lang}>
       <MobileCtaBar lang={content.lang} pageKey={content.pageKey} formId={formId} />
       {/* Sticky top bar */}
       <div className={`${guided ? "bg-blue-dark py-2" : "bg-blue py-3"} text-white px-4 text-center text-sm font-semibold sticky top-0 z-50`}>

@@ -400,3 +400,38 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
   .quiz-draw { animation: none; stroke-dashoffset: 0; }
   .quiz-confetti { display: none; }
 }
+
+/*
+ * Color test: the pastel look for the guide test page (/lp/aba-therapy-miami-guide-pastel/).
+ * The strong brand colors become soft ones, and text that sat on them in white turns dark so it stays readable.
+ * To undo the test, delete this block and the pastel page.
+ */
+.look-pastel {
+  --blue: #AFC3EE;
+  --blue-dark: #9CB2E6;
+  --orange: #FFBE9C;
+  --orange-light: #FFD8C4;
+  --yellow: #FFE083;
+  --pastel-ink: #1F2D5C;
+  --pastel-ink-warm: #6B2C0E;
+}
+/* Colored words keep a readable tone. */
+.look-pastel .text-blue { color: #4461A6; }
+.look-pastel .text-orange { color: #B84E24; }
+.look-pastel .text-yellow { color: #EFB627; }
+/* White text on a soft color turns dark. */
+.look-pastel :is(.bg-blue, .bg-blue-dark, .from-blue)[class*="text-white"],
+.look-pastel :is(.bg-blue, .bg-blue-dark, .from-blue) [class*="text-white"],
+.look-pastel :is(.bg-blue, .bg-blue-dark, .from-blue) [class*="text-blue-light"] { color: var(--pastel-ink); }
+.look-pastel .bg-orange[class*="text-white"],
+.look-pastel .bg-orange [class*="text-white"] { color: var(--pastel-ink-warm); }
+.look-pastel .bg-blue .text-yellow { color: #354D85; }
+/* The band behind the headline is the lightest blue, so the logo and headline stand out on it. */
+.look-pastel [class*="rounded-b-[40px]"].bg-blue { background-color: #C8D7F6; }
+/* Buttons. */
+.look-pastel .btn-primary { color: var(--pastel-ink-warm); }
+.look-pastel .btn-primary:hover { background: #FFAE85; box-shadow: 0 8px 24px rgba(255, 190, 156, 0.45); }
+.look-pastel .btn-secondary { color: var(--pastel-ink); }
+.look-pastel .btn-secondary:hover { box-shadow: 0 8px 24px rgba(175, 195, 238, 0.5); }
+.look-pastel .btn-outline { color: #3E58A0; }
+.look-pastel .btn-outline:hover { color: var(--pastel-ink); }

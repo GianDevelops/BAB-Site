@@ -919,7 +919,7 @@ export default function GuidedHero({
         <div className="flex items-center justify-between gap-3 mb-1.5">
           <a href={homeHref} aria-label="Visit our full website">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-on-blue.svg" alt="Build-A-Block Therapy" className="h-[38px] tall:h-[42px] sm:h-12 -ml-0.5" />
+            <img src={content.look === "pastel" ? "/logo.svg" : "/logo-on-blue.svg"} alt="Build-A-Block Therapy" className="h-[38px] tall:h-[42px] sm:h-12 -ml-0.5" />
           </a>
           <span className="shrink-0 rounded-full bg-yellow text-dark text-[11px] font-extrabold uppercase tracking-wide px-3 py-1">No wait list</span>
         </div>
