@@ -274,6 +274,50 @@ type View = { step: number; mode: "pick" | "answer" | "result"; worry?: number }
  * the button to continue stays pinned to the bottom of the card.
  * Nothing is required: the call bar stays on top and the rest of the page is below.
  */
+// The hero photos take turns: the therapist and child first, then the real play area, fading every few seconds.
+const heroPhotos = [
+  { name: "hero-blocks", alt: "A therapist and a child building a tower of blocks together", phonePos: "object-[50%_24%]" },
+  { name: "hero-playroom", alt: "The children's play area at our clinic", phonePos: "object-[50%_72%]" },
+];
+
+function HeroPhotos({ phone }: { phone: boolean }) {
+  const [shown, setShown] = useState(0);
+  const imgs = useRef<(HTMLImageElement | null)[]>([]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setShown((now) => {
+        const next = (now + 1) % heroPhotos.length;
+        const img = imgs.current[next];
+        // Never fade to a photo that has not finished loading.
+        return img && img.complete && img.naturalWidth > 0 ? next : now;
+      });
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <>
+      {heroPhotos.map((photo, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={photo.name}
+          ref={(el) => {
+            imgs.current[i] = el;
+          }}
+          src={`/images/${photo.name}-${phone ? 800 : 1200}.webp`}
+          alt={photo.alt}
+          aria-hidden={i !== shown}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${phone ? photo.phonePos : ""} ${i === shown ? "opacity-100" : "opacity-0"}`}
+          fetchPriority={phone && i === 0 ? "high" : "low"}
+          loading={phone && i === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ))}
+    </>
+  );
+}
+
 export default function GuidedHero({
   content,
   settings,
@@ -786,8 +830,9 @@ export default function GuidedHero({
               </div>
             </div>
             <div className="relative mt-3 -mx-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/hero-blocks-1200.webp" alt="A therapist and a child building a tower of blocks together" className="hero-soft w-full aspect-[3/2] object-cover" />
+              <div className="hero-soft relative w-full aspect-[3/2]">
+                <HeroPhotos phone={false} />
+              </div>
               <span className="quiz-float absolute left-[6%] top-[16%] w-9 h-9 rounded-xl bg-yellow shadow-md" style={{ "--r0": "-14deg", "--dur": "7s" } as CSSProperties} aria-hidden="true" />
               <span className="quiz-float absolute right-[5%] top-[26%] w-7 h-7 rounded-lg bg-orange shadow-md" style={{ "--r0": "18deg", "--dur": "8.500s" } as CSSProperties} aria-hidden="true" />
               <span className="quiz-float absolute right-[14%] bottom-[9%] w-10 h-10 rounded-xl bg-blue shadow-md" style={{ "--r0": "-22deg", "--dur": "9s" } as CSSProperties} aria-hidden="true" />
@@ -809,13 +854,7 @@ export default function GuidedHero({
               {/* Phones: the photo is the top of the card until the first tile is tapped. */}
               {showPhoto && (
                 <div className="lg:hidden relative grow basis-[96px] short:basis-[72px] sm:basis-[230px] min-h-[96px] short:min-h-[72px] max-h-[300px] sm:max-h-[440px]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/hero-blocks-800.webp"
-                    alt="A therapist and a child building a tower of blocks together"
-                    className="absolute inset-0 w-full h-full object-cover object-[50%_24%]"
-                    fetchPriority="high"
-                  />
+                  <HeroPhotos phone />
                 </div>
               )}
               <div className={`shrink-0 flex items-center gap-2 px-3 ${started ? "pt-2.5" : "pt-1 lg:pt-2.5"}`}>
