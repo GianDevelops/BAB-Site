@@ -21,12 +21,28 @@ const OTHER = "Other plan";
 const NOT_SURE = "Not sure";
 const SELF_PAY = "No insurance / self-pay";
 
-// One short line per age, so the step fits a phone screen. The team card under it says the rest.
+// One short line per age, so the step fits a phone screen. "more" is added on the tallest phones, where there is room.
 const ages = [
-  { label: "Under 3", answer: "Yes, we work with children as young as 18 months." },
-  { label: "3 to 5", answer: "Yes. A BCBA builds a plan around your child\u2019s strengths, needs and goals." },
-  { label: "6 to 12", answer: "Yes. We work with school-age children at home, at school and in our clinic." },
-  { label: "13 to 18", answer: "Yes, we work with teens up to 18." },
+  {
+    label: "Under 3",
+    answer: "Yes, we work with children as young as 18 months.",
+    more: "A Board Certified Behavior Analyst gets to know your child and builds a plan around their strengths, needs and goals.",
+  },
+  {
+    label: "3 to 5",
+    answer: "Yes. A BCBA builds a plan around your child\u2019s strengths, needs and goals.",
+    more: "You get parent support along the way.",
+  },
+  {
+    label: "6 to 12",
+    answer: "Yes. We work with school-age children at home, at school and in our clinic.",
+    more: "When it helps, we work alongside your child\u2019s teachers so the same plan follows them into the classroom.",
+  },
+  {
+    label: "13 to 18",
+    answer: "Yes, we work with teens up to 18.",
+    more: "The plan is built around your teen\u2019s strengths, needs and goals, and what matters most to your family right now.",
+  },
 ];
 
 /** Short tile labels for the six worries, same order as the page's concerns list. */
@@ -53,6 +69,29 @@ const worryHelp = [
   "We practice daily routines in small steps your child can master.",
   "Our social skills groups give children a fun, guided place to practice.",
   "We work with your child\u2019s teachers so the same plan follows them into class.",
+];
+
+/**
+ * The fuller wording for the same two lines, shown where the phone has room for it
+ * ("What may be going on" on the tallest phones, "How we help" on all but the shortest).
+ * DRAFT wording: the BCBAs are to verify it before this goes live.
+ */
+const worryWhyFull = [
+  "The first weeks after a diagnosis bring a lot of new words and a lot of waiting. You do not need to have it all figured out before you call.",
+  "Children often communicate long before they talk, by pulling your hand, pointing or making sounds. Those are the starting points we build on.",
+  "A tantrum is often a child\u2019s way of saying something they cannot say yet: I want that, I need a break, this is too much.",
+  "Getting dressed or sitting down for a meal is really many small steps in a row. When one step is hard, the whole routine can fall apart.",
+  "Playing with other children takes skills most of us never think about: joining in, waiting, taking turns, and coping when the game changes.",
+  "School asks a lot at once: sitting, listening, switching activities and being around many children. There is usually a reason behind what the school is seeing.",
+];
+
+const worryHelpFull = [
+  "We walk you through each step, from checking your insurance to your child\u2019s first session, and answer every question along the way.",
+  "We build communication one step at a time, whether that starts with sounds, signs, pictures or first words.",
+  "We look for what is behind the behavior and teach your child a better way to ask for what they need. Parent training shows you the same strategies.",
+  "We practice daily routines in small steps your child can master, in the places where they really happen.",
+  "Our social skills groups give children a fun, guided place to practice taking turns, sharing and making friends.",
+  "We work with your child\u2019s teachers so the same plan follows them into the classroom.",
 ];
 
 const worryTry = [
@@ -486,7 +525,7 @@ export default function GuidedHero({
   } else if (view.step === 0 && view.mode === "answer" && view.worry !== undefined) {
     const i = view.worry;
     panel = (
-      <div className="space-y-3 short:space-y-2 tall:space-y-4">
+      <div className="space-y-3 short:space-y-2 xtall:space-y-4">
         <div className={`short:hidden rounded-2xl px-3.5 py-2.5 flex items-center gap-3 ${blockColors[i % 4]} ${blockText[i % 4]}`}>
           <span className="guide-pop shrink-0">
             <WorryIcon index={i} className="w-8 h-8" />
@@ -495,11 +534,17 @@ export default function GuidedHero({
         </div>
         <div className="guide-in" style={delay(0.15)}>
           <p className={`${eyebrow} mb-0.5`}>What may be going on</p>
-          <p className="text-dark text-[15px] tall:text-[17px] leading-snug">{worryWhy[i] ?? ""}</p>
+          <p className="text-dark text-[15px] tall:text-[17px] leading-snug">
+            <span className="xtall:hidden">{worryWhy[i] ?? ""}</span>
+            <span className="hidden xtall:inline">{worryWhyFull[i] ?? worryWhy[i] ?? ""}</span>
+          </p>
         </div>
         <div className="guide-in" style={delay(0.4)}>
           <p className={`${eyebrow} mb-0.5`}>How we help</p>
-          <p className="text-dark text-[15px] tall:text-[17px] leading-snug">{worryHelp[i] ?? concerns.items[i].help}</p>
+          <p className="text-dark text-[15px] tall:text-[17px] leading-snug">
+            <span className="hidden short:inline">{worryHelp[i] ?? concerns.items[i].help}</span>
+            <span className="short:hidden">{worryHelpFull[i] ?? concerns.items[i].help}</span>
+          </p>
         </div>
         {worryTry[i] && (
           <div className="guide-in flex gap-3 items-start bg-yellow-light rounded-2xl px-3.5 py-3" style={delay(0.65)}>
@@ -551,10 +596,15 @@ export default function GuidedHero({
     );
   } else if (view.step === 1 && picks.age !== null) {
     panel = (
-      <div className="space-y-3">
+      <div className="space-y-2.5 tall:space-y-3">
         {pickedChip(ages[picks.age].label)}
-        {answerCard(ages[picks.age].answer)}
-        <div className="guide-in rounded-2xl border border-blue-light/40 px-4 py-3" style={delay(0.4)}>
+        {answerCard(
+          <>
+            {ages[picks.age].answer}
+            <span className="hidden xtall:inline"> {ages[picks.age].more}</span>
+          </>,
+        )}
+        <div className="guide-in rounded-2xl border border-blue-light/40 px-4 py-2.5 tall:py-3" style={delay(0.4)}>
           <p className={`${eyebrow} mb-2`}>Your child&rsquo;s team</p>
           <ul className="space-y-2">
             <li className="flex gap-3 items-start">
@@ -607,7 +657,7 @@ export default function GuidedHero({
     );
   } else if (view.step === 2 && picks.where !== null) {
     panel = (
-      <div className="space-y-3">
+      <div className="space-y-2 tall:space-y-3">
         {pickedChip(whereOptions[picks.where])}
         {answerCard(whereAnswer(picks.where))}
         {content.heroVideo ? (

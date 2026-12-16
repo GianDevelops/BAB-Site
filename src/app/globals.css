@@ -50,7 +50,7 @@
 }
 
 /* "short:" applies on screens that are not tall (small phones), so quiz steps can shed extras and still fit. */
-@custom-variant short (@media (max-height: 600px));
+@custom-variant short (@media (max-height: 640px));
 /* "tall:" applies on phones with height to spare, where the first screen can be roomier. */
 @custom-variant tall (@media (min-height: 700px));
 /* "xtall:" applies on the tallest phones, which can show a few more extras. */
