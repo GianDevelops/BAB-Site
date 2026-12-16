@@ -336,10 +336,11 @@ type View = { step: number; mode: "pick" | "answer" | "result"; worry?: number }
  * the button to continue stays pinned to the bottom of the card.
  * Nothing is required: the call bar stays on top and the rest of the page is below.
  */
-// The hero photos take turns: the therapist and child first, then the real play area, fading every few seconds.
+// The hero photos take turns: the therapist and child first, then the real play area, then the front desk, fading every few seconds.
 const heroPhotos = [
   { name: "hero-blocks", alt: "A therapist and a child building a tower of blocks together", phonePos: "object-[50%_24%]" },
   { name: "hero-playroom", alt: "The children's play area at our clinic", phonePos: "object-[50%_72%]" },
+  { name: "hero-frontdesk", alt: "The Build-A-Block logo painted on the wall by our front desk", phonePos: "object-[50%_48%]" },
 ];
 
 function HeroPhotos({ phone }: { phone: boolean }) {
