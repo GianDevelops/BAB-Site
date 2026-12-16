@@ -368,6 +368,10 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
   0% { box-shadow: 0 0 0 0 rgba(241, 102, 36, 0.55); }
   100% { box-shadow: 0 0 0 10px rgba(241, 102, 36, 0); }
 }
+@keyframes quiz-block {
+  0%, 100% { transform: translateY(0) rotate(-7deg) scale(1); }
+  50% { transform: translateY(-2px) rotate(7deg) scale(1.2); }
+}
 @keyframes quiz-draw {
   to { stroke-dashoffset: 0; }
 }
@@ -386,12 +390,13 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
 .quiz-in-left { animation: quiz-in-left 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 .quiz-float { animation: quiz-float var(--dur, 8s) ease-in-out infinite; }
 .quiz-pulse { animation: quiz-pulse 1.4s ease-out infinite; }
+.quiz-block { animation: quiz-block 1.4s ease-in-out infinite; transform-origin: 50% 80%; }
 .quiz-draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: quiz-draw 0.55s ease-out 0.15s forwards; }
 .quiz-confetti { animation: quiz-confetti 1.4s cubic-bezier(0.15, 0.7, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) {
   .guide-in, .guide-in-late, .guide-in-later, .guide-in-last, .guide-pop, .guide-drop, .guide-bob,
   .gi .gi-sway, .gi .gi-hand, .gi .gi-blink, .gi .gi-hop, .gi .gi-peek, .gi .gi-bob,
-  .quiz-in-right, .quiz-in-left, .quiz-float, .quiz-pulse, .quiz-confetti { animation: none; }
+  .quiz-in-right, .quiz-in-left, .quiz-float, .quiz-pulse, .quiz-block, .quiz-confetti { animation: none; }
   .quiz-draw { animation: none; stroke-dashoffset: 0; }
   .quiz-confetti { display: none; }
 }

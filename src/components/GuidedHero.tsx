@@ -518,7 +518,14 @@ export default function GuidedHero({
     panel = (
       <div>
         <p className={`${eyebrow} mb-1 flex items-center gap-2`}>
-          {explored.length === 0 && <span className="quiz-pulse w-2 h-2 rounded-full bg-orange" aria-hidden="true" />}
+          {explored.length === 0 && (
+            // A little toy block with two studs, like the ones in the logo. It wiggles until the first tap.
+            <svg className="quiz-block w-[17px] h-[13px] shrink-0 text-orange" viewBox="0 0 17 13" fill="currentColor" aria-hidden="true">
+              <rect x="2.5" y="0" width="4.5" height="4" rx="1" />
+              <rect x="10" y="0" width="4.5" height="4" rx="1" />
+              <rect x="0" y="3" width="17" height="10" rx="2" />
+            </svg>
+          )}
           1-minute guide. Tap one.
         </p>
         <h2 className={`${question} tall:text-[22px] mb-2`}>{concerns.title}</h2>
