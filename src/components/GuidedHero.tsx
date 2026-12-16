@@ -124,6 +124,29 @@ const stepShort = [
   "One-on-one, with parent support.",
 ];
 
+/**
+ * What each "where" answer shows under the text, same order as the settings list (home, school, clinic).
+ * The home and school pictures are illustrations, so their labels stay general.
+ * DRAFT wording: the BCBAs are to verify the short points before this goes live.
+ */
+const settingLooks = [
+  {
+    label: "Therapy at home",
+    short: "Home",
+    src: "/images/setting-home-800.webp",
+    alt: "A therapist and a child doing a puzzle together in a living room",
+    points: ["One-on-one", "Parent support", "Bilingual"],
+  },
+  {
+    label: "Therapy at school",
+    short: "School",
+    src: "/images/setting-school-800.webp",
+    alt: "A therapist sitting beside a child at a classroom desk",
+    points: ["One-on-one", "With teachers", "IEP support"],
+  },
+  { label: "A look inside", short: "Clinic", src: "/images/hero-playroom-800.webp", alt: "The children\u2019s play area at our clinic", points: [] },
+];
+
 const blockColors = ["bg-blue", "bg-orange", "bg-yellow", "bg-blue-dark"];
 const blockText = ["text-white", "text-white", "text-dark", "text-white"];
 
@@ -421,6 +444,15 @@ export default function GuidedHero({
     if (view.mode === "result") track("result_shown", pageKey);
   }, [view.mode, pageKey]);
 
+  // Fetch the setting pictures one step early, so they are ready when a parent taps a setting.
+  useEffect(() => {
+    if (view.step !== 1) return;
+    settingLooks.forEach((l) => {
+      const img = new Image();
+      img.src = l.src;
+    });
+  }, [view.step]);
+
   const openWorry = (i: number) => {
     if (!explored.includes(i)) {
       setExplored((e) => [...e, i]);
@@ -656,28 +688,73 @@ export default function GuidedHero({
       </div>
     );
   } else if (view.step === 2 && picks.where !== null) {
+    const w = picks.where;
+    const look = w < 2 ? settingLooks[w] : null;
+    let extra: ReactNode = null;
+    if (look) {
+      // Home and school: a picture of that setting, not of the clinic.
+      extra = (
+        <div className="guide-in" style={delay(0.4)}>
+          <p className={`${eyebrow} mb-1.5`}>{look.label}</p>
+          <div className="relative aspect-[16/9] short:aspect-[5/2] xtall:aspect-[3/2] rounded-2xl overflow-hidden shadow-md">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={look.src} alt={look.alt} className="absolute inset-0 w-full h-full object-cover object-[50%_35%]" />
+          </div>
+          <ul className="short:hidden flex flex-wrap gap-x-3 gap-y-1 mt-2">
+            {look.points.map((pt, i) => (
+              <li key={pt} className="guide-in flex items-center gap-1 text-xs font-bold text-dark" style={delay(0.6 + i * 0.12)}>
+                <Check className="w-3 h-3 text-blue shrink-0" />
+                {pt}
+              </li>
+            ))}
+          </ul>
+          <p className="hidden xtall:block text-sm text-gray leading-snug mt-2">Many families combine settings. We help you decide what fits your child.</p>
+        </div>
+      );
+    } else if (w === 2 && content.heroVideo) {
+      // The clinic: the real place, on video and in photos.
+      extra = (
+        <div className="guide-in" style={delay(0.4)}>
+          <p className={`${eyebrow} mb-1.5`}>A look inside</p>
+          <div className="relative aspect-[16/9] short:aspect-[5/2] rounded-2xl overflow-hidden shadow-md">
+            <video className="absolute inset-0 w-full h-full object-cover" src={content.heroVideo.src} poster={content.heroVideo.poster} muted loop playsInline autoPlay aria-hidden="true" />
+          </div>
+          <p className="short:hidden text-xs text-gray mt-1.5">A social skills group in session</p>
+          {/* Tallest phones have room for a look at the clinic too. */}
+          <div className="hidden xtall:grid grid-cols-3 gap-2 mt-2.5">
+            {["/images/bab-lobby-web.jpg", "/images/bab-front-desk-web.jpg", "/images/therapy-room-web.jpg"].map((src, i) => (
+              <div key={src} className="guide-drop aspect-[3/2] rounded-xl overflow-hidden shadow-sm" style={delay(0.6 + i * 0.12)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    } else if (w > 2) {
+      // Not sure yet: all three settings side by side.
+      extra = (
+        <div className="guide-in" style={delay(0.4)}>
+          <p className={`${eyebrow} mb-1.5`}>Three places we work</p>
+          <div className="grid grid-cols-3 gap-2">
+            {settingLooks.map((l, i) => (
+              <div key={l.short} className="guide-drop" style={delay(0.5 + i * 0.12)}>
+                <div className="aspect-[4/3] short:aspect-[3/2] xtall:aspect-square rounded-xl overflow-hidden shadow-sm">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={l.src} alt={l.alt} className={`w-full h-full object-cover ${i === 2 ? "object-[50%_70%]" : ""}`} />
+                </div>
+                <p className="text-xs font-bold text-dark text-center mt-1">{l.short}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
     panel = (
       <div className="space-y-2 tall:space-y-3">
-        {pickedChip(whereOptions[picks.where])}
-        {answerCard(whereAnswer(picks.where))}
-        {content.heroVideo ? (
-          <div className="guide-in" style={delay(0.4)}>
-            <p className={`${eyebrow} mb-1.5`}>A look inside</p>
-            <div className="relative aspect-[16/9] short:aspect-[5/2] rounded-2xl overflow-hidden shadow-md">
-              <video className="absolute inset-0 w-full h-full object-cover" src={content.heroVideo.src} poster={content.heroVideo.poster} muted loop playsInline autoPlay aria-hidden="true" />
-            </div>
-            <p className="short:hidden text-xs text-gray mt-1.5">A social skills group in session</p>
-            {/* Tallest phones have room for a look at the clinic too. */}
-            <div className="hidden xtall:grid grid-cols-3 gap-2 mt-2.5">
-              {["/images/bab-lobby-web.jpg", "/images/bab-front-desk-web.jpg", "/images/therapy-room-web.jpg"].map((src, i) => (
-                <div key={src} className="guide-drop aspect-[3/2] rounded-xl overflow-hidden shadow-sm" style={delay(0.6 + i * 0.12)}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : null}
+        {pickedChip(whereOptions[w])}
+        {answerCard(whereAnswer(w))}
+        {extra}
       </div>
     );
     footer = (
