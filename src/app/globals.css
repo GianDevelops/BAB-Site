@@ -49,6 +49,13 @@
   --cream: #FFF9EE;
 }
 
+/* "short:" applies on screens that are not tall (small phones), so quiz steps can shed extras and still fit. */
+@custom-variant short (@media (max-height: 640px));
+/* "tall:" applies on phones with height to spare, where the first screen can be roomier. */
+@custom-variant tall (@media (min-height: 700px));
+/* "xtall:" applies on the tallest phones, which can show a few more extras. */
+@custom-variant xtall (@media (min-height: 770px));
+
 @theme inline {
   --color-blue: var(--blue);
   --color-blue-dark: var(--blue-dark);
@@ -288,3 +295,143 @@ html[data-ad="1"] [data-area-hero] { padding-top: 2.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .hb, .hb * { transition: none !important; }
 }
+
+/* Tap-through guide on ad pages: answers ease in, blocks drop into place, and the small drawings move. */
+@keyframes guide-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes guide-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22) rotate(-7deg); }
+  70% { transform: scale(0.93) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+@keyframes guide-drop {
+  0% { opacity: 0; transform: translateY(-22px) scale(0.8); }
+  60% { opacity: 1; transform: translateY(3px) scale(1.06); }
+  80% { transform: translateY(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes guide-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes gi-sway {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes gi-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gi-blink {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes gi-hop {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+  60% { transform: translateY(0); }
+}
+@keyframes gi-peek {
+  0%, 100% { transform: translate(-5px, 6px); }
+  50% { transform: translate(2px, -2px); }
+}
+.guide-in { animation: guide-in 0.45s ease-out both; }
+.guide-in-late { animation: guide-in 0.5s ease-out 0.35s both; }
+.guide-in-later { animation: guide-in 0.5s ease-out 0.7s both; }
+.guide-in-last { animation: guide-in 0.5s ease-out 1.05s both; }
+.guide-pop { animation: guide-pop 0.5s ease-out both; }
+.guide-drop { animation: guide-drop 0.55s ease-out both; }
+.guide-bob { animation: guide-bob 2.4s ease-in-out infinite; }
+.gi * { transform-box: fill-box; transform-origin: center; }
+.gi .gi-sway { animation: gi-sway 2.4s ease-in-out infinite; }
+.gi .gi-hand { transform-origin: 50% 100%; animation: gi-spin 5s linear infinite; }
+.gi .gi-blink { animation: gi-blink 1.4s ease-in-out infinite; }
+.gi .gi-hop { animation: gi-hop 1.6s ease-in-out infinite; }
+.gi .gi-peek { animation: gi-peek 3.2s ease-in-out infinite; }
+.gi .gi-bob { animation: guide-bob 2.4s ease-in-out infinite; }
+/* Quiz-first top: panels slide in, blocks drift behind, a check draws itself, little blocks burst at the result. */
+@keyframes quiz-in-right {
+  from { opacity: 0; transform: translateX(40px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes quiz-in-left {
+  from { opacity: 0; transform: translateX(-40px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes quiz-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r0, 0deg)); }
+  50% { transform: translateY(-16px) rotate(calc(var(--r0, 0deg) + 14deg)); }
+}
+@keyframes quiz-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(241, 102, 36, 0.55); }
+  100% { box-shadow: 0 0 0 10px rgba(241, 102, 36, 0); }
+}
+@keyframes quiz-block {
+  0%, 100% { transform: translateY(0) rotate(-7deg) scale(1); }
+  50% { transform: translateY(-2px) rotate(7deg) scale(1.2); }
+}
+@keyframes quiz-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes quiz-confetti {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.4); }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+}
+/* The photo at the top of the quiz-first page: no hard edges, so it sits in the page instead of on it. */
+.hero-soft {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+}
+.quiz-in-right { animation: quiz-in-right 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.quiz-in-left { animation: quiz-in-left 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.quiz-float { animation: quiz-float var(--dur, 8s) ease-in-out infinite; }
+.quiz-pulse { animation: quiz-pulse 1.4s ease-out infinite; }
+.quiz-block { animation: quiz-block 1.4s ease-in-out infinite; transform-origin: 50% 80%; }
+.quiz-draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: quiz-draw 0.55s ease-out 0.15s forwards; }
+.quiz-confetti { animation: quiz-confetti 1.4s cubic-bezier(0.15, 0.7, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .guide-in, .guide-in-late, .guide-in-later, .guide-in-last, .guide-pop, .guide-drop, .guide-bob,
+  .gi .gi-sway, .gi .gi-hand, .gi .gi-blink, .gi .gi-hop, .gi .gi-peek, .gi .gi-bob,
+  .quiz-in-right, .quiz-in-left, .quiz-float, .quiz-pulse, .quiz-block, .quiz-confetti { animation: none; }
+  .quiz-draw { animation: none; stroke-dashoffset: 0; }
+  .quiz-confetti { display: none; }
+}
+
+/*
+ * Color test: the pastel look for the guide test page (/lp/aba-therapy-miami-guide-pastel/).
+ * The strong brand colors become soft ones, and text that sat on them in white turns dark so it stays readable.
+ * To undo the test, delete this block and the pastel page.
+ */
+.look-pastel {
+  --blue: #AFC3EE;
+  --blue-dark: #9CB2E6;
+  --orange: #FFBE9C;
+  --orange-light: #FFD8C4;
+  --yellow: #FFE083;
+  --pastel-ink: #1F2D5C;
+  --pastel-ink-warm: #6B2C0E;
+}
+/* Colored words keep a readable tone. */
+.look-pastel .text-blue { color: #4461A6; }
+.look-pastel .text-orange { color: #B84E24; }
+.look-pastel .text-yellow { color: #EFB627; }
+/* White text on a soft color turns dark. */
+.look-pastel :is(.bg-blue, .bg-blue-dark, .from-blue)[class*="text-white"],
+.look-pastel :is(.bg-blue, .bg-blue-dark, .from-blue) [class*="text-white"],
+.look-pastel :is(.bg-blue, .bg-blue-dark, .from-blue) [class*="text-blue-light"] { color: var(--pastel-ink); }
+.look-pastel .bg-orange[class*="text-white"],
+.look-pastel .bg-orange [class*="text-white"] { color: var(--pastel-ink-warm); }
+.look-pastel .bg-blue .text-yellow { color: #354D85; }
+/* The band behind the headline is the lightest blue, so the logo and headline stand out on it. */
+.look-pastel [class*="rounded-b-[40px]"].bg-blue { background-color: #C8D7F6; }
+/* Buttons. */
+.look-pastel .btn-primary { color: var(--pastel-ink-warm); }
+.look-pastel .btn-primary:hover { background: #FFAE85; box-shadow: 0 8px 24px rgba(255, 190, 156, 0.45); }
+.look-pastel .btn-secondary { color: var(--pastel-ink); }
+.look-pastel .btn-secondary:hover { box-shadow: 0 8px 24px rgba(175, 195, 238, 0.5); }
+.look-pastel .btn-outline { color: #3E58A0; }
+.look-pastel .btn-outline:hover { color: var(--pastel-ink); }
