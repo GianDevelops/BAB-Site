@@ -20,6 +20,68 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "aba-therapy-at-home-school-or-clinic",
+    title: "ABA Therapy at Home, at School or in a Clinic: Which Is Right for My Child?",
+    short: "Home, School or Clinic",
+    description: "How ABA therapy differs at home, at school and in a clinic, who each setting suits, and how families combine them.",
+    category: "Parent Guide",
+    date: "December 2026",
+    isoDate: "2026-12-22",
+    readTime: "5 min read",
+    excerpt: "ABA therapy can happen in your living room, in a classroom or in a clinic. Each setting is good at different things. Here is how to think about which one fits your child and your family.",
+    answer: "There is no single best setting. The right one is where your child's most important goals actually come up: home for daily routines, school for classroom and peer skills, and a clinic for structured learning and social practice. Many children do best with a combination.",
+    sections: [
+      {
+        h: "Therapy at home",
+        body: [
+          "At home, your child learns in the place where daily life happens. This is often the best fit for goals like getting dressed, mealtimes, bedtime, toileting and communication with family members.",
+          { list: [
+            "You can watch sessions and learn the same strategies the therapist uses.",
+            "Skills are practiced with your child's own toys, rooms and routines.",
+            "It can be easier for young children and for families with a full schedule.",
+          ] },
+          "The home also has distractions, and an adult needs to be present during sessions.",
+        ],
+      },
+      {
+        h: "Therapy at school",
+        body: [
+          "At school, a therapist supports your child in the classroom when the school allows it. This fits goals like following class routines, staying with a task, taking part in group activities and getting along with classmates.",
+          { list: [
+            "Skills are practiced where your child needs them during the school day.",
+            "The behavior analyst can work with teachers so everyone responds the same way.",
+            "It can support the goals in your child's IEP.",
+          ] },
+          "Each school has its own rules about outside providers, so ask the school early.",
+        ],
+      },
+      {
+        h: "Therapy in a clinic",
+        body: [
+          "A clinic is a space set up for learning, with materials on hand and a team nearby. It fits goals that need structure, and it gives children a chance to practice with other children.",
+          { list: [
+            "Fewer distractions than home for children who need a calm, organized space.",
+            "Social skills groups and play with peers.",
+            "A behavior analyst and other staff are close by during sessions.",
+          ] },
+          "It does mean travel, and skills learned in the clinic still need to be practiced at home.",
+        ],
+      },
+      {
+        h: "How to decide",
+        body: [
+          "Start with the two or three things that would make the biggest difference in your child's day, and ask where those things happen. Then think about your family's schedule and what your insurance plan approves. Your behavior analyst will recommend a setting after the assessment, and the plan can change as your child grows.",
+        ],
+      },
+      {
+        h: "You can combine them",
+        body: [
+          "Many families use more than one setting, for example home sessions during the week and a social skills group at the clinic. At Build-A-Block Therapy we offer all three: in your home, at your child's school and in our Kendall clinic.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "child-just-diagnosed-with-autism-what-to-do-first",
     title: "My Child Was Just Diagnosed With Autism. What Do I Do First?",
     short: "Just Diagnosed: What to Do First",
