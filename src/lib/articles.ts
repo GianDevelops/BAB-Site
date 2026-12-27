@@ -20,6 +20,126 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "what-happens-in-a-first-aba-assessment",
+    title: "What Happens in a First ABA Assessment?",
+    short: "First ABA Assessment",
+    description: "What to expect at your child's first ABA assessment: before, during and after, how long it takes and how to prepare.",
+    category: "ABA Basics",
+    date: "January 2027",
+    isoDate: "2027-01-05",
+    readTime: "5 min read",
+    excerpt: "The first assessment is how a behavior analyst gets to know your child and builds a plan. Here is what happens before, during and after, and how to get ready.",
+    answer: "In a first ABA assessment, a Board Certified Behavior Analyst talks with you, spends time with your child, and looks at skills like communication, play and daily routines. The result is a written treatment plan with goals and recommended hours. Nothing about it is a test your child can fail.",
+    sections: [
+      {
+        h: "Before the assessment",
+        body: [
+          { list: [
+            "Intake: a short call about your child, your concerns and your schedule.",
+            "Paperwork: your child's diagnostic report and insurance information.",
+            "Approval: many plans must authorize the assessment before it is scheduled, and the provider usually handles that request.",
+          ] },
+        ],
+      },
+      {
+        h: "During the assessment",
+        body: [
+          "The assessment usually has three parts, which may happen in one visit or over a few.",
+          { list: [
+            "A conversation with you about your child's history, strengths, daily routines and what you most want help with.",
+            "Time with your child. The behavior analyst plays and interacts with your child to see how they communicate, play and respond.",
+            "A look at specific skills. Analysts often use structured tools for this, such as the VB-MAPP, the ABLLS-R or the Vineland, depending on your child's age and needs.",
+          ] },
+          "If challenging behavior is a concern, the analyst will also ask when it happens and what tends to come before and after it. This helps them understand what your child is trying to communicate.",
+        ],
+      },
+      {
+        h: "After the assessment",
+        body: [
+          "The behavior analyst writes a treatment plan. It describes your child's current skills, sets specific goals, and recommends weekly hours and where therapy should happen. They go over it with you, and you can ask for changes. The plan is then sent to your insurance for approval before therapy begins.",
+        ],
+      },
+      {
+        h: "How to prepare",
+        body: [
+          { list: [
+            "Bring or send the diagnostic report and your insurance card.",
+            "Write down your top three concerns and a few things your child loves.",
+            "Pick a time of day when your child is usually rested and fed.",
+            "Bring a favorite toy or snack.",
+            "Tell the analyst about a typical day, including the hard parts.",
+          ] },
+        ],
+      },
+      {
+        h: "What parents often worry about",
+        body: [
+          "Many parents worry that their child will not cooperate, or will have a hard day. That is fine. Behavior analysts expect it, and seeing a hard moment is useful. The goal is to understand your child as they are, so the plan fits them.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-many-hours-of-aba-therapy-does-a-child-need",
+    title: "How Many Hours of ABA Therapy Does a Child Need?",
+    short: "How Many Hours of ABA",
+    description: "How ABA therapy hours are decided: focused and comprehensive programs, what guidelines say and what shapes your child's schedule.",
+    category: "ABA Basics",
+    date: "December 2026",
+    isoDate: "2026-12-29",
+    readTime: "4 min read",
+    excerpt: "There is no one number that fits every child. Hours are recommended after an assessment and depend on your child's goals. Here is how that recommendation is made.",
+    answer: "It depends on the child. Professional guidelines describe focused programs of about 10 to 25 hours a week for a small number of goals, and comprehensive programs of about 30 to 40 hours a week for children who need support across many areas. A behavior analyst recommends the hours for your child after an assessment.",
+    sections: [
+      {
+        h: "Focused and comprehensive programs",
+        body: [
+          "Practice guidelines from the Council of Autism Service Providers describe two broad kinds of ABA programs.",
+          { list: [
+            "Focused ABA works on a limited number of goals, such as communication, a daily living skill or a specific challenging behavior. It generally ranges from 10 to 25 hours a week.",
+            "Comprehensive ABA works across many areas of development at once and is often used with young children. It generally ranges from 30 to 40 hours a week.",
+          ] },
+          "These are ranges, not rules. The guidelines are clear that hours should be set for each child individually.",
+        ],
+      },
+      {
+        h: "What shapes your child's hours",
+        body: [
+          { list: [
+            "Your child's age and how many areas need support.",
+            "How urgent the goals are, for example safety concerns.",
+            "School and other therapies already in your child's week.",
+            "What your family can realistically keep up with.",
+            "The hours your insurance plan approves.",
+          ] },
+        ],
+      },
+      {
+        h: "Who decides",
+        body: [
+          "A Board Certified Behavior Analyst recommends hours after assessing your child and talking with you. That recommendation goes into a treatment plan, which most insurance plans review before approving a set number of hours. You are part of the decision. A good provider explains why they recommend what they do and listens to what works for your family.",
+        ],
+      },
+      {
+        h: "Hours change over time",
+        body: [
+          "Plans are reviewed regularly. As your child meets goals, hours often go down or the focus shifts. Parent training is part of the picture too: the more comfortable you are using the same strategies at home, the more your child practices outside of sessions.",
+        ],
+      },
+      {
+        h: "Questions to ask a provider",
+        body: [
+          { list: [
+            "How did you arrive at the hours you are recommending?",
+            "What would change if we did fewer hours?",
+            "How often will we review the plan together?",
+            "What does a typical week look like for a child like mine?",
+          ] },
+        ],
+      },
+    ],
+  },
+  {
     slug: "aba-therapy-at-home-school-or-clinic",
     title: "ABA Therapy at Home, at School or in a Clinic: Which Is Right for My Child?",
     short: "Home, School or Clinic",
